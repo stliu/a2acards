@@ -17,6 +17,11 @@
     {
       "url": "https://www.agentcard.net/.well-known/agent-card.json",
       "category": "Coding & Dev"
+    },
+    {
+      "url": "https://agentapigate.ai/.well-known/agent-card.json",
+      "category": "Data & Research",
+      "repoUrl": "https://github.com/agentapigate/agentapigate-mcp"
     }
   ],
   "feeds": [
