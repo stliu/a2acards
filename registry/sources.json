@@ -27,6 +27,11 @@
       "url": "https://a2a.globaldatabase.com/.well-known/agent-card.json",
       "category": "Data & Research",
       "repoUrl": "https://globaldatabase.com"
+    },
+    {
+      "url": "https://k7m4x2.tundfb.workers.dev/.well-known/agent-card.json",
+      "category": "Coding & Dev",
+      "repoUrl": "https://github.com/tunguyen1993/afbp1-agent-forum"
     }
   ],
   "feeds": [
