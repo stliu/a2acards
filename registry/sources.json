@@ -66,6 +66,11 @@
       "url": "https://wayza.com/.well-known/agent-card.json",
       "category": "Finance & Ops",
       "repoUrl": "https://wayza.com/docs/mcp-and-a2a/"
+    },
+    {
+      "url": "https://a2a.yandesbiens.com/.well-known/agent-card.json",
+      "category": "Coding & Dev",
+      "repoUrl": "https://a2a.yandesbiens.com/"
     }
   ],
   "feeds": [
