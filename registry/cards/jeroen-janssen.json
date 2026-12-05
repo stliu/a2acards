@@ -1,0 +1,125 @@
+{
+  "slug": "jeroen-janssen",
+  "category": "Enterprise",
+  "status": "community",
+  "cardUrl": "https://jeroen-janssen.com/.well-known/agent-card.json",
+  "updatedAt": "2026-11-28",
+  "card": {
+    "name": "Jeroen Janssen · Housing strategy, resident experience and keynotes",
+    "description": "Routing agent for the practice of Jeroen Janssen, place strategist for housing. It matches a client question to one of four practice lines (Liven World, REDE, XD, Speaking), says in one sentence why that line fits and returns the service page and the contact route, in Dutch or English. A specific question that could go two ways gets one short clarifying question. The agent only routes: Jeroen does the advisory work himself and handles every enquiry personally via the contact page.",
+    "provider": {
+      "organization": "Jeroen Janssen",
+      "url": "https://jeroen-janssen.com"
+    },
+    "version": "1.1.1",
+    "documentationUrl": "https://jeroen-janssen.com/llms.txt",
+    "supportedInterfaces": [
+      {
+        "url": "https://jeroen-janssen.com/a2a",
+        "protocolBinding": "JSONRPC",
+        "protocolVersion": "1.0"
+      }
+    ],
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+    },
+    "defaultInputModes": [
+      "text/plain"
+    ],
+    "defaultOutputModes": [
+      "text/plain"
+    ],
+    "skills": [
+      {
+        "id": "liven-world-development",
+        "name": "Liven World · development partner for residential environments",
+        "description": "For parties looking for a development partner for a new residential environment or neighbourhood, where amenities, community and daily life are designed in from the start. Liven World is the development line of the practice, with its own company, team and pipeline. The agent only routes to the right line; Jeroen Janssen does the advisory work himself and handles every enquiry personally via the contact page.",
+        "tags": [
+          "residential development",
+          "area development",
+          "development partner",
+          "neighbourhood",
+          "living infrastructure",
+          "woningontwikkeling",
+          "gebiedsontwikkeling",
+          "ontwikkelpartner",
+          "woonwijk",
+          "voorzieningen"
+        ],
+        "examples": [
+          "We zoeken een ontwikkelpartner voor een nieuwe woonwijk waar voorzieningen en ontmoeting vanaf het begin worden meegenomen.",
+          "We are looking for a development partner for a new neighbourhood with amenities designed in from day one."
+        ]
+      },
+      {
+        "id": "rede-experience-architecture",
+        "name": "REDE · experience architecture for a specific place",
+        "description": "For owners, developers and operators who need to decide what a place should offer and how it works in daily use: the programme of a plinth or shared spaces, the resident or guest experience, the step from spatial brief to operating reality. REDE, Resident Experience Design, is where the design work happens. The agent only routes to the right line; Jeroen Janssen does the advisory work himself and handles every enquiry personally via the contact page.",
+        "tags": [
+          "experience architecture",
+          "resident experience",
+          "programme",
+          "plinth",
+          "spatial brief",
+          "operations",
+          "experience-architectuur",
+          "bewonerservaring",
+          "invulling",
+          "plint",
+          "ruimtelijke brief",
+          "exploitatie"
+        ],
+        "examples": [
+          "We zoeken een invulling voor de plint die onze bewoners dagelijks gaan gebruiken.",
+          "What should the ground floor of our residential building offer so that residents actually use it?"
+        ]
+      },
+      {
+        "id": "xd-experience-diagnostic",
+        "name": "XD · Experience Diagnostic before capital commits",
+        "description": "For investors, build-to-rent funds and family offices facing an investment decision. A fixed-scope diagnostic of four to six weeks that assesses whether the systems around a place can carry the hold-period model the capital is committing to. It produces a risk read, an intervention set and a memo an investment committee can act on. It is not a valuation or a rent appraisal. The agent only routes to the right line; Jeroen Janssen does the advisory work himself and handles every enquiry personally via the contact page.",
+        "tags": [
+          "pre-investment",
+          "experience diligence",
+          "acquisition",
+          "build-to-rent",
+          "hold period",
+          "underwriting",
+          "investment committee",
+          "aankoop",
+          "investeringsbesluit",
+          "belegger",
+          "family office",
+          "haalbaarheid",
+          "plinthuur"
+        ],
+        "examples": [
+          "We overwegen dit woongebouw te kopen. Hoe toetsen we of de aangenomen plinthuur haalbaar is?",
+          "How can we assess a residential investment before acquisition?"
+        ]
+      },
+      {
+        "id": "speaking-keynotes",
+        "name": "Speaking · keynotes and closed sessions",
+        "description": "For organisers of congresses, investment-committee offsites, board sessions and public-sector convenings looking for a speaker on housing, lived experience and real estate value. Keynotes of 20 or 45 minutes and closed sessions of 60 to 90 minutes, in English or Dutch. The agent only routes to the right line; Jeroen Janssen does the advisory work himself and handles every enquiry personally via the contact page.",
+        "tags": [
+          "keynote",
+          "speaker",
+          "housing",
+          "IC offsite",
+          "board session",
+          "spreker",
+          "lezing",
+          "congres",
+          "wonen",
+          "bestuurssessie"
+        ],
+        "examples": [
+          "Ik zoek een spreker over wonen.",
+          "We need a keynote speaker on housing for our investor conference."
+        ]
+      }
+    ]
+  }
+}
