@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { getChangedSeoUrls, readSeoIndex, SITE_ORIGIN, writeSeoIndex } from "../scripts/seo-index.mjs";
-import { summarizeDiscovery } from "../scripts/stats-report.mjs";
+import { summarizeDeclaredBindings, summarizeDiscovery } from "../scripts/stats-report.mjs";
 
 test("SEO dates and notifications ignore discovery timing but include changed and removed pages", (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "a2acards-seo-"));
@@ -69,4 +69,14 @@ test("discovery report counts observed results without counting curated defaults
     { source: "crawled", health: { status: "unreachable", lastCheckedAt } },
     { source: "crawled", health: { status: "online", lastCheckedAt: "invalid" } },
   ]), { sampleSize: 2, reachable: 1, unreachable: 1, timedReachable: 1, firstCheckedAt, lastCheckedAt });
+});
+
+test("A2A binding totals exclude MCP-only discovery listings", () => {
+  const card = {
+    supportedInterfaces: [{ protocolBinding: "JSONRPC", url: "https://agent.example.com/rpc" }],
+  };
+  assert.equal(summarizeDeclaredBindings([
+    { card },
+    { card, mcpUrl: "https://agent.example.com/mcp" },
+  ]).JSONRPC, 1);
 });

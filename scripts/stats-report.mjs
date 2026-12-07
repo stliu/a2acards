@@ -68,7 +68,8 @@ function hasUrl(value) {
 
 export function summarizeDeclaredBindings(entries) {
   const counts = Object.create(null);
-  for (const { card } of entries) {
+  for (const { card, mcpUrl } of entries) {
+    if (mcpUrl) continue;
     let declarations;
     if (Array.isArray(card.supportedInterfaces) && card.supportedInterfaces.length > 0) {
       declarations = card.supportedInterfaces.filter(hasUrl).map((entry) => entry.protocolBinding);

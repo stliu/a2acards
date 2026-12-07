@@ -139,7 +139,7 @@ if (fs.existsSync(crawledPath)) {
       source: "crawled",
       signed: Boolean(raw.signed || (Array.isArray(raw.card.signatures) && raw.card.signatures.length > 0)),
       specVersion: cardVal.detectedVersion,
-      v1Valid: cardVal.valid,
+      v1Valid: cardVal.valid && !raw.mcpUrl,
       errorCount: cardVal.errors.length,
       warningCount: cardVal.warnings.length,
     };
@@ -162,7 +162,8 @@ let signedCount = 0;
 
 const summaryEntries = entries.map((entry) => {
   const { card } = entry;
-  const interfaces = entry.mcpUrl ? [] : extractInterfaces(card);
+  const isMcpOnly = Boolean(entry.mcpUrl);
+  const interfaces = isMcpOnly ? [] : extractInterfaces(card);
   const bindings = Array.from(new Set(interfaces.map((i) => i.protocolBinding)));
   const skills = Array.isArray(card.skills) ? card.skills : [];
   const tags = Array.from(
@@ -170,9 +171,9 @@ const summaryEntries = entries.map((entry) => {
       skills.flatMap((s) => (Array.isArray(s?.tags) ? s.tags.filter((t) => typeof t === "string" && t.trim()) : []))
     )
   ).slice(0, 6);
-  const streaming = Boolean(card.capabilities?.streaming);
-  const pushNotifications = Boolean(card.capabilities?.pushNotifications);
-  const extendedAgentCard = Boolean(
+  const streaming = !isMcpOnly && Boolean(card.capabilities?.streaming);
+  const pushNotifications = !isMcpOnly && Boolean(card.capabilities?.pushNotifications);
+  const extendedAgentCard = !isMcpOnly && Boolean(
     card.capabilities?.extendedAgentCard || card.supportsAuthenticatedExtendedCard
   );
   const hasAuth = Boolean(card.securitySchemes && Object.keys(card.securitySchemes).length > 0);

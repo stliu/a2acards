@@ -340,7 +340,8 @@ async function main() {
       const category = classifyCategory(card, cand.category || prev?.category);
       const signed = Array.isArray(card.signatures) && card.signatures.length > 0;
       const mcpUrl = isSafePublicHttpsUrl(cand.mcpUrl)?.toString();
-      const status = validation.valid && !mcpUrl ? "verified" : "community";
+      const v1Valid = validation.valid && !mcpUrl;
+      const status = v1Valid ? "verified" : "community";
 
       nextEntries.push({
         slug,
@@ -353,7 +354,7 @@ async function main() {
         updatedAt: todayDate,
         signed,
         specVersion: validation.detectedVersion,
-        v1Valid: validation.valid,
+        v1Valid,
         errorCount: validation.errors.length,
         warningCount: validation.warnings.length,
         health: {

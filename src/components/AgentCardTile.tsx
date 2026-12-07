@@ -8,6 +8,7 @@ interface AgentCardTileProps {
 
 export function AgentCardTile({ item }: AgentCardTileProps) {
   const isOnline = !item.health || item.health.status === "online";
+  const bindings = item.mcpUrl ? ["Streamable HTTP"] : item.bindings.slice(0, 3);
 
   return (
     <a
@@ -55,7 +56,7 @@ export function AgentCardTile({ item }: AgentCardTileProps) {
       <div className="mt-4 space-y-2.5 border-t border-[#EEF0F4] pt-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            {item.bindings.slice(0, 3).map((binding) => (
+            {bindings.map((binding) => (
               <span
                 key={binding}
                 title={binding} className={`inline-block max-w-[130px] truncate rounded border px-1.5 py-0.5 font-mono text-[11px] font-medium leading-4 ${bindingBadgeClass(
