@@ -93,6 +93,7 @@ export interface RegistryEntry {
   source?: "curated" | "crawled";
   cardUrl: string;
   repoUrl?: string;
+  mcpUrl?: string;
   updatedAt: string;
   signed?: boolean;
   specVersion?: SpecVersion;
@@ -114,6 +115,7 @@ export interface RegistrySummaryItem {
   source: "curated" | "crawled";
   cardUrl: string;
   repoUrl?: string;
+  mcpUrl?: string;
   updatedAt: string;
   bindings: string[];
   streaming: boolean;

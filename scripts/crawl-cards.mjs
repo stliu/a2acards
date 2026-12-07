@@ -339,7 +339,8 @@ async function main() {
       const slug = prev?.slug || buildSlug(card, res.resolvedUrl || cand.url, usedSlugs);
       const category = classifyCategory(card, cand.category || prev?.category);
       const signed = Array.isArray(card.signatures) && card.signatures.length > 0;
-      const status = validation.valid ? "verified" : "community";
+      const mcpUrl = isSafePublicHttpsUrl(cand.mcpUrl)?.toString();
+      const status = validation.valid && !mcpUrl ? "verified" : "community";
 
       nextEntries.push({
         slug,
@@ -348,6 +349,7 @@ async function main() {
         source: "crawled",
         cardUrl: res.resolvedUrl || cand.url,
         ...(cand.repoUrl ? { repoUrl: cand.repoUrl } : prev?.repoUrl ? { repoUrl: prev.repoUrl } : {}),
+        ...(mcpUrl ? { mcpUrl } : {}),
         updatedAt: todayDate,
         signed,
         specVersion: validation.detectedVersion,

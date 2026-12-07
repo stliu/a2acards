@@ -130,7 +130,9 @@ function renderStaticShell({ title, description, canonicalUrl, cssHref, jsonLd, 
 
 function renderCardPage(entry, related, totalCards, cssHref) {
   const { card } = entry;
-  const interfaces = extractInterfaces(card);
+  const interfaces = entry.mcpUrl
+    ? [{ url: entry.mcpUrl, protocolBinding: "Streamable HTTP" }]
+    : extractInterfaces(card);
   const validation = validateAgentCard(card);
   const skills = Array.isArray(card.skills) ? card.skills : [];
   const catSlug = CATEGORY_SLUGS[entry.category] || "enterprise";
@@ -145,9 +147,12 @@ function renderCardPage(entry, related, totalCards, cssHref) {
       }
     })();
 
-  const title = `${card.name} — A2A Agent Card | a2acards.com`;
-  const description = `${String(card.description || "").slice(0, 155)} Inspect /.well-known/agent-card.json, supported interfaces, skills, and A2A v1.0 schema compliance.`;
-  const badgeMd = `[![A2A Agent Card](${SITE_ORIGIN}/badges/${entry.slug}.svg)](${canonicalUrl})`;
+  const cardLabel = entry.mcpUrl ? "MCP-only discovery listing" : "A2A Agent Card";
+  const title = `${card.name} — ${cardLabel} | a2acards.com`;
+  const description = entry.mcpUrl
+    ? `Discover ${card.name}, including its MCP endpoint and published Agent Card.`
+    : `${String(card.description || "").slice(0, 155)} Inspect /.well-known/agent-card.json, supported interfaces, skills, and A2A v1.0 schema compliance.`;
+  const badgeMd = `[![${cardLabel}](${SITE_ORIGIN}/badges/${entry.slug}.svg)](${canonicalUrl})`;
   const formattedJson = JSON.stringify(card, null, 2);
 
   const jsonLd = {
@@ -158,7 +163,7 @@ function renderCardPage(entry, related, totalCards, cssHref) {
     applicationCategory: entry.category,
     softwareVersion: card.version || "1.0.0",
     url: canonicalUrl,
-    operatingSystem: "Agent2Agent (A2A) Protocol",
+    ...(entry.mcpUrl ? {} : { operatingSystem: "Agent2Agent (A2A) Protocol" }),
     publisher: {
       "@type": "Organization",
       name: org,
@@ -168,9 +173,9 @@ function renderCardPage(entry, related, totalCards, cssHref) {
 
   const hasDiscoveryCheck = entry.source === "crawled" && Boolean(entry.health?.lastCheckedAt);
   const isReachable = hasDiscoveryCheck && entry.health.status === "online";
-  const specBadge = entry.v1Valid
+  const specBadge = entry.v1Valid && !entry.mcpUrl
     ? `<span class="inline-flex h-5 items-center rounded border border-[#A7F3D0] bg-[#ECFDF5] px-1.5 font-mono text-[11px] font-medium text-[#047857]">A2A v1.0 Valid</span>`
-    : `<span class="inline-flex h-5 items-center rounded border border-[#FDE68A] bg-[#FFFBEB] px-1.5 font-mono text-[11px] font-medium text-[#B45309]">${esc(entry.specVersion || "v0.3")}</span>`;
+    : `<span class="inline-flex h-5 items-center rounded border border-[#FDE68A] bg-[#FFFBEB] px-1.5 font-mono text-[11px] font-medium text-[#B45309]">${entry.mcpUrl ? "MCP only" : esc(entry.specVersion || "v0.3")}</span>`;
 
   const healthBadge = isReachable
     ? `<span class="inline-flex h-5 items-center rounded border border-[#A7F3D0] bg-[#ECFDF5] px-1.5 font-mono text-[11px] font-medium text-[#0A7C59]">Discovery reachable<!-- seo:volatile -->${Number.isFinite(entry.health.latencyMs) ? ` · ${esc(entry.health.latencyMs)} ms` : ""}<!-- /seo:volatile --></span>`
@@ -225,14 +230,14 @@ function renderCardPage(entry, related, totalCards, cssHref) {
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div class="space-y-6 lg:col-span-8">
           <section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
-            <h2 class="text-[14px] font-semibold text-[#111418]">Supported Interfaces</h2>
+            <h2 class="text-[14px] font-semibold text-[#111418]">${entry.mcpUrl ? "MCP Endpoint" : "Supported Interfaces"}</h2>
             <div class="overflow-x-auto rounded-md border border-[#E2E6EC]">
               <table class="w-full border-collapse text-left text-[12px]">
                 <thead class="border-b border-[#E2E6EC] bg-[#F7F8FA] text-[#6B7482]">
                   <tr>
                     <th class="px-3 py-2 font-medium">#</th>
-                    <th class="px-3 py-2 font-medium">Binding</th>
-                    <th class="px-3 py-2 font-medium">Protocol</th>
+                    <th class="px-3 py-2 font-medium">${entry.mcpUrl ? "Transport" : "Binding"}</th>
+                    ${entry.mcpUrl ? "" : '<th class="px-3 py-2 font-medium">Protocol</th>'}
                     <th class="px-3 py-2 font-medium">Endpoint URL</th>
                   </tr>
                 </thead>
@@ -242,7 +247,7 @@ function renderCardPage(entry, related, totalCards, cssHref) {
                       (iface, i) => `<tr>
                     <td class="px-3 py-2 font-mono text-[#6B7482]">${i + 1}</td>
                     <td class="px-3 py-2">${bindingChipHtml(iface.protocolBinding)}</td>
-                    <td class="px-3 py-2 font-mono text-[#111418]">${esc(iface.protocolVersion)}</td>
+                    ${entry.mcpUrl ? "" : `<td class="px-3 py-2 font-mono text-[#111418]">${esc(iface.protocolVersion)}</td>`}
                     <td class="px-3 py-2 font-mono break-all text-[#4F5866]">${esc(iface.url)}</td>
                   </tr>`
                     )
@@ -324,7 +329,7 @@ function renderCardPage(entry, related, totalCards, cssHref) {
           <section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
             <h2 class="text-[14px] font-semibold text-[#111418]">README Badge</h2>
             <div>
-              <img src="/badges/${encodeURIComponent(entry.slug)}.svg" alt="${esc(card.name)} A2A Agent Card badge" height="20" />
+              <img src="/badges/${encodeURIComponent(entry.slug)}.svg" alt="${esc(card.name)} ${cardLabel} badge" height="20" />
             </div>
             <pre class="overflow-x-auto rounded border border-[#E2E6EC] bg-[#F7F8FA] p-2.5 font-mono text-[11px] text-[#111418]">${esc(badgeMd)}</pre>
           </section>
@@ -362,30 +367,35 @@ function renderCardPage(entry, related, totalCards, cssHref) {
 
 function renderCategoryPage(category, catSlug, items, totalCards, cssHref) {
   const canonicalUrl = `${SITE_ORIGIN}/categories/${catSlug}/`;
-  const title = `${category} A2A Agent Cards (${items.length}) | a2acards.com`;
-  const description = `Browse ${items.length} live verified ${category} AI agents implementing the Agent2Agent (A2A) protocol (/.well-known/agent-card.json).`;
+  const hasMcpListing = items.some((entry) => entry.mcpUrl);
+  const title = `${category} ${hasMcpListing ? "Agent Listings" : "A2A Agent Cards"} (${items.length}) | a2acards.com`;
+  const description = hasMcpListing
+    ? `Browse ${items.length} indexed ${category} Agent Cards and MCP discovery listings.`
+    : `Browse ${items.length} live verified ${category} AI agents implementing the Agent2Agent (A2A) protocol (/.well-known/agent-card.json).`;
 
   const bodyHtml = `
     ${renderSharedHeader(totalCards, "directory")}
     <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 space-y-6">
       <div class="border-b border-[#E2E6EC] pb-4 space-y-1">
         <div class="text-[12px] text-[#6B7482]"><a href="/directory/" class="hover:underline">Directory</a> / ${esc(category)}</div>
-        <h1 class="text-[22px] font-semibold text-[#111418]">${esc(category)} A2A Agents</h1>
-        <p class="text-[14px] text-[#4F5866]">${items.length} indexed Agent2Agent (A2A) Agent Cards in ${esc(category)}.</p>
+        <h1 class="text-[22px] font-semibold text-[#111418]">${esc(category)} ${hasMcpListing ? "Agent Listings" : "A2A Agents"}</h1>
+        <p class="text-[14px] text-[#4F5866]">${items.length} indexed ${hasMcpListing ? "listings" : "Agent2Agent (A2A) Agent Cards"} in ${esc(category)}.</p>
       </div>
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         ${items
           .map((entry) => {
-            const bindings = Array.from(new Set(extractInterfaces(entry.card).map((i) => i.protocolBinding)));
+            const bindings = entry.mcpUrl
+              ? ["Streamable HTTP"]
+              : Array.from(new Set(extractInterfaces(entry.card).map((i) => i.protocolBinding)));
             return `<a href="/cards/${encodeURIComponent(entry.slug)}/" class="flex flex-col justify-between rounded-lg border border-[#E2E6EC] bg-white p-4 hover:border-[#98A2B3]">
               <div class="space-y-2">
                 <div class="flex items-center gap-2">
                   <span class="rounded border px-1.5 py-0.5 font-mono text-[11px] ${
-                    entry.v1Valid
+                    entry.v1Valid && !entry.mcpUrl
                       ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]"
                       : "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
-                  }">${entry.v1Valid ? "v1.0" : esc(entry.specVersion || "v0.3")}</span>
+                  }">${entry.mcpUrl ? "MCP only" : entry.v1Valid ? "v1.0" : esc(entry.specVersion || "v0.3")}</span>
                   <span class="font-mono text-[11px] text-[#6B7482]">v${esc(entry.card.version || "1.0.0")}</span>
                 </div>
                 <h2 class="text-[15px] font-semibold text-[#111418]">${esc(entry.card.name)}</h2>

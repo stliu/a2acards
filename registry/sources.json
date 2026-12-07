@@ -85,6 +85,11 @@
       "url": "https://khoaphan.dev/.well-known/agent-card.json",
       "category": "Enterprise",
       "repoUrl": "https://khoaphan.dev/a2a-iq/"
+    },
+    {
+      "url": "https://fork.zone/.well-known/agent-card.json",
+      "category": "Coding & Dev",
+      "mcpUrl": "https://fork.zone/api/mcp"
     }
   ],
   "feeds": [

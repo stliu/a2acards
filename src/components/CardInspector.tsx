@@ -65,11 +65,14 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
   }, [onClose]);
 
   const card = entry?.card;
-  const interfaces = card ? extractInterfaces(card as unknown as Record<string, unknown>) : [];
+  const interfaces = summary.mcpUrl
+    ? [{ url: summary.mcpUrl, protocolBinding: "Streamable HTTP", protocolVersion: undefined }]
+    : card ? extractInterfaces(card as unknown as Record<string, unknown>) : [];
   const formattedCardJson = card ? JSON.stringify(card, null, 2) : "";
   const curlCommand = `curl -s ${summary.cardUrl} | jq .`;
   const permalink = `https://a2acards.com/cards/${summary.slug}/`;
-  const badgeMd = `[![A2A Agent Card](https://a2acards.com/badges/${summary.slug}.svg)](${permalink})`;
+  const badgeLabel = summary.mcpUrl ? "MCP only" : "A2A Agent Card";
+  const badgeMd = `[![${badgeLabel}](https://a2acards.com/badges/${summary.slug}.svg)](${permalink})`;
 
   async function copyText(key: string, value: string) {
     try {
@@ -112,12 +115,12 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className={`inline-flex h-5 items-center rounded border px-1.5 font-mono text-[11px] font-medium ${
-                  summary.v1Valid
+                  summary.v1Valid && !summary.mcpUrl
                     ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]"
                     : "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
                 }`}
               >
-                {summary.v1Valid ? "A2A v1.0 Valid" : summary.specVersion}
+                {summary.mcpUrl ? "MCP only" : summary.v1Valid ? "A2A v1.0 Valid" : summary.specVersion}
               </span>
               <span className="rounded bg-[#F1F3F6] px-1.5 py-0.5 text-[11px] font-medium text-[#4F5866]">
                 {summary.category}
@@ -297,15 +300,15 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
 
               <section className="space-y-2.5 px-5 py-4">
                 <div className="text-[11px] font-semibold uppercase text-[#6B7482]">
-                  Supported Interfaces
+                  {summary.mcpUrl ? "MCP Endpoint" : "Supported Interfaces"}
                 </div>
                 <div className="overflow-x-auto rounded-md border border-[#E2E6EC]">
                   <table className="w-full border-collapse text-left text-[12px]">
                     <thead className="border-b border-[#E2E6EC] bg-[#F7F8FA] text-[#6B7482]">
                       <tr>
                         <th className="px-3 py-2 font-medium">#</th>
-                        <th className="px-3 py-2 font-medium">Binding</th>
-                        <th className="px-3 py-2 font-medium">Protocol</th>
+                        <th className="px-3 py-2 font-medium">{summary.mcpUrl ? "Transport" : "Binding"}</th>
+                        {!summary.mcpUrl && <th className="px-3 py-2 font-medium">Protocol</th>}
                         <th className="px-3 py-2 font-medium">Endpoint URL</th>
                       </tr>
                     </thead>
@@ -322,9 +325,11 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                               {iface.protocolBinding}
                             </span>
                           </td>
-                          <td className="px-3 py-2 font-mono text-[#111418]">
-                            {iface.protocolVersion}
-                          </td>
+                          {!summary.mcpUrl && (
+                            <td className="px-3 py-2 font-mono text-[#111418]">
+                              {iface.protocolVersion}
+                            </td>
+                          )}
                           <td className="px-3 py-2 font-mono text-[#4F5866] break-all">
                             {iface.url}
                           </td>
@@ -420,7 +425,7 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                 </div>
                 <img
                   src={`/badges/${encodeURIComponent(summary.slug)}.svg`}
-                  alt={`${summary.name} A2A Card badge`}
+                  alt={`${summary.name} ${summary.mcpUrl ? "MCP only" : "A2A Card"} badge`}
                   height={20}
                 />
               </section>

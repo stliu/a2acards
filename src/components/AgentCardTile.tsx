@@ -20,12 +20,12 @@ export function AgentCardTile({ item }: AgentCardTileProps) {
             <div className="flex flex-wrap items-center gap-1.5">
               <span
                 className={`inline-flex h-5 items-center rounded border px-1.5 font-mono text-[11px] font-medium ${
-                  item.v1Valid
+                  item.v1Valid && !item.mcpUrl
                     ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]"
                     : "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
                 }`}
               >
-                {item.v1Valid ? "v1.0" : item.specVersion === "0.3-legacy" ? "v0.3" : "mixed"}
+                {item.mcpUrl ? "MCP only" : item.v1Valid ? "v1.0" : item.specVersion === "0.3-legacy" ? "v0.3" : "mixed"}
               </span>
               {isOnline && item.health?.latencyMs !== undefined && (
                 <span className="font-mono text-[11px] text-[#0A7C59]">
