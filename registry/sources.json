@@ -80,6 +80,11 @@
     {
       "url": "https://wyresup.com/.well-known/agent-card.json",
       "category": "Coding & Dev"
+    },
+    {
+      "url": "https://khoaphan.dev/.well-known/agent-card.json",
+      "category": "Enterprise",
+      "repoUrl": "https://khoaphan.dev/a2a-iq/"
     }
   ],
   "feeds": [
