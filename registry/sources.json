@@ -76,6 +76,10 @@
       "url": "https://x402-data-worker.onrender.com/.well-known/agent-card.json",
       "category": "Data & Research",
       "repoUrl": "https://github.com/devbox-zero-ops/x402-data-worker"
+    },
+    {
+      "url": "https://wyresup.com/.well-known/agent-card.json",
+      "category": "Coding & Dev"
     }
   ],
   "feeds": [
