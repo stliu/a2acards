@@ -90,6 +90,11 @@
       "url": "https://fork.zone/.well-known/agent-card.json",
       "category": "Coding & Dev",
       "mcpUrl": "https://fork.zone/api/mcp"
+    },
+    {
+      "url": "https://app.hotelgex.es/a2a/hotel/hotel-albades/.well-known/agent-card.json",
+      "category": "Travel & Commerce",
+      "repoUrl": "https://hotelgex.es/distribucion-agentica/"
     }
   ],
   "feeds": [
