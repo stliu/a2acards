@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bell, KeyRound, Radio, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Bell, KeyRound, Radio, Signature } from "lucide-react";
 import type { RegistrySummaryItem } from "../lib/a2a-schema";
 import { bindingBadgeClass } from "../lib/ui-helpers";
 
@@ -7,7 +7,7 @@ interface AgentCardTileProps {
 }
 
 export function AgentCardTile({ item }: AgentCardTileProps) {
-  const isOnline = !item.health || item.health.status === "online";
+  const discoveryStatus = item.trust?.discovery.status;
   const bindings = item.mcpUrl ? ["Streamable HTTP"] : item.bindings.slice(0, 3);
 
   return (
@@ -28,14 +28,14 @@ export function AgentCardTile({ item }: AgentCardTileProps) {
               >
                 {item.mcpUrl ? "MCP only" : item.v1Valid ? "v1.0" : item.specVersion === "0.3-legacy" ? "v0.3" : "mixed"}
               </span>
-              {isOnline && item.health?.latencyMs !== undefined && (
+              {discoveryStatus === "reachable" && item.health?.latencyMs !== undefined && (
                 <span className="font-mono text-[11px] text-[#0A7C59]">
-                  {item.health.latencyMs}ms
+                  Discovery {item.health.latencyMs} ms
                 </span>
               )}
-              {!isOnline && (
+              {discoveryStatus === "unreachable" && (
                 <span className="rounded bg-[#F1F3F6] px-1.5 py-0.5 font-mono text-[10px] text-[#6B7482]">
-                  offline
+                  Discovery fetch failed
                 </span>
               )}
               <span className="font-mono text-[11px] text-[#6B7482]">v{item.version}</span>
@@ -85,7 +85,7 @@ export function AgentCardTile({ item }: AgentCardTileProps) {
                 <Bell className="h-3.5 w-3.5" />
               </span>
             )}
-            {item.hasAuth && (
+            {!item.mcpUrl && item.hasAuth && (
               <span
                 title="Declares authentication securitySchemes"
                 className="inline-flex h-6 w-6 items-center justify-center rounded border border-[#E2E6EC] bg-[#F7F8FA] text-[#B45309]"
@@ -95,10 +95,10 @@ export function AgentCardTile({ item }: AgentCardTileProps) {
             )}
             {item.signed && (
               <span
-                title="JWS signed Agent Card"
-                className="inline-flex h-6 w-6 items-center justify-center rounded border border-[#CCFBF1] bg-[#F0FDFA] text-[#0F766E]"
+                title="Agent Card signature data present"
+                className="inline-flex h-6 w-6 items-center justify-center rounded border border-[#E2E6EC] bg-[#F7F8FA]"
               >
-                <ShieldCheck className="h-3.5 w-3.5" />
+                <Signature className="h-3.5 w-3.5" />
               </span>
             )}
           </div>

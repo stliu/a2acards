@@ -5,6 +5,7 @@ import {
   validateAgentCard,
   validateRegistryEntry,
 } from "../src/lib/a2a-validator.js";
+import { buildListingTrust } from "../src/lib/listing-trust.js";
 import { renderHome } from "./render-home.mjs";
 import { summarizeDeclaredBindings, summarizeDiscovery } from "./stats-report.mjs";
 
@@ -119,7 +120,7 @@ for (const file of curatedFiles) {
       legacyPath: false,
     },
   };
-  entries.push(enriched);
+  entries.push({ ...enriched, trust: buildListingTrust(enriched) });
   seenSlugs.add(enriched.slug);
   seenUrls.add(canonicalUrl(enriched.cardUrl));
 }
@@ -143,7 +144,7 @@ if (fs.existsSync(crawledPath)) {
       errorCount: cardVal.errors.length,
       warningCount: cardVal.warnings.length,
     };
-    entries.push(enriched);
+    entries.push({ ...enriched, trust: buildListingTrust(enriched) });
     seenSlugs.add(enriched.slug);
     seenUrls.add(canonicalUrl(enriched.cardUrl));
   }
@@ -233,6 +234,7 @@ const summaryEntries = entries.map((entry) => {
     v1Valid: entry.v1Valid,
     errorCount: entry.errorCount,
     warningCount: entry.warningCount,
+    trust: entry.trust,
     ...(entry.health ? { health: entry.health } : {}),
   };
 });

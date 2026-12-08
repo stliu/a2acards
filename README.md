@@ -51,6 +51,8 @@ For a crawled listing, update the hosted JSON and the next successful crawl can 
 | Individual registry entry | `/registry/cards/<slug>.json` |
 | Registry's own Agent Card | [`/.well-known/agent-card.json`](https://a2acards.com/.well-known/agent-card.json) |
 
+The registry JSON includes a `trust` object with the listing source, last recorded discovery check, A2A v1.0 schema result, declared endpoint hosts, ownership verification status, and listing report URL. Discovery and schema checks cover the listing document. Endpoint ownership is currently unverified, and the legacy `status` and `signed` fields describe card metadata only.
+
 Each listing has a detail page at `/cards/<slug>/` and a badge at `/badges/<slug>.svg`. To add a badge to your own README, use your listing's slug in both URLs.
 
 ```markdown

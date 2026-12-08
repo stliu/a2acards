@@ -1,0 +1,22 @@
+name: Report a listing
+description: Flag a misleading, changed, or unsafe Agent Card or endpoint
+title: "[Listing report] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Share the listing and what you observed. Keep credentials and private data out of the report.
+  - type: input
+    id: listing
+    attributes:
+      label: Listing URL
+      placeholder: https://a2acards.com/cards/agent-name/
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: Include the endpoint or tool involved, when you noticed the issue, and any evidence you can share publicly.
+    validations:
+      required: true

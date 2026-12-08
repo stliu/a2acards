@@ -34,6 +34,18 @@ export interface AgentHealth {
   legacyPath?: boolean;
 }
 
+export interface ListingTrust {
+  listing: "community" | "first_party";
+  discovery: {
+    status: "reachable" | "unreachable" | "not_checked";
+    checkedAt?: string;
+  };
+  a2aSchema: "valid" | "invalid" | "not_applicable";
+  endpointOwnership: "not_verified";
+  endpointHosts: string[];
+  reportUrl: string;
+}
+
 export interface AgentProvider {
   organization: string;
   url: string;
@@ -101,6 +113,7 @@ export interface RegistryEntry {
   errorCount?: number;
   warningCount?: number;
   health?: AgentHealth;
+  trust?: ListingTrust;
   card: AgentCard;
 }
 
@@ -130,6 +143,7 @@ export interface RegistrySummaryItem {
   errorCount: number;
   warningCount: number;
   health?: AgentHealth;
+  trust?: ListingTrust;
 }
 
 export interface RegistryStats {

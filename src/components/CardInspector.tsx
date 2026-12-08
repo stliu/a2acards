@@ -9,12 +9,12 @@ import {
   KeyRound,
   Loader2,
   Radio,
-  ShieldCheck,
-  Terminal,
+  Signature,
   X,
 } from "lucide-react";
 import { extractInterfaces } from "../lib/a2a-schema";
 import type { RegistryEntry, RegistrySummaryItem } from "../lib/a2a-schema";
+import { buildListingTrust, safeHttpUrl } from "../lib/listing-trust.js";
 import { bindingBadgeClass } from "../lib/ui-helpers";
 
 interface CardInspectorProps {
@@ -22,6 +22,18 @@ interface CardInspectorProps {
   onClose: () => void;
   onOpenInValidator: (jsonText: string) => void;
 }
+
+const discoveryLabels = {
+  reachable: "Fetch succeeded",
+  unreachable: "Fetch failed",
+  not_checked: "Not checked",
+};
+
+const schemaLabels = {
+  valid: "Passes v1.0 schema checks",
+  invalid: "Does not pass v1.0 schema checks",
+  not_applicable: "Not applicable for MCP listings",
+};
 
 export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspectorProps) {
   const [entry, setEntry] = useState<RegistryEntry | null>(null);
@@ -65,14 +77,21 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
   }, [onClose]);
 
   const card = entry?.card;
-  const interfaces = summary.mcpUrl
-    ? [{ url: summary.mcpUrl, protocolBinding: "Streamable HTTP", protocolVersion: undefined }]
+  const mcpUrl = entry ? entry.mcpUrl : summary.mcpUrl;
+  const cardUrl = entry?.cardUrl ?? summary.cardUrl;
+  const v1Valid = entry?.v1Valid ?? summary.v1Valid;
+  const discoveryLatency = (entry ? entry.health : summary.health)?.latencyMs;
+  const interfaces = mcpUrl
+    ? [{ url: mcpUrl, protocolBinding: "Streamable HTTP", protocolVersion: undefined }]
     : card ? extractInterfaces(card as unknown as Record<string, unknown>) : [];
+  const trust = entry ? entry.trust ?? buildListingTrust({ ...entry, v1Valid }) : summary.trust;
+  const discoveryCheckedAt = trust?.discovery.checkedAt;
+  const repoUrl = safeHttpUrl(entry ? entry.repoUrl : summary.repoUrl);
   const formattedCardJson = card ? JSON.stringify(card, null, 2) : "";
-  const curlCommand = `curl -s ${summary.cardUrl} | jq .`;
-  const permalink = `https://a2acards.com/cards/${summary.slug}/`;
-  const badgeLabel = summary.mcpUrl ? "MCP only" : "A2A Agent Card";
-  const badgeMd = `[![${badgeLabel}](https://a2acards.com/badges/${summary.slug}.svg)](${permalink})`;
+  const slugPath = encodeURIComponent(summary.slug);
+  const permalink = `https://a2acards.com/cards/${slugPath}/`;
+  const badgeLabel = mcpUrl ? "MCP only" : "A2A Agent Card";
+  const badgeMd = `[![${badgeLabel}](https://a2acards.com/badges/${slugPath}.svg)](${permalink})`;
 
   async function copyText(key: string, value: string) {
     try {
@@ -95,7 +114,17 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
     URL.revokeObjectURL(url);
   }
 
-  const securityEntries = card?.securitySchemes ? Object.entries(card.securitySchemes) : [];
+  const securitySchemes = card?.securitySchemes;
+  const securityEntries = !mcpUrl && securitySchemes &&
+    typeof securitySchemes === "object" && !Array.isArray(securitySchemes)
+    ? Object.entries(securitySchemes)
+    : [];
+  const authenticationNote = mcpUrl
+    ? "MCP authentication requirements are unknown."
+    : securityEntries.length > 0
+      ? "Declared by the publisher in the Agent Card."
+      : "No A2A authentication schemes declared. Endpoint requirements are unknown.";
+  const hasSignatureData = Array.isArray(card?.signatures) && card.signatures.length > 0;
   const skills = Array.isArray(card?.skills) ? card.skills : [];
 
   return (
@@ -115,20 +144,20 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className={`inline-flex h-5 items-center rounded border px-1.5 font-mono text-[11px] font-medium ${
-                  summary.v1Valid && !summary.mcpUrl
+                  v1Valid && !mcpUrl
                     ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]"
                     : "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
                 }`}
               >
-                {summary.mcpUrl ? "MCP only" : summary.v1Valid ? "A2A v1.0 Valid" : summary.specVersion}
+                {mcpUrl ? "MCP only" : v1Valid ? "A2A v1.0 Valid" : entry?.specVersion ?? summary.specVersion}
               </span>
               <span className="rounded bg-[#F1F3F6] px-1.5 py-0.5 text-[11px] font-medium text-[#4F5866]">
                 {summary.category}
               </span>
               <span className="font-mono text-[11px] text-[#6B7482]">v{summary.version}</span>
-              {summary.health?.latencyMs !== undefined && (
+              {trust?.discovery.status === "reachable" && discoveryLatency !== undefined && (
                 <span className="font-mono text-[11px] text-[#0A7C59]">
-                  {summary.health.latencyMs}ms
+                  Discovery fetch {discoveryLatency} ms
                 </span>
               )}
             </div>
@@ -137,7 +166,7 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
               {summary.organization}
               {" · "}
               <a
-                href={`/cards/${encodeURIComponent(summary.slug)}/`}
+                href={`/cards/${slugPath}/`}
                 className="text-[#0A7C59] hover:underline"
               >
                 Permalink
@@ -148,7 +177,7 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
           <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
-              disabled={!formattedCardJson}
+              disabled={!formattedCardJson || Boolean(mcpUrl)}
               onClick={() => formattedCardJson && onOpenInValidator(formattedCardJson)}
               title="Open in A2A Validator"
               className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E2E6EC] text-[#4F5866] hover:border-[#98A2B3] hover:text-[#111418] disabled:opacity-50"
@@ -164,9 +193,9 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
             >
               <Download className="h-4 w-4" />
             </button>
-            {summary.repoUrl && (
+            {repoUrl && (
               <a
-                href={summary.repoUrl}
+                href={repoUrl}
                 target="_blank"
                 rel="noreferrer"
                 title="Open repository"
@@ -255,15 +284,15 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
 
                 <div className="space-y-2">
                   <div className="text-[11px] font-semibold uppercase text-[#6B7482]">
-                    Well-Known Discovery URI
+                    Discovery document URL
                   </div>
                   <div className="flex items-center justify-between gap-2 rounded-md border border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2">
-                    <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-[12px] text-[#111418]">
-                      {summary.cardUrl}
+                    <code dir="ltr" className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-[12px] text-[#111418]">
+                      {cardUrl}
                     </code>
                     <button
                       type="button"
-                      onClick={() => copyText("cardUrl", summary.cardUrl)}
+                      onClick={() => copyText("cardUrl", cardUrl)}
                       title="Copy discovery URL"
                       className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#E2E6EC] bg-white text-[#4F5866] hover:text-[#111418]"
                     >
@@ -274,41 +303,111 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                       )}
                     </button>
                   </div>
-
-                  <div className="flex items-center justify-between gap-2 rounded-md border border-[#E2E6EC] bg-[#111418] px-3 py-2 text-white">
-                    <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
-                      <Terminal className="h-3.5 w-3.5 shrink-0 text-[#34D399]" />
-                      <code className="whitespace-nowrap text-[12px] text-[#E5E7EB]">
-                        {curlCommand}
-                      </code>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => copyText("curl", curlCommand)}
-                      title="Copy curl command"
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-white/15 bg-white/5 text-[#D1D5DB] hover:bg-white/10 hover:text-white"
-                    >
-                      {copiedKey === "curl" ? (
-                        <Check className="h-3.5 w-3.5 text-[#34D399]" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" />
-                      )}
-                    </button>
-                  </div>
                 </div>
               </section>
 
               <section className="space-y-2.5 px-5 py-4">
+                {trust && (
+                  <div className="space-y-3 rounded-md border border-[#E2E6EC] bg-[#F7F8FA] px-3 py-3 text-[12px] text-[#4F5866]">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-[13px] font-semibold text-[#111418]">Before connecting</h3>
+                      <a
+                        href={trust.reportUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-[#0A7C59] underline underline-offset-2"
+                      >
+                        Report this listing <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                      </a>
+                    </div>
+                    <p className="leading-relaxed">
+                      {trust.listing === "community"
+                        ? "Your client can send prompts, files, or credentials to these third-party endpoints."
+                        : "Your client sends request data to the listed endpoints."}{" "}
+                      Discovery and schema checks cover the listing document only.
+                    </p>
+                    <dl className="grid grid-cols-2 gap-x-4 gap-y-2">
+                      <div>
+                        <dt>Listing</dt>
+                        <dd className="font-medium text-[#111418]">
+                          {trust.listing === "first_party" ? "First-party listing" : "Community listing"}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Discovery check</dt>
+                        <dd className="font-medium text-[#111418]">
+                          {discoveryLabels[trust.discovery.status]}
+                          {discoveryCheckedAt && (
+                            <>
+                              {" · "}
+                              <time dateTime={discoveryCheckedAt}>
+                                {new Date(discoveryCheckedAt).toLocaleString("en", {
+                                  dateStyle: "medium",
+                                  timeStyle: "short",
+                                  timeZone: "UTC",
+                                })} UTC
+                              </time>
+                            </>
+                          )}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>A2A v1.0 schema</dt>
+                        <dd className="font-medium text-[#111418]">{schemaLabels[trust.a2aSchema]}</dd>
+                      </div>
+                      <div>
+                        <dt>Endpoint ownership</dt>
+                        <dd className="font-medium text-[#111418]">Not verified</dd>
+                      </div>
+                      <div className="col-span-2">
+                        <dt>Endpoint hosts</dt>
+                        <dd className="font-medium text-[#111418]">
+                          {trust.endpointHosts.length ? (
+                            <ul className="mt-0.5 flex flex-wrap gap-1.5">
+                              {trust.endpointHosts.map((host) => (
+                                <li key={host} className="min-w-0">
+                                  <code className="break-all rounded bg-white px-1.5 py-0.5" dir="ltr">{host}</code>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : "Unavailable"}
+                        </dd>
+                      </div>
+                      <div className="col-span-2">
+                        <dt>Authentication</dt>
+                        <dd className="mt-0.5 font-medium text-[#111418]">
+                          {authenticationNote}
+                          {securityEntries.length > 0 && (
+                            <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                              {securityEntries.map(([name, spec]) => {
+                                const schemeKey = spec && typeof spec === "object" && Object.keys(spec)[0];
+                                return (
+                                  <li
+                                    key={name}
+                                    className="inline-flex min-w-0 items-center gap-1.5 rounded border border-[#E2E6EC] bg-white px-2 py-1 font-mono text-[11px] text-[#4F5866]"
+                                  >
+                                    <KeyRound aria-hidden="true" className="h-3 w-3 shrink-0" />
+                                    <span className="break-all">{name}{schemeKey && ` (${schemeKey.replace("SecurityScheme", "")})`}</span>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                )}
                 <div className="text-[11px] font-semibold uppercase text-[#6B7482]">
-                  {summary.mcpUrl ? "MCP Endpoint" : "Supported Interfaces"}
+                  {mcpUrl ? "MCP Endpoint" : "Advertised Interfaces"}
                 </div>
                 <div className="overflow-x-auto rounded-md border border-[#E2E6EC]">
                   <table className="w-full border-collapse text-left text-[12px]">
                     <thead className="border-b border-[#E2E6EC] bg-[#F7F8FA] text-[#6B7482]">
                       <tr>
                         <th className="px-3 py-2 font-medium">#</th>
-                        <th className="px-3 py-2 font-medium">{summary.mcpUrl ? "Transport" : "Binding"}</th>
-                        {!summary.mcpUrl && <th className="px-3 py-2 font-medium">Protocol</th>}
+                        <th className="px-3 py-2 font-medium">{mcpUrl ? "Transport" : "Binding"}</th>
+                        {!mcpUrl && <th className="px-3 py-2 font-medium">Protocol</th>}
                         <th className="px-3 py-2 font-medium">Endpoint URL</th>
                       </tr>
                     </thead>
@@ -325,12 +424,12 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                               {iface.protocolBinding}
                             </span>
                           </td>
-                          {!summary.mcpUrl && (
+                          {!mcpUrl && (
                             <td className="px-3 py-2 font-mono text-[#111418]">
                               {iface.protocolVersion}
                             </td>
                           )}
-                          <td className="px-3 py-2 font-mono text-[#4F5866] break-all">
+                          <td dir="ltr" className="px-3 py-2 font-mono text-[#4F5866] break-all">
                             {iface.url}
                           </td>
                         </tr>
@@ -340,10 +439,10 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                 </div>
               </section>
 
-              <section className="grid grid-cols-1 gap-4 px-5 py-4 sm:grid-cols-2">
+              {!mcpUrl && <section className="px-5 py-4">
                 <div className="space-y-2">
                   <div className="text-[11px] font-semibold uppercase text-[#6B7482]">
-                    Capabilities
+                    Declared A2A Capabilities
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     <span
@@ -366,44 +465,15 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                       <Bell className="h-3.5 w-3.5" />
                       Push: {summary.pushNotifications ? "Yes" : "No"}
                     </span>
-                    {summary.signed && (
-                      <span className="inline-flex items-center gap-1 rounded border border-[#CCFBF1] bg-[#F0FDFA] px-2 py-1 text-[12px] text-[#0F766E]">
-                        <ShieldCheck className="h-3.5 w-3.5" />
-                        JWS Signed
+                    {hasSignatureData && (
+                      <span className="inline-flex items-center gap-1 rounded border border-[#E2E6EC] bg-[#F7F8FA] px-2 py-1 text-[12px] text-[#6B7482]">
+                        <Signature className="h-3.5 w-3.5" />
+                        Agent Card signature data present
                       </span>
                     )}
                   </div>
                 </div>
-
-                <div className="space-y-2">
-                  <div className="text-[11px] font-semibold uppercase text-[#6B7482]">
-                    Authentication Schemes
-                  </div>
-                  {securityEntries.length === 0 ? (
-                    <div className="text-[12px] text-[#6B7482]">
-                      Public / unauthenticated discovery
-                    </div>
-                  ) : (
-                    <div className="flex flex-wrap gap-1.5">
-                      {securityEntries.map(([name, spec]) => {
-                        const schemeKey = Object.keys(spec)[0] ?? "custom";
-                        return (
-                          <span
-                            key={name}
-                            className="inline-flex items-center gap-1.5 rounded border border-[#FDE68A] bg-[#FFFBEB] px-2 py-1 font-mono text-[11px] text-[#92400E]"
-                          >
-                            <KeyRound className="h-3 w-3" />
-                            <span>{name}</span>
-                            <span className="text-[#B45309]/70">
-                              ({schemeKey.replace("SecurityScheme", "")})
-                            </span>
-                          </span>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              </section>
+              </section>}
 
               <section className="space-y-2.5 px-5 py-4">
                 <div className="flex items-center justify-between">
@@ -424,8 +494,8 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                   </button>
                 </div>
                 <img
-                  src={`/badges/${encodeURIComponent(summary.slug)}.svg`}
-                  alt={`${summary.name} ${summary.mcpUrl ? "MCP only" : "A2A Card"} badge`}
+                  src={`/badges/${slugPath}.svg`}
+                  alt={`${summary.name} ${mcpUrl ? "MCP only" : "A2A Card"} badge`}
                   height={20}
                 />
               </section>
@@ -436,7 +506,7 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                     Declared Skills ({skills.length})
                   </div>
                   <span className="font-mono text-[11px] text-[#6B7482]">
-                    Checked {summary.updatedAt}
+                    Updated {summary.updatedAt}
                   </span>
                 </div>
 

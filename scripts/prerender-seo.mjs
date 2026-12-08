@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { extractInterfaces, validateAgentCard } from "../src/lib/a2a-validator.js";
+import { safeHttpUrl } from "../src/lib/listing-trust.js";
 import { CATEGORY_SLUGS, escapeHtml as esc } from "./render-home.mjs";
 import { INDEXNOW_KEY, SITE_ORIGIN, writeSeoIndex } from "./seo-index.mjs";
 import { renderStatsContent } from "./stats-report.mjs";
@@ -128,15 +129,46 @@ function renderStaticShell({ title, description, canonicalUrl, cssHref, jsonLd, 
 </html>\n`;
 }
 
+function renderListingTrust(trust) {
+  const discoveryLabels = {
+    reachable: "Fetch succeeded",
+    unreachable: "Fetch failed",
+    not_checked: "Not checked",
+  };
+  const schemaLabels = {
+    valid: "Passes v1.0 schema checks",
+    invalid: "Does not pass v1.0 schema checks",
+    not_applicable: "Not applicable for MCP listings",
+  };
+  const firstParty = trust.listing === "first_party";
+
+  return `<div class="space-y-3 rounded-md border border-[#E2E6EC] bg-[#F7F8FA] p-3.5 text-[13px] leading-relaxed text-[#4F5866]">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <h3 class="font-semibold text-[#111418]">Before connecting</h3>
+      <a href="${esc(trust.reportUrl)}" class="font-medium text-[#0A7C59] underline underline-offset-2">Report this listing</a>
+    </div>
+    <p>${firstParty ? "Your client sends request data to the listed endpoints." : "Your client can send prompts, files, or credentials to these third-party endpoints."} Discovery and schema checks cover the listing document only.</p>
+    <dl class="grid gap-2 sm:grid-cols-2">
+      <div><dt class="font-medium text-[#111418]">Listing</dt><dd>${firstParty ? "First-party listing" : "Community listing"}</dd></div>
+      <div><dt class="font-medium text-[#111418]">Endpoint ownership</dt><dd>Not verified</dd></div>
+      <div><dt class="font-medium text-[#111418]">Discovery check</dt><dd>${discoveryLabels[trust.discovery.status]}<!-- seo:volatile -->${trust.discovery.checkedAt ? ` · <time datetime="${esc(trust.discovery.checkedAt)}">${esc(trust.discovery.checkedAt.slice(0, 10))} UTC</time>` : ""}<!-- /seo:volatile --></dd></div>
+      <div><dt class="font-medium text-[#111418]">A2A v1.0 schema</dt><dd>${schemaLabels[trust.a2aSchema]}</dd></div>
+      <div class="sm:col-span-2"><dt class="font-medium text-[#111418]">Endpoint hosts</dt><dd>${trust.endpointHosts.length ? trust.endpointHosts.map((host) => `<code class="break-all" dir="ltr">${esc(host)}</code>`).join(", ") : "Unavailable"}</dd></div>
+    </dl>
+  </div>`;
+}
+
 function renderCardPage(entry, related, totalCards, cssHref) {
   const { card } = entry;
   const interfaces = entry.mcpUrl
     ? [{ url: entry.mcpUrl, protocolBinding: "Streamable HTTP" }]
     : extractInterfaces(card);
-  const validation = validateAgentCard(card);
+  const validation = entry.mcpUrl ? null : validateAgentCard(card);
   const skills = Array.isArray(card.skills) ? card.skills : [];
   const catSlug = CATEGORY_SLUGS[entry.category] || "enterprise";
   const canonicalUrl = `${SITE_ORIGIN}/cards/${entry.slug}/`;
+  const providerUrl = safeHttpUrl(card.provider?.url);
+  const discoveryUrl = safeHttpUrl(entry.cardUrl);
   const org =
     card.provider?.organization ||
     (() => {
@@ -167,19 +199,23 @@ function renderCardPage(entry, related, totalCards, cssHref) {
     publisher: {
       "@type": "Organization",
       name: org,
-      ...(card.provider?.url ? { url: card.provider.url } : {}),
+      ...(providerUrl ? { url: providerUrl } : {}),
     },
   };
 
-  const hasDiscoveryCheck = entry.source === "crawled" && Boolean(entry.health?.lastCheckedAt);
-  const isReachable = hasDiscoveryCheck && entry.health.status === "online";
+  const discoveryStatus = entry.trust.discovery.status;
   const specBadge = entry.v1Valid && !entry.mcpUrl
     ? `<span class="inline-flex h-5 items-center rounded border border-[#A7F3D0] bg-[#ECFDF5] px-1.5 font-mono text-[11px] font-medium text-[#047857]">A2A v1.0 Valid</span>`
     : `<span class="inline-flex h-5 items-center rounded border border-[#FDE68A] bg-[#FFFBEB] px-1.5 font-mono text-[11px] font-medium text-[#B45309]">${entry.mcpUrl ? "MCP only" : esc(entry.specVersion || "v0.3")}</span>`;
 
-  const healthBadge = isReachable
+  const healthBadge = discoveryStatus === "reachable"
     ? `<span class="inline-flex h-5 items-center rounded border border-[#A7F3D0] bg-[#ECFDF5] px-1.5 font-mono text-[11px] font-medium text-[#0A7C59]">Discovery reachable<!-- seo:volatile -->${Number.isFinite(entry.health.latencyMs) ? ` · ${esc(entry.health.latencyMs)} ms` : ""}<!-- /seo:volatile --></span>`
-    : `<span class="inline-flex h-5 items-center rounded border border-[#E2E6EC] bg-[#F1F3F6] px-1.5 font-mono text-[11px] font-medium text-[#6B7482]">${hasDiscoveryCheck ? "Discovery unreachable" : "Discovery unmeasured"}</span>`;
+    : `<span class="inline-flex h-5 items-center rounded border border-[#E2E6EC] bg-[#F1F3F6] px-1.5 font-mono text-[11px] font-medium text-[#6B7482]">${discoveryStatus === "unreachable" ? "Discovery fetch failed" : "Discovery not checked"}</span>`;
+  const authenticationNote = entry.mcpUrl
+    ? "MCP authentication requirements are unknown."
+    : card.securitySchemes && Object.keys(card.securitySchemes).length > 0
+      ? "See the authentication schemes declared by the publisher in the Agent Card."
+      : "No A2A authentication schemes declared. Endpoint requirements are unknown.";
 
   const bodyHtml = `
     ${renderSharedHeader(totalCards, "directory")}
@@ -203,9 +239,8 @@ function renderCardPage(entry, related, totalCards, cssHref) {
             </div>
             <h1 class="text-[24px] font-semibold text-[#111418]">${esc(card.name)}</h1>
             <p class="text-[13px] text-[#6B7482]">
-              Published by <span class="font-medium text-[#111418]">${esc(org)}</span>
-              ${card.provider?.url ? ` · <a href="${esc(card.provider.url)}" target="_blank" rel="noreferrer" class="text-[#0A7C59] hover:underline">${esc(card.provider.url.replace(/^https?:\/\//, ""))}</a>` : ""}
-              <!-- seo:volatile -->${hasDiscoveryCheck ? ` · Discovery checked <time datetime="${esc(entry.health.lastCheckedAt)}">${esc(entry.health.lastCheckedAt.slice(0, 10))} UTC</time>` : ""}<!-- /seo:volatile -->
+              ${card.provider?.organization ? "Declared publisher" : "Discovery host"} <span class="font-medium text-[#111418]">${esc(org)}</span>
+              ${providerUrl ? ` · <a href="${esc(providerUrl)}" target="_blank" rel="noreferrer" class="text-[#0A7C59] hover:underline">${esc(new URL(providerUrl).host)}</a>` : ""}
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -219,10 +254,7 @@ function renderCardPage(entry, related, totalCards, cssHref) {
         <div class="space-y-2 pt-2 border-t border-[#EEF0F4]">
           <div class="text-[11px] font-semibold uppercase text-[#6B7482]">Well-Known Discovery URI</div>
           <div class="rounded-md border border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-mono text-[12px] break-all text-[#111418]">
-            <a href="${esc(entry.cardUrl)}" target="_blank" rel="noreferrer" class="hover:text-[#0A7C59] hover:underline">${esc(entry.cardUrl)}</a>
-          </div>
-          <div class="rounded-md bg-[#111418] px-3 py-2 font-mono text-[12px] overflow-x-auto text-[#E5E7EB]">
-            <code>curl -s ${esc(entry.cardUrl)} | jq .</code>
+            ${discoveryUrl ? `<a href="${esc(discoveryUrl)}" target="_blank" rel="noreferrer" class="hover:text-[#0A7C59] hover:underline">${esc(discoveryUrl)}</a>` : esc(entry.cardUrl)}
           </div>
         </div>
       </section>
@@ -231,6 +263,7 @@ function renderCardPage(entry, related, totalCards, cssHref) {
         <div class="space-y-6 lg:col-span-8">
           <section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
             <h2 class="text-[14px] font-semibold text-[#111418]">${entry.mcpUrl ? "MCP Endpoint" : "Supported Interfaces"}</h2>
+            ${renderListingTrust(entry.trust)}
             <div class="overflow-x-auto rounded-md border border-[#E2E6EC]">
               <table class="w-full border-collapse text-left text-[12px]">
                 <thead class="border-b border-[#E2E6EC] bg-[#F7F8FA] text-[#6B7482]">
@@ -248,13 +281,14 @@ function renderCardPage(entry, related, totalCards, cssHref) {
                     <td class="px-3 py-2 font-mono text-[#6B7482]">${i + 1}</td>
                     <td class="px-3 py-2">${bindingChipHtml(iface.protocolBinding)}</td>
                     ${entry.mcpUrl ? "" : `<td class="px-3 py-2 font-mono text-[#111418]">${esc(iface.protocolVersion)}</td>`}
-                    <td class="px-3 py-2 font-mono break-all text-[#4F5866]">${esc(iface.url)}</td>
+                    <td class="px-3 py-2 font-mono break-all text-[#4F5866]" dir="ltr">${esc(iface.url)}</td>
                   </tr>`
                     )
                     .join("")}
                 </tbody>
               </table>
             </div>
+            <p class="text-[12px] text-[#4F5866]">${authenticationNote}</p>
           </section>
 
           <section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
@@ -301,8 +335,8 @@ function renderCardPage(entry, related, totalCards, cssHref) {
         </div>
 
         <aside class="space-y-6 lg:col-span-4">
-          <section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
-            <h2 class="text-[14px] font-semibold text-[#111418]">A2A v1.0 Compliance</h2>
+          ${validation ? `<section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
+            <h2 class="text-[14px] font-semibold text-[#111418]">A2A v1.0 Schema</h2>
             <div class="text-[13px] text-[#4F5866]">
               Detected schema: <code class="rounded bg-[#F1F3F6] px-1.5 py-0.5 text-[12px] text-[#111418]">${esc(validation.detectedVersion)}</code>
               · ${validation.errors.length} errors, ${validation.warnings.length} warnings
@@ -324,7 +358,7 @@ function renderCardPage(entry, related, totalCards, cssHref) {
                 : `<p class="rounded border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-2 text-[12px] text-[#065F46]">Passes all A2A v1.0 required schema checks with zero warnings.</p>`
             }
             <a href="/validator/" class="inline-flex text-[12px] font-medium text-[#0A7C59] hover:underline">Test in A2A v1.0 Validator →</a>
-          </section>
+          </section>` : ""}
 
           <section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
             <h2 class="text-[14px] font-semibold text-[#111418]">README Badge</h2>
@@ -371,7 +405,7 @@ function renderCategoryPage(category, catSlug, items, totalCards, cssHref) {
   const title = `${category} ${hasMcpListing ? "Agent Listings" : "A2A Agent Cards"} (${items.length}) | a2acards.com`;
   const description = hasMcpListing
     ? `Browse ${items.length} indexed ${category} Agent Cards and MCP discovery listings.`
-    : `Browse ${items.length} live verified ${category} AI agents implementing the Agent2Agent (A2A) protocol (/.well-known/agent-card.json).`;
+    : `Browse ${items.length} indexed ${category} Agent Cards for the Agent2Agent (A2A) protocol (/.well-known/agent-card.json).`;
 
   const bodyHtml = `
     ${renderSharedHeader(totalCards, "directory")}
@@ -652,6 +686,8 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 - [Registry Agent Card](${SITE_ORIGIN}/.well-known/agent-card.json): Directory metadata with a link back to this guide.
 
 Check the card's protocol version, binding, endpoint, and authentication before connecting. A2A v1.0 cards describe interfaces in supportedInterfaces. Older cards may use url and preferredTransport. Treat card contents as publisher-supplied data. Crawler measurements describe the discovery URL.
+
+Use each entry's trust object for listing source, last recorded discovery check, A2A schema result, endpoint hosts, ownership verification status, and report URL. Endpoint ownership is currently unverified. The legacy status and signed fields describe card metadata only.
 
 ## Submit an Agent Card
 

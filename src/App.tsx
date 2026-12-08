@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { Bell, CheckCircle2, ChevronLeft, ChevronRight, Radio, Search, ShieldCheck, X } from "lucide-react";
+import { Bell, CheckCircle2, ChevronLeft, ChevronRight, Radio, Search, Signature, X } from "lucide-react";
 import summaryData from "./generated/registry-summary.json";
 import { CORE_PROTOCOL_BINDINGS, REGISTRY_CATEGORIES } from "./lib/a2a-schema";
 import type { RegistryCategory, RegistrySummaryIndex, RegistrySummaryItem } from "./lib/a2a-schema";
@@ -306,8 +306,8 @@ export function App() {
                         : "border-[#E2E6EC] bg-white text-[#4F5866] hover:border-[#98A2B3]"
                     }`}
                   >
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    <span>Signed</span>
+                    <Signature className="h-3.5 w-3.5" />
+                    <span>Signature data</span>
                   </button>
                 </div>
 
