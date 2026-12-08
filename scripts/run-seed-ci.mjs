@@ -46,10 +46,12 @@ function publish({ number, head: { sha } }, state, detail) {
 }
 
 function alreadyChecked(headSha) {
-  const latest = gh(`${api}/commits/${headSha}/status`, "--jq",
-    `.statuses[] | select(.context == "${context}" and .creator.login == "github-actions[bot]") |
-    select(.state == "success" or .state == "failure") | .description`);
-  return latest.split("\n").some(description => description.endsWith(`(main ${baseSha})`));
+  // The combined-status response can omit the creator. List individual statuses for attribution.
+  const statuses = JSON.parse(gh(`${api}/commits/${headSha}/statuses?per_page=30`));
+  const latest = statuses.find(status => status.context === context);
+  return latest?.creator?.login === "github-actions[bot]" &&
+    (latest.state === "success" || latest.state === "failure") &&
+    latest.description?.endsWith(`(main ${baseSha})`);
 }
 
 const npmEnv = { ...process.env };
