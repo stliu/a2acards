@@ -19,7 +19,7 @@ const BLOCKED_HOST_PATTERNS = [
   /^\[?fd/i,
   /^\[?fe80:/i,
 ];
-const SEED_FILENAME = /^[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
+export const SEED_FILENAME = /^[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
 const SEED_FIELDS = new Set(["url", "category", "repoUrl", "mcpUrl"]);
 
 export function isSafePublicHttpsUrl(rawUrl) {
@@ -50,7 +50,7 @@ function readJson(filePath, label) {
   }
 }
 
-function validateSeed(seed, label) {
+export function validateSeed(seed, label) {
   if (seed === null || typeof seed !== "object" || Array.isArray(seed)) {
     throw new Error(`${label}: expected one seed object`);
   }

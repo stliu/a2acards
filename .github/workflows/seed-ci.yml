@@ -1,0 +1,42 @@
+name: External seed CI
+
+on:
+  schedule:
+    - cron: "3-58/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number to check (blank checks all open forks)
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  group: a2acards-external-seed-ci
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    if: github.repository == 'stliu/a2acards' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Check eligible fork submissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEED_CI_PR: ${{ inputs.pr }}
+        run: node scripts/run-seed-ci.mjs

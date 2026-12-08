@@ -36,7 +36,7 @@ CI validates the seed files and rejects duplicate discovery URLs after normaliza
 
 **Curated listing.** Use the [manifest generator](https://a2acards.com/submit/) to create a registry entry at `registry/cards/<slug>.json` with the full A2A v1.0 card under `card`. Match the filename to the entry's `slug` and keep the embedded card in sync with the hosted JSON. The site builds curated entries from the checked-in JSON. See the [example entry](registry/cards/a2acards-registry.json).
 
-In your PR description, include the discovery URL, any related issue, and what you checked. CI validates checked-in cards, runs unit tests, and builds the site. To check that the agent itself responds, try a read-only request against the interface advertised by the card and mention any authentication it requires.
+In your PR description, include the discovery URL, any related issue, and what you checked. The [external seed check](.github/workflows/seed-ci.yml) scans open fork PRs to `main` on a five-minute schedule. It runs validation, tests, and a build for an addition of exactly one seed file. It reads the seed as JSON and uses the scripts and dependencies from `main`. GitHub shows the result on the checked commit as `a2acards/seed-ci`. Other fork changes go through maintainer review. To check that the agent itself responds, try a read-only request against the interface advertised by the card and mention any authentication it requires.
 
 ### Update an existing listing
 
