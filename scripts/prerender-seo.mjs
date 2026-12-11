@@ -612,6 +612,17 @@ function main() {
 
   writePage("stats", renderStatsPage(fullIndex, cssHref));
 
+  const appsUrl = `${SITE_ORIGIN}/apps/`;
+  const appsHtml = fs.readFileSync(path.join(rootDir, "src", "content", "apps.html"), "utf8");
+  writePage("apps", renderStaticShell({
+    title: "iOS Apps | a2acards.com",
+    description: "Find iOS apps for field work, documents, property, media, and daily routines.",
+    canonicalUrl: appsUrl,
+    cssHref,
+    bodyHtml: renderPageLayout(fullIndex.total, "apps", appsHtml),
+  }));
+  sitemapUrls.push(appsUrl);
+
   for (const { slug, title, description } of guides) {
     const canonicalUrl = `${SITE_ORIGIN}/guides/${slug}/`;
     const content = fs.readFileSync(path.join(rootDir, "src", "content", "guides", `${slug}.html`), "utf8");
