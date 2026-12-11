@@ -6,6 +6,7 @@ import {
   REGISTRY_CATEGORIES,
   validateAgentCard,
 } from "../src/lib/a2a-validator.js";
+import { fetchJsonWithLimit } from "./fetch-public-json.mjs";
 import { canonicalKey, isSafePublicHttpsUrl, loadRegistrySources } from "./registry-sources.mjs";
 
 const registryDir = path.resolve(import.meta.dirname, "..", "registry");
@@ -14,10 +15,7 @@ const crawledDir = path.join(registryDir, "crawled");
 const crawledCardsPath = path.join(crawledDir, "cards.json");
 const crawledStatsPath = path.join(crawledDir, "stats.json");
 
-const MAX_BODY_BYTES = 150 * 1024;
-const FETCH_TIMEOUT_MS = 6500;
 const CONCURRENCY = 12;
-const USER_AGENT = "a2acards-crawler/1.0 (+https://a2acards.com)";
 
 function slugify(value) {
   return String(value || "")
@@ -79,54 +77,6 @@ function classifyCategory(card, hintCategory) {
     }
   }
   return bestCat;
-}
-
-async function fetchJsonWithLimit(url, maxBytes = MAX_BODY_BYTES) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-  const started = Date.now();
-  try {
-    const res = await fetch(url, {
-      method: "GET",
-      redirect: "follow",
-      signal: controller.signal,
-      headers: {
-        Accept: "application/json, text/plain;q=0.5",
-        "User-Agent": USER_AGENT,
-      },
-    });
-    const latencyMs = Date.now() - started;
-    if (!res.ok) {
-      return { ok: false, httpStatus: res.status, latencyMs };
-    }
-
-    const finalParsed = isSafePublicHttpsUrl(res.url || url);
-    if (!finalParsed) {
-      return { ok: false, httpStatus: 400, latencyMs, error: "Unsafe redirect target" };
-    }
-
-    const contentLength = Number(res.headers.get("content-length") || "0");
-    if (contentLength > maxBytes) {
-      return { ok: false, httpStatus: res.status, latencyMs, error: "Payload exceeds 150KB limit" };
-    }
-
-    const text = await res.text();
-    if (Buffer.byteLength(text, "utf8") > maxBytes) {
-      return { ok: false, httpStatus: res.status, latencyMs, error: "Payload exceeds 150KB limit" };
-    }
-
-    const json = JSON.parse(text);
-    return { ok: true, httpStatus: res.status, latencyMs, json, finalUrl: res.url || url };
-  } catch (error) {
-    return {
-      ok: false,
-      httpStatus: 0,
-      latencyMs: Date.now() - started,
-      error: error instanceof Error ? error.message : String(error),
-    };
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 async function probeAgentCard(candidate) {
