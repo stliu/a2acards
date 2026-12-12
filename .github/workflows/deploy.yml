@@ -60,6 +60,9 @@ jobs:
       - name: Build static site and pre-render SEO pages
         run: npm run build
 
+      - name: Test production routing and pages
+        run: npm run test:production
+
       - name: Verify Cloudflare credentials
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

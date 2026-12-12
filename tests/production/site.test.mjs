@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { unstable_startWorker } from "wrangler";
+
+test("production assets migrate the app studio and keep the registry discoverable", { timeout: 30_000 }, async (t) => {
+  const worker = await unstable_startWorker({
+    config: "wrangler.jsonc",
+    dev: { server: { port: 0 }, persist: false },
+  });
+  t.after(() => worker.dispose());
+  const origin = await worker.url;
+  const request = (route, options) => fetch(new URL(route, origin), { redirect: "manual", ...options });
+
+  const studioUrl = "https://apps.a2acards.com/";
+  const queries = ["", "?utm_source=test", "?utm_source=test&ref=a%2Fb&ref=second"];
+  for (const method of ["HEAD", "GET"]) {
+    for (const route of ["/apps", "/apps/"]) {
+      for (const search of queries) {
+        const response = await request(`${route}${search}`, { method });
+        assert.equal(response.status, 301, `${method} ${route}${search}`);
+        assert.equal(response.headers.get("location"), studioUrl + search);
+      }
+    }
+  }
+
+  const home = await request("/");
+  assert.equal(home.status, 200);
+  const html = await home.text();
+  const studioLink = /<a\b[^>]*\bhref="https:\/\/apps\.a2acards\.com\/"/;
+  assert.match(html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "", studioLink);
+  assert.match(html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "", studioLink);
+  assert.doesNotMatch(html, /href="\/apps\/?"/);
+
+  const sitemap = await request("/sitemap.xml");
+  assert.equal(sitemap.status, 200);
+  const xml = await sitemap.text();
+  assert.match(xml, /<loc>https:\/\/a2acards\.com\/directory\/<\/loc>/);
+  assert.doesNotMatch(xml, /<loc>https:\/\/a2acards\.com\/apps\/?<\/loc>/);
+
+  for (const route of ["/directory/", "/registry/index.json", "/.well-known/agent-card.json"]) {
+    assert.equal((await request(route)).status, 200, route);
+  }
+  assert.equal((await request("/apps/missing/")).status, 404);
+});

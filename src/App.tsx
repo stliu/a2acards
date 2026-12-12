@@ -425,6 +425,9 @@ export function App() {
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-4 text-[12px] text-[#6B7482] sm:flex-row sm:items-center sm:px-6">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="font-medium text-[#111418]">a2acards.com</span>
+            <a href="https://apps.a2acards.com/" className="hover:text-[#0A7C59] hover:underline">
+              A2A App Studio
+            </a>
             <a
               href="/.well-known/agent-card.json"
               target="_blank"

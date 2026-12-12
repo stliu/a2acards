@@ -31,3 +31,6 @@ jobs:
 
       - name: Build static site
         run: npm run build
+
+      - name: Test production routing and pages
+        run: npm run test:production

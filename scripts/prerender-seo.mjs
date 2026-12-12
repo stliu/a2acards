@@ -78,7 +78,7 @@ function renderSharedFooter(activePath) {
     <div class="mx-auto flex ${isHome ? "max-w-7xl" : "max-w-6xl"} flex-col items-start justify-between gap-3 px-4 py-5 text-[12px] text-[#6B7482] sm:flex-row sm:items-center sm:px-6">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
         <a href="/" class="font-medium text-[#111418]">a2acards.com</a>
-        ${activePath === "apps" ? '<span class="font-medium text-[#111418]">A2A App Studio</span>' : ""}
+        <a href="https://apps.a2acards.com/" class="hover:text-[#0A7C59] hover:underline">A2A App Studio</a>
         <a href="/.well-known/agent-card.json" class="font-mono hover:text-[#0A7C59] hover:underline">/.well-known/agent-card.json</a>
         <a href="/registry/index.json" class="font-mono hover:text-[#0A7C59] hover:underline">/registry/index.json</a>
         <a href="/llms.txt" class="hover:text-[#0A7C59] hover:underline">Agent guide</a>
@@ -613,17 +613,6 @@ function main() {
   );
 
   writePage("stats", renderStatsPage(fullIndex, cssHref));
-
-  const appsUrl = `${SITE_ORIGIN}/apps/`;
-  const appsHtml = fs.readFileSync(path.join(rootDir, "src", "content", "apps.html"), "utf8");
-  writePage("apps", renderStaticShell({
-    title: "iOS Apps by A2A App Studio | a2acards.com",
-    description: "Browse iOS apps for field and trade logs, personal privacy and media, and daily faith practices.",
-    canonicalUrl: appsUrl,
-    cssHref,
-    bodyHtml: renderPageLayout(fullIndex.total, "apps", appsHtml),
-  }));
-  sitemapUrls.push(appsUrl);
 
   for (const { slug, title, description } of guides) {
     const canonicalUrl = `${SITE_ORIGIN}/guides/${slug}/`;
