@@ -1,0 +1,102 @@
+{
+  "slug": "sovereign-catalyst-mesh",
+  "category": "Finance & Ops",
+  "status": "verified",
+  "cardUrl": "https://hooks.sovereigninsights.net/.well-known/agent-card.json",
+  "repoUrl": "https://sovereigninsights.net",
+  "updatedAt": "2026-12-05",
+  "card": {
+    "name": "Sovereign Catalyst Mesh",
+    "description": "Institutional SEC Form D private placements, 13F-HR position deltas, Form 4 insider clusters, and cross-filing catalyst oracle with dual-rail HTTP 402 (x402 v2 Solana USDC + Stripe Checkout) and Ping-Post webhook waterfall.",
+    "version": "1.0.0",
+    "provider": {
+      "organization": "Sovereign Insights",
+      "url": "https://sovereigninsights.net"
+    },
+    "documentationUrl": "https://hooks.sovereigninsights.net/llms.txt",
+    "supportedInterfaces": [
+      {
+        "url": "https://hooks.sovereigninsights.net/mcp",
+        "protocolBinding": "JSONRPC",
+        "protocolVersion": "1.0"
+      },
+      {
+        "url": "https://hooks.sovereigninsights.net/api/v1/corpus/premium",
+        "protocolBinding": "HTTP+JSON",
+        "protocolVersion": "1.0"
+      }
+    ],
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false,
+      "extendedAgentCard": false
+    },
+    "defaultInputModes": [
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "skills": [
+      {
+        "id": "search-catalyst-edges",
+        "name": "Search Cross-Filing Catalyst Edges",
+        "description": "Retrieve live SEC cross-filing catalyst edges (INSTITUTIONAL_ACCUMULATION, CAPITAL_CATALYST_8K, LIQUIDITY_SQUEEZE) via JSON-RPC MCP or stateless HTTP 402.",
+        "tags": [
+          "sec",
+          "13f",
+          "form-d",
+          "form-4",
+          "finance",
+          "catalysts"
+        ],
+        "examples": [
+          "Search recent 13F-HR institutional accumulation catalyst edges",
+          "GET https://hooks.sovereigninsights.net/api/v1/corpus/premium?vertical=13F"
+        ]
+      },
+      {
+        "id": "query-13f-institutional-deltas",
+        "name": "Query 13F-HR Institutional Position Deltas",
+        "description": "Surface institutional asset manager 13F-HR accumulation and new-position deltas.",
+        "tags": [
+          "13f-hr",
+          "institutional",
+          "equities",
+          "filings"
+        ],
+        "examples": [
+          "Query top 13F-HR institutional accumulation deltas"
+        ]
+      },
+      {
+        "id": "ping-post-waterfall",
+        "name": "Self-Serve Ping-Post Lead Waterfall",
+        "description": "Register an HTTPS webhook to bid on real-time SEC Form D, 13F-HR, and Form 4 cluster alerts.",
+        "tags": [
+          "webhooks",
+          "ping-post",
+          "alerts",
+          "deals"
+        ],
+        "examples": [
+          "Register a webhook endpoint for Form D private placement alerts"
+        ]
+      },
+      {
+        "id": "create-access-session",
+        "name": "Create Self-Serve Access Session",
+        "description": "Mint an instant Stripe Checkout session or settle per-call via x402 v2 Solana USDC for premium corpus drops.",
+        "tags": [
+          "x402",
+          "stripe",
+          "payments",
+          "api-key"
+        ],
+        "examples": [
+          "Provision an instant API key for the Sovereign Catalyst Mesh"
+        ]
+      }
+    ]
+  }
+}
