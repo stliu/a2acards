@@ -18,7 +18,7 @@ function mailtoHref(email, subject) {
 }
 
 function safeJsonLd(obj) {
-  return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/-->/g, "--\\u003e");
+  return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
 }
 
 export function renderStudioPage(data = loadStudioData()) {
