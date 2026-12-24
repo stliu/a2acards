@@ -95,6 +95,16 @@ test("production assets migrate the app studio and keep the registry discoverabl
     assert.match(xml, /<loc>https:\/\/a2acards\.com\/news\/<\/loc>/);
   }
 
+  const badgePage = await request("/badge/");
+  assert.equal(badgePage.status, 200);
+  assert.match(await badgePage.text(), localStylesheet, "badge page loads the site stylesheet");
+  assert.match(xml, /<loc>https:\/\/a2acards\.com\/badge\/<\/loc>/);
+  const listedBadge = await request("/badge/listed.svg");
+  assert.equal(listedBadge.status, 200);
+  assert.match(listedBadge.headers.get("content-type") ?? "", /^image\/svg\+xml\b/);
+  const badgeIndex = await (await request("/badge/listings.json")).json();
+  assert.ok(badgeIndex.some(([slug]) => slug === "a2acards-registry"));
+
   for (const image of ["/og-card.png", "/logo.png"]) {
     const response = await request(image);
     assert.equal(response.status, 200, image);

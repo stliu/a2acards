@@ -31,6 +31,7 @@ import {
   renderNewsJson,
   renderRssFeed,
 } from "./news.mjs";
+import { badgeListings, renderBadgePage } from "./badge-page.mjs";
 import { loadReports } from "./ecosystem-report.mjs";
 import {
   renderLlmsReportsSection,
@@ -615,6 +616,7 @@ export function renderCardPage(entry, related, totalCards, cssHref) {
             <pre class="overflow-x-auto rounded border border-[#E2E6EC] bg-[#F7F8FA] p-2.5 font-mono text-[11px] text-[#111418]">${esc(badgeMd)}</pre>
             <p class="text-[12px] text-[#4F5866]">HTML:</p>
             <pre class="overflow-x-auto rounded border border-[#E2E6EC] bg-[#F7F8FA] p-2.5 font-mono text-[11px] text-[#111418]">${esc(badgeHtml)}</pre>
+            <!-- seo:volatile --><a href="/badge/#agent=${encodeURIComponent(entry.slug)}" class="inline-flex text-[12px] font-medium text-[#0A7C59] hover:underline">Get a plain "Listed on a2acards" badge →</a><!-- /seo:volatile -->
           </section>
 
           ${
@@ -1088,6 +1090,17 @@ function main() {
 
   writePage("stats", renderStatsPage(fullIndex, cssHref));
 
+  writePage("badge", renderStaticShell({
+    title: "Agent Card Badge for Your README or Site | a2acards.com",
+    description: "Get badge code for an A2A agent listed on a2acards.com: a plain listed badge, or a status badge that follows the daily crawl.",
+    canonicalUrl: `${SITE_ORIGIN}/badge/`,
+    cssHref,
+    bodyHtml: renderPageLayout(fullIndex.total, "submit", `${renderBadgePage(SITE_ORIGIN)}
+    ${COPY_BUTTON_SCRIPT}`),
+  }));
+  fs.writeFileSync(path.join(distDir, "badge", "listings.json"), JSON.stringify(badgeListings(summaryIndex.entries)) + "\n", "utf8");
+  sitemapUrls.push(`${SITE_ORIGIN}/badge/`);
+
   writePage("guides", renderGuidesHub(fullIndex.total, cssHref));
   sitemapUrls.push(`${SITE_ORIGIN}/guides/`);
 
@@ -1307,6 +1320,7 @@ Use each entry's trust object for listing source, last recorded discovery check,
 - [Machine-readable submission contract](${SITE_ORIGIN}/submit/agent.json): GET the required fields, accepted categories, issue body example, and GitHub API endpoint.
 - [GitHub submission form](https://github.com/stliu/a2acards/issues/new?template=submit-agent-card.yml): Open an issue for a public HTTPS Agent Card URL and category.
 - [Seed file submission](https://github.com/stliu/a2acards#submit-a-pr): Open a pull request with one JSON file per card in registry/seeds/.
+- [Listing badge](${SITE_ORIGIN}/badge/): Markdown and HTML badge code for a listed agent. Optional, and it does not affect the listing.
 
 Check the registry and open submissions for the same discovery URL first. To submit without a browser, create an issue using the contract and your authorized GitHub connection. Use the returned issue URL to track review. Accepted seed submissions appear in the directory after a successful crawl and deployment.
 

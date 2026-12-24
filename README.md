@@ -64,6 +64,8 @@ Each listing has a detail page at `/cards/<slug>/` and a badge at `/badges/<slug
 [![A2A Cards status](https://a2acards.com/badges/a2acards-registry.svg)](https://a2acards.com/cards/a2acards-registry/)
 ```
 
+For a badge that never changes with the crawl, use `/badge/listed.svg` with the same card page link. [The badge page](https://a2acards.com/badge/) fills in the code for your listing.
+
 ## A2A agent
 
 The site is also an A2A v1.0 agent, described by its own [Agent Card](https://a2acards.com/.well-known/agent-card.json). Send it a message at `https://a2acards.com/a2a/v1`, over JSON-RPC (POST to that URL) or HTTP+JSON (`/a2a/v1/message:send`), to search cards by skill, category, binding, v1.0 validity and reachability, fetch one card, validate a card, or read the directory totals. See [how to call it](https://a2acards.com/guides/call-the-a2acards-agent/).
