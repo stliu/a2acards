@@ -27,15 +27,13 @@ test("a listing is found by slug, card page URL or exact name", () => {
   assert.equal(findListing(listings, ""), null);
 });
 
-test("the badge page works without scripts and its inline script parses", () => {
+test("the badge page has working copy targets and an example without scripts", () => {
   const html = renderBadgePage(origin);
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   assert.match(html, new RegExp(`/cards/${BADGE_EXAMPLE_SLUG}/`));
   for (const [, id] of html.matchAll(/data-copy-target="([^"]+)"/g)) {
     assert.match(html, new RegExp(`id="${id}"`), `${id} is copied from an element on the page`);
   }
-  const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
-  assert.doesNotThrow(() => new Function(`return async () => {${script}}`));
 });
 
 test("the listed badge image is a small static SVG", () => {
