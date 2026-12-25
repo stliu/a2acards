@@ -1,10 +1,10 @@
 {
-  "lastCrawledAt": "2026-12-24T18:50:31.201Z",
+  "lastCrawledAt": "2026-12-25T13:53:01.748Z",
   "probedCandidates": 401,
-  "online": 382,
-  "unreachableKept": 17,
-  "rejectedOrSkipped": 2,
-  "v1Valid": 235,
+  "online": 389,
+  "unreachableKept": 11,
+  "rejectedOrSkipped": 1,
+  "v1Valid": 236,
   "legacyV03": 157,
-  "mixed": 148
+  "mixed": 149
 }
