@@ -6,15 +6,12 @@ on:
 permissions:
   contents: write
 jobs:
-  probe:
+  smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix: { shard: [0, 1] }
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node discovery/probe.mjs discovery/out/list2.json.gz discovery/out/probe2-${{ matrix.shard }}.jsonl.gz ${{ matrix.shard }}/2
-      - run: bash discovery/save.sh probe2-${{ matrix.shard }}
+      - run: node discovery/smoke.mjs
+      - run: bash discovery/save.sh smoke
