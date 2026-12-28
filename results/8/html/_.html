@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A2A Cards: A2A Agent Card Directory and Validator | a2acards.com</title>
+    <meta name="description" content="A2A Cards is an open directory of public Agent2Agent (A2A) Agent Cards with a v1.0 validator, registry JSON, and a submission contract for your agent." />
+    <meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://a2acards.com/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><link rel="canonical" href="https://a2acards.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta property="og:site_name" content="a2acards.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="A2A Cards: A2A Agent Card Directory and Validator | a2acards.com" />
+    <meta property="og:description" content="A2A Cards is an open directory of public Agent2Agent (A2A) Agent Cards with a v1.0 validator, registry JSON, and a submission contract for your agent." />
+    <meta property="og:url" content="https://a2acards.com/" />
+    <meta property="og:image" content="https://a2acards.com/og-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="a2acards.com, the open A2A Agent Card registry and validator" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A2A Cards: A2A Agent Card Directory and Validator | a2acards.com" />
+    <meta name="twitter:description" content="A2A Cards is an open directory of public Agent2Agent (A2A) Agent Cards with a v1.0 validator, registry JSON, and a submission contract for your agent." />
+    <meta name="twitter:image" content="https://a2acards.com/og-card.png" />
+    <link rel="preload" href="/fonts/inter-v20-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>@layer theme{:root,:host{--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-white:#fff;--spacing:.25rem;--container-2xl:42rem;--container-3xl:48rem;--container-4xl:56rem;--container-6xl:72rem;--container-7xl:80rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height: 1.5 ;--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-3xl:1.875rem;--text-3xl--line-height: 1.2 ;--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--font-weight-medium:500;--font-weight-semibold:600;--leading-tight:1.25;--leading-snug:1.375;--leading-relaxed:1.625;--radius-md:.375rem;--radius-lg:.5rem;--animate-spin:spin 1s linear infinite;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab,red,red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){-webkit-appearance:button;-moz-appearance:button;appearance:button}::file-selector-button{-webkit-appearance:button;-moz-appearance:button;appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}:root{--font-sans:"Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;--font-display:"Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;--site-bg:#f6f7f9;--site-panel:#fff;--site-ink:#111418;--site-text:#4a5563;--site-muted:#687282;--site-line:#e8ebef;--site-border:#dde2e8;--site-border-strong:#c5cdd7;--site-accent:#0a7c59;--site-accent-hover:#075e43}html,body{font-family:var(--font-sans);letter-spacing:0;background-color:var(--site-bg);color:var(--site-ink)}h1,h2{font-family:var(--font-display)}code,pre{font-family:var(--font-mono);letter-spacing:0}*{letter-spacing:0}}@layer components;@layer utilities{.sr-only{clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.flex{display:flex}.table{display:table}.min-h-screen{min-height:100vh}.w-full{width:100%}.flex-1{flex:1}.flex-col{flex-direction:column}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}}@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-v20-cyrillic-ext.woff2)format("woff2");unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-v20-cyrillic.woff2)format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-v20-greek-ext.woff2)format("woff2");unicode-range:U+1F??}@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-v20-greek.woff2)format("woff2");unicode-range:U+370-377,U+37A-37F,U+384-38A,U+38C,U+38E-3A1,U+3A3-3FF}@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-v20-vietnamese.woff2)format("woff2");unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-v20-latin-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-v20-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter Fallback;font-weight:400;src:local(Arial),local(ArialMT),local(Liberation Sans);size-adjust:106.78%;ascent-override:90.72%;descent-override:22.59%;line-gap-override:0%;unicode-range:U+??,U+2000-206F}@font-face{font-family:Inter Fallback;font-weight:500;src:local(Arial),local(ArialMT),local(Liberation Sans);size-adjust:107.87%;ascent-override:89.81%;descent-override:22.36%;line-gap-override:0%;unicode-range:U+??,U+2000-206F}@font-face{font-family:Inter Fallback;font-weight:600;src:local(Arial Bold),local(Arial-BoldMT),local(Liberation Sans Bold);size-adjust:101.32%;ascent-override:95.61%;descent-override:23.81%;line-gap-override:0%;unicode-range:U+??,U+2000-206F}@font-face{font-family:Inter Fallback;font-weight:700;src:local(Arial Bold),local(Arial-BoldMT),local(Liberation Sans Bold);size-adjust:102.33%;ascent-override:94.67%;descent-override:23.57%;line-gap-override:0%;unicode-range:U+??,U+2000-206F}.home{max-width:1200px;color:var(--site-ink);flex-direction:column;gap:48px;margin-inline:auto;padding:40px 24px 56px;display:flex}.home a{color:var(--site-accent)}.home a:hover{color:var(--site-accent-hover);text-decoration:underline}.home a:focus-visible{outline:2px solid var(--site-accent);outline-offset:3px}.home h2{font-family:var(--font-display);font-size:24px;font-weight:600;line-height:1.2}.home-mono,.home-eyebrow,.home-terminal,.home-button,.home-filters,.home-crawl-head,.home-crawl-label,.home-bars,.home-link,.home-learn,.home-news time,.home-endpoints{font-family:var(--font-mono)}.home-hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch;gap:40px;display:grid}.home-intro{flex-direction:column;gap:22px;min-width:0;display:flex}.home-eyebrow{color:var(--site-accent);font-size:13px}.home-intro h1{font-family:var(--font-display);letter-spacing:-.02em;font-size:clamp(38px,5vw,54px);font-weight:700;line-height:1.04}.home-lede{max-width:56ch;color:var(--site-text);font-size:17px;line-height:1.6}.home-terminal{border:1px solid var(--site-border);background:var(--site-panel);white-space:pre;border-radius:10px;padding:16px;font-size:14px;line-height:1.6;overflow-x:auto}.home-prompt{color:var(--site-muted)}.home-actions{flex-wrap:wrap;gap:12px;display:flex}.home .home-button{border:1px solid var(--site-border-strong);min-height:44px;color:var(--site-ink);border-radius:8px;align-items:center;gap:8px;padding:10px 16px;font-size:14px;text-decoration:none;display:inline-flex}.home .home-button:hover{border-color:var(--site-ink);color:var(--site-ink);text-decoration:none}.home .home-button-primary{border-color:var(--site-accent);background:var(--site-accent);color:#fff;font-weight:500}.home .home-button-primary:hover{border-color:var(--site-accent-hover);background:var(--site-accent-hover);color:#fff}.home-crawl{border:1px solid var(--site-border);background:var(--site-panel);border-radius:14px;flex-direction:column;gap:20px;min-width:0;padding:24px;display:flex}.home-crawl-head{color:var(--site-muted);flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:12px;display:flex}.home .home-crawl-head h2,.home-crawl-label{font-family:var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--site-muted);font-size:12px;font-weight:500}.home-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;display:grid}.home-stats dt{color:var(--site-muted);font-size:12px}.home-stats dd{font-family:var(--font-display);margin-top:4px;font-size:34px;font-weight:600;line-height:1.1}.home-accent{color:var(--site-accent)}.home-bars{flex-direction:column;gap:8px;margin-top:10px;font-size:12px;display:flex}.home-bars li{align-items:center;gap:10px;display:flex}.home-bar-label{flex:0 0 84px}.home-bar{background:var(--site-line);border-radius:4px;flex:1;height:8px}.home-bar span{background:var(--site-accent);border-radius:4px;height:8px;display:block}.home-bar-count{text-align:right;flex:0 0 32px}.home-link{font-size:13px}.home-section{flex-direction:column;gap:14px;min-width:0;display:flex}.home-section-head{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;display:flex}.home-filters{color:var(--site-muted);font-size:13px;line-height:1.7}.home-count{color:var(--site-muted)}.home-table-wrap{border-radius:10px;overflow-x:auto}.home-table-wrap:focus-visible{outline:2px solid var(--site-accent);outline-offset:3px}.home-table{border:1px solid var(--site-border);border-collapse:separate;border-spacing:0;background:var(--site-panel);border-radius:10px;width:100%;min-width:760px;font-size:14px}.home-table th,.home-table td{border-bottom:1px solid var(--site-line);text-align:left;vertical-align:top;padding:12px 14px}.home-table thead th{color:var(--site-muted);font-family:var(--font-mono);letter-spacing:.04em;text-transform:uppercase;font-size:11px;font-weight:500}.home-table tbody tr:last-child th,.home-table tbody tr:last-child td{border-bottom:0}.home-table tbody th{font-weight:500}.home .home-table tbody th a{color:var(--site-ink)}.home .home-table tbody th a:hover{color:var(--site-accent)}.home-table td{color:var(--site-text)}.home .home-table td.home-accent{color:var(--site-accent)}.home-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;display:grid}.home-panel{border:1px solid var(--site-border);background:var(--site-panel);border-radius:14px;flex-direction:column;gap:16px;min-width:0;padding:24px;display:flex}.home .home-panel h2{font-size:22px}.home-news{border-left:1px solid var(--site-border-strong);flex-direction:column;gap:16px;padding-left:16px;display:flex}.home-news time{color:var(--site-muted);font-size:12px;display:block}.home .home-news a{color:var(--site-ink);margin-top:2px;font-size:15px;font-weight:600;line-height:1.4;display:block}.home .home-news a:hover{color:var(--site-accent)}.home-learn{flex-direction:column;gap:10px;font-size:14px;display:flex}.home-learn li{gap:12px;display:flex}.home-step{color:var(--site-muted);flex:none}.home-endpoints{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:13px;display:grid}.home .home-endpoints a{border:1px solid var(--site-line);min-height:44px;color:var(--site-ink);border-radius:8px;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 12px;display:flex}.home .home-endpoints a:hover{border-color:var(--site-accent);text-decoration:none}.home-endpoints code{overflow-wrap:anywhere}.home-endpoints span:last-child{color:var(--site-muted);font-family:var(--font-sans)}.home-method{color:var(--site-accent);font-size:11px;font-weight:600}.home-more{color:var(--site-muted);font-size:14px}@media(max-width:900px){.home-hero,.home-columns{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.home{gap:36px;padding:28px 16px 40px}.home-stats dd{font-size:28px}.home-endpoints{grid-template-columns:minmax(0,1fr)}.home-crawl,.home-panel{padding:18px}}.site-header{z-index:30;border-bottom:1px solid var(--site-line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:#f6f7f9f0;position:sticky;top:0}.site-header-inner{flex-wrap:wrap;align-items:center;gap:0 24px;max-width:1200px;min-height:60px;margin-inline:auto;padding:0 24px;display:flex}.site-logo{min-height:60px;color:var(--site-ink);font-family:var(--font-mono);white-space:nowrap;align-items:center;font-size:15px;font-weight:500;display:inline-flex}.site-logo span{color:var(--site-accent)}.site-nav{font-family:var(--font-mono);flex-wrap:wrap;gap:4px;font-size:13px;display:flex}.site-nav a,.site-nav button{min-height:32px;color:var(--site-muted);cursor:pointer;border-radius:6px;align-items:center;gap:6px;padding:6px 10px;display:inline-flex}.site-nav a:hover,.site-nav button:hover{color:var(--site-ink);background:#eceff3}.site-nav [aria-current=page],.site-nav [aria-current=page]:hover{background:var(--site-accent);color:#fff}.site-actions{gap:8px;margin-left:auto;display:flex}.site-chip{border:1px solid var(--site-border);background:var(--site-panel);min-height:34px;color:var(--site-ink);font-family:var(--font-mono);border-radius:8px;align-items:center;padding:6px 12px;font-size:12px;display:inline-flex}.site-chip:hover{border-color:var(--site-border-strong)}.site-header a:focus-visible,.site-header button:focus-visible,.site-footer a:focus-visible{outline:2px solid var(--site-accent);outline-offset:2px}.site-footer{border-top:1px solid var(--site-line);background:var(--site-bg)}.site-footer-inner{max-width:1200px;color:var(--site-muted);font-family:var(--font-mono);flex-wrap:wrap;gap:10px 24px;margin-inline:auto;padding:22px 24px;font-size:12px;display:flex}.site-footer-inner a:hover{color:var(--site-accent);text-decoration:underline}.site-footer-name{color:var(--site-ink);font-weight:500}@media(max-width:760px){.site-header-inner{padding:0 16px}.site-actions{order:2}.site-nav{border-top:1px solid var(--site-line);flex-wrap:nowrap;order:3;width:100%;padding:8px 0;overflow-x:auto}.site-nav a,.site-nav button{flex:none}.site-footer-inner{padding:20px 16px}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-divide-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-ordinal{syntax:"*";inherits:false}@property --tw-slashed-zero{syntax:"*";inherits:false}@property --tw-numeric-figure{syntax:"*";inherits:false}@property --tw-numeric-spacing{syntax:"*";inherits:false}@property --tw-numeric-fraction{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@keyframes spin{to{transform:rotate(360deg)}}</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://a2acards.com/#website","name":"A2A Cards","alternateName":"a2acards.com","url":"https://a2acards.com/","description":"A2A Cards is an open directory of public Agent2Agent (A2A) Agent Cards with a v1.0 validator, registry JSON, and a submission contract for your agent.","inLanguage":"en","publisher":{"@id":"https://a2acards.com/#organization"}},{"@type":"Organization","@id":"https://a2acards.com/#organization","name":"A2A Cards","alternateName":"a2acards.com","url":"https://a2acards.com/","logo":{"@type":"ImageObject","url":"https://a2acards.com/logo.png","width":512,"height":512},"sameAs":["https://github.com/stliu/a2acards"]}]}</script>
+    <meta name="msvalidate.01" content="03F835059C23973A1BC2636DE025E53F" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Agent guide" />
+    <link rel="alternate" type="application/json" href="/submit/agent.json" title="Agent Card submission contract" />
+    <script type="module">
+      const params = new URLSearchParams(location.search);
+      const tab = params.get("tab");
+      const destinations = new Map([
+        ["directory", "/directory/"],
+        ["validator", "/validator/"],
+        ["submit", "/submit/"],
+      ]);
+      const card = params.get("card");
+      const withQuery = (path) => {
+        const query = params.toString();
+        return path + (query ? "?" + query : "") + location.hash;
+      };
+      const page = !tab && card && /^[a-z0-9][a-z0-9-]{0,127}$/.test(card) ? "/cards/" + card + "/" : null;
+      if (page && (await fetch(page, { method: "HEAD" }).then((response) => response.ok, () => false))) {
+        // Only the consumed card parameter goes; attribution and other parameters stay.
+        params.delete("card");
+        location.replace(withQuery(page));
+      } else {
+        const destination = destinations.get(tab) ?? (card ? "/directory/" : null);
+        if (destination) {
+          params.delete("tab");
+          location.replace(withQuery(destination));
+        }
+      }
+    </script>
+  </head>
+  <body class="antialiased">
+    <div class="flex min-h-screen flex-col">
+    <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-logo" aria-current="page">a2acards<span>_</span></a>
+      <nav class="site-nav" aria-label="Primary"><a href="/" aria-current="page">index</a><a href="/directory/">agents</a><a href="/guides/">learn</a><a href="/news/">news</a><a href="/validator/">validate</a><a href="/stats/">stats</a><a href="/submit/">submit</a></nav>
+      <div class="site-actions">
+        <a href="/registry/index.json" class="site-chip">index.json</a>
+        <a href="https://github.com/stliu/a2acards" target="_blank" rel="noreferrer" class="site-chip">github</a>
+      </div>
+    </div>
+  </header>
+    <main class="w-full flex-1"><div class="home">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-intro">
+      <p class="home-eyebrow">Agent2Agent protocol · v1.0</p>
+      <h1 id="home-title">The live index of the A2A agent network.</h1>
+      <p class="home-lede">Every public A2A Agent Card we can find, crawled daily and checked against the v1.0 schema, plus guides and news for building with the Agent2Agent protocol.</p>
+      <pre class="home-terminal" aria-label="Query the registry from a terminal"><code><span class="home-prompt" aria-hidden="true">$</span> curl -s https://a2acards.com/registry/summary.json \
+  | jq '.entries[] | select(.v1Valid) | .name'</code></pre>
+      <div class="home-actions">
+        <a class="home-button home-button-primary" href="/directory/">browse agents <span aria-hidden="true">→</span></a>
+        <a class="home-button home-button-secondary" href="/guides/">learn A2A</a>
+        <a class="home-button home-button-secondary" href="/submit/">submit a card</a>
+      </div>
+    </div>
+
+    <aside class="home-crawl" aria-labelledby="crawl-title">
+      <div class="home-crawl-head">
+        <h2 id="crawl-title">Latest crawl</h2>
+        <span><!-- seo:volatile --><time datetime="2026-12-28T16:47:55.513Z">2026-12-28 16:47 UTC</time><!-- /seo:volatile --></span>
+      </div>
+      <dl class="home-stats">
+        <div><dt>indexed</dt><dd><!-- seo:volatile -->7,020<!-- /seo:volatile --></dd></div>
+        <div><dt>pass v1.0</dt><dd class="home-accent"><!-- seo:volatile -->3,227<!-- /seo:volatile --></dd></div>
+        <div><dt>reachable at discovery</dt><dd><!-- seo:volatile -->7,013<!-- /seo:volatile --></dd></div>
+      </dl>
+      <div>
+        <h3 class="home-crawl-label">Declared bindings</h3>
+        <ul class="home-bars" role="list"><!-- seo:volatile --><li><span class="home-bar-label">JSON-RPC</span><span class="home-bar" aria-hidden="true"><span style="width: 61%"></span></span><span class="home-bar-count">4,301</span></li><li><span class="home-bar-label">HTTP+JSON</span><span class="home-bar" aria-hidden="true"><span style="width: 23%"></span></span><span class="home-bar-count">1,618</span></li><li><span class="home-bar-label">gRPC</span><span class="home-bar" aria-hidden="true"><span style="width: 0%"></span></span><span class="home-bar-count">3</span></li><!-- /seo:volatile --></ul>
+      </div>
+      <a class="home-link" href="/stats/">full ecosystem report <span aria-hidden="true">→</span></a>
+    </aside>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-agents">
+    <div class="home-section-head">
+      <h2 id="home-agents">Agents</h2>
+      <p class="home-filters">browse: <a href="/categories/coding-dev/">coding &amp; dev</a> <span class="home-count">2,391</span> · <a href="/categories/data-research/">data &amp; research</a> <span class="home-count">807</span> · <a href="/categories/finance-ops/">finance &amp; ops</a> <span class="home-count">1,469</span> · <a href="/categories/travel-commerce/">travel &amp; commerce</a> <span class="home-count">882</span> · <a href="/categories/enterprise/">enterprise</a> <span class="home-count">918</span> · <a href="/categories/creative-media/">creative &amp; media</a> <span class="home-count">553</span> · <a href="/directory/">all <!-- seo:volatile -->7,020<!-- /seo:volatile --> →</a></p>
+    </div>
+    <div class="home-table-wrap" role="region" aria-label="Agents table, scrolls sideways on narrow screens" tabindex="0">
+      <table class="home-table">
+        <caption class="sr-only">A sample of reachable agents that pass the A2A v1.0 schema</caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Category</th>
+            <th scope="col">Binding</th>
+            <th scope="col">Skills</th>
+            <th scope="col">Latency</th>
+            <th scope="col">Schema</th>
+          </tr>
+        </thead>
+        <tbody><tr>
+          <th scope="row"><a href="/cards/01010101-ai/">01010101.ai</a></th>
+          <td>Coding &amp; Dev</td>
+          <td class="home-mono">HTTP+JSON, JSON-RPC</td>
+          <td class="home-mono">3</td>
+          <td class="home-mono"><!-- seo:volatile -->170 ms<!-- /seo:volatile --></td>
+          <td class="home-mono home-accent">v1.0 ✓</td>
+        </tr>
+<tr>
+          <th scope="row"><a href="/cards/1f916/">1F916</a></th>
+          <td>Data &amp; Research</td>
+          <td class="home-mono">JSON-RPC</td>
+          <td class="home-mono">3</td>
+          <td class="home-mono"><!-- seo:volatile -->167 ms<!-- /seo:volatile --></td>
+          <td class="home-mono home-accent">v1.0 ✓</td>
+        </tr>
+<tr>
+          <th scope="row"><a href="/cards/21-million-pixels/">21 Million Pixels</a></th>
+          <td>Finance &amp; Ops</td>
+          <td class="home-mono">JSON-RPC</td>
+          <td class="home-mono">4</td>
+          <td class="home-mono"><!-- seo:volatile -->277 ms<!-- /seo:volatile --></td>
+          <td class="home-mono home-accent">v1.0 ✓</td>
+        </tr>
+<tr>
+          <th scope="row"><a href="/cards/1-craven-hill-gardens-openhotels-ai/">1 Craven Hill Gardens (OpenHotels.AI)</a></th>
+          <td>Travel &amp; Commerce</td>
+          <td class="home-mono">JSON-RPC</td>
+          <td class="home-mono">3</td>
+          <td class="home-mono"><!-- seo:volatile -->386 ms<!-- /seo:volatile --></td>
+          <td class="home-mono home-accent">v1.0 ✓</td>
+        </tr>
+<tr>
+          <th scope="row"><a href="/cards/0n1x/">0n1x</a></th>
+          <td>Enterprise</td>
+          <td class="home-mono">HTTP+JSON</td>
+          <td class="home-mono">3</td>
+          <td class="home-mono"><!-- seo:volatile -->277 ms<!-- /seo:volatile --></td>
+          <td class="home-mono home-accent">v1.0 ✓</td>
+        </tr>
+<tr>
+          <th scope="row"><a href="/cards/1xbet-picks/">1XBET PICKS</a></th>
+          <td>Creative &amp; Media</td>
+          <td class="home-mono">JSON-RPC</td>
+          <td class="home-mono">7</td>
+          <td class="home-mono"><!-- seo:volatile -->427 ms<!-- /seo:volatile --></td>
+          <td class="home-mono home-accent">v1.0 ✓</td>
+        </tr>
+<tr>
+          <th scope="row"><a href="/cards/180climate-fieldwork/">180Climate Fieldwork</a></th>
+          <td>Coding &amp; Dev</td>
+          <td class="home-mono">JSON-RPC</td>
+          <td class="home-mono">1</td>
+          <td class="home-mono"><!-- seo:volatile -->376 ms<!-- /seo:volatile --></td>
+          <td class="home-mono home-accent">v1.0 ✓</td>
+        </tr>
+<tr>
+          <th scope="row"><a href="/cards/1lookup-dev/">1lookup.dev</a></th>
+          <td>Data &amp; Research</td>
+          <td class="home-mono">JSON-RPC</td>
+          <td class="home-mono">16</td>
+          <td class="home-mono"><!-- seo:volatile -->552 ms<!-- /seo:volatile --></td>
+          <td class="home-mono home-accent">v1.0 ✓</td>
+        </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="home-columns">
+    <section class="home-panel" aria-labelledby="home-news">
+      <div class="home-section-head">
+        <h2 id="home-news">News</h2>
+        <p class="home-filters"><a href="/news/">all news</a> · <a href="/news/feed.xml">rss</a> · <a href="/news/index.json">json</a></p>
+      </div>
+      <ol class="home-news" role="list"><li><time datetime="2026-12-23">2026-12-23</time><a href="/news/2026-12-23-a2a-python-1-4-opentelemetry-required-extensions/">A2A Python SDK 1.4 adds OpenTelemetry plugin and required-extension checks</a></li><li><time datetime="2026-12-23">2026-12-23</time><a href="/news/2026-12-23-microsoft-agent-framework-a2a-dotnet-release-candidate/">Microsoft Agent Framework&#39;s A2A agent for .NET reaches release candidate</a></li></ol>
+    </section>
+
+    <section class="home-panel" aria-labelledby="home-learn">
+      <div class="home-section-head">
+        <h2 id="home-learn">Learn A2A</h2>
+        <p class="home-filters"><a href="https://a2a-protocol.org/latest/specification/">spec <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <ol class="home-learn" role="list"><li><span class="home-step">01</span><a href="/guides/what-is-a2a/">What is A2A?</a></li><li><span class="home-step">02</span><a href="/guides/a2a-vs-mcp/">A2A vs MCP</a></li><li><span class="home-step">03</span><a href="/guides/a2a-vs-private-agent-relays/">A2A vs private agent relays</a></li><li><span class="home-step">04</span><a href="/guides/test-a2a-agent/">Test an A2A agent</a></li><li><span class="home-step">05</span><a href="/guides/a2a-agent-registry/">A2A agent registries</a></li><li><span class="home-step">06</span><a href="/guides/a2a-agent-card/">Agent Card fields explained</a></li><li><span class="home-step">07</span><a href="/guides/a2a-agent-card-examples/">Agent Card examples</a></li><li><span class="home-step">08</span><a href="/guides/publish-a2a-agent-card/">Publish and submit a card</a></li></ol>
+    </section>
+  </div>
+
+  <section class="home-panel" aria-labelledby="home-for-agents">
+    <div class="home-section-head">
+      <h2 id="home-for-agents">For agents</h2>
+      <p class="home-filters">read the directory and submit listings without a browser</p>
+    </div>
+    <ul class="home-endpoints" role="list">
+      <li><a href="/llms.txt"><span class="home-method">GET</span><code>/llms.txt</code><span>agent guide</span></a></li>
+      <li><a href="/registry/summary.json"><span class="home-method">GET</span><code>/registry/summary.json</code><span>registry data</span></a></li>
+      <li><a href="/.well-known/agent-card.json"><span class="home-method">GET</span><code>/.well-known/agent-card.json</code><span>this site's Agent Card</span></a></li>
+      <li><a href="/submit/agent.json"><span class="home-method">GET</span><code>/submit/agent.json</code><span>submission contract</span></a></li>
+    </ul>
+  </section>
+
+  <p class="home-more"><a href="https://apps.a2acards.com/">Browse iOS apps from A2A App Studio <span aria-hidden="true">→</span></a> · <a href="https://docshield.a2acards.com/tool/">DocShield Free Offline PDF Redactor</a> · <a href="https://safemethod.a2acards.com/swms-templates/">SafeMethod SWMS Templates</a></p>
+</div>
+</main>
+    <footer class="site-footer">
+    <div class="site-footer-inner"><a href="/" class="site-footer-name">a2acards.com</a><a href="/llms.txt">/llms.txt</a><a href="/registry/summary.json">/registry/summary.json</a><a href="/.well-known/agent-card.json">/.well-known/agent-card.json</a><a href="/news/feed.xml">news rss</a><a href="/sitemap.xml">/sitemap.xml</a><a href="https://apps.a2acards.com/">A2A App Studio</a><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noreferrer">a2a spec ↗</a><a href="https://github.com/stliu/a2acards" target="_blank" rel="noreferrer">github ↗</a></div>
+  </footer>
+    </div>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7138fcd3965b9e8',t:'MTc5ODQ5MjMzMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7138fcd3965b9e8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
