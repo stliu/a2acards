@@ -1,0 +1,15 @@
+import fs from "node:fs"; import zlib from "node:zlib";
+const UA = "a2acards-crawler/1.0 (+https://a2acards.com)"; const out = new URL("./out/", import.meta.url);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const log = []; const say = (...a) => { const s = a.map((x) => typeof x === "string" ? x : JSON.stringify(x)).join(" "); console.log(s); log.push(s); };
+async function get(url) { const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(90000) }); const text = await res.text(); return { status: res.status, text, headers: Object.fromEntries(res.headers) }; }
+const extra = {};
+// a2a-registry.org: the public list endpoint (no q, no token).
+{ const base = "https://api.a2a-registry.org/public/agents"; const by = new Map(); let total = null;
+  const add = (l) => { let n = 0; for (const a of l || []) if (!by.has(a.id)) { by.set(a.id, a); n++; } return n; };
+  for (const limit of [500, 3000]) { await sleep(3000); const r = await get(`${base}?limit=${limit}`); if (r.status !== 200) { say("org limit", limit, r.status, r.text.slice(0, 200)); continue; } const j = JSON.parse(r.text); total = j.total; say("org limit", limit, "got", j.agents.length, "total", total, "new", add(j.agents)); if (j.agents.length < limit) break; }
+  if (by.size < (total ?? 0)) for (const make of [(p) => `?limit=100&page=${p}`, (p) => `?limit=100&skip=${(p - 1) * 100}`, (p) => `?page=${p}`]) { await sleep(3000); const r = await get(base + make(Math.floor(by.size / 100) + 2)); if (r.status !== 200) { say("org", make(2), r.status); continue; } const n = add(JSON.parse(r.text).agents); say("org", make(2), "new", n); if (!n) continue; let dry = 0; for (let p = 1; p <= 80 && by.size < total && dry < 3; p++) { await sleep(2000); const q = await get(base + make(p)); if (q.status !== 200) { say("org stop", q.status); break; } dry = add(JSON.parse(q.text).agents) ? 0 : dry + 1; } if (by.size >= total) break; }
+  say("org size", by.size); extra["a2a-registry.org"] = [...by.values()].map((a) => ({ url: a.manifestUrl, std: a.protocolStd, status: a.status, id: a.packageName })); }
+// agent-tools.cloud: documented bulk export.
+{ const rows = []; let after = 0; for (let i = 0; i < 40; i++) { const r = await get(`https://agent-tools.cloud/api/v1/export?kind=a2a&limit=500&after_id=${after}`); if (r.status !== 200) { say("agent-tools stop", r.status, r.text.slice(0, 200)); break; } const j = JSON.parse(r.text); const list = j.items ?? j.results ?? j.agents ?? j.data ?? []; if (i === 0) say("agent-tools keys", Object.keys(j), Object.keys(list[0] || {}), JSON.stringify(list[0]).slice(0, 900)); rows.push(...list); if (!j.count || !list.length || !j.next_after_id) break; after = j.next_after_id; await sleep(2000); }
+  say("agent-tools rows", rows.length); extra["agent-tools.cloud"] = rows.map((x) => ({ url: x.card_url ?? x.agent_card_url ?? x.url ?? null, raw: undefined })); }
+fs.writeFileSync(new URL("harvest2.json.gz", out), zlib.gzipSync(JSON.stringify(extra))); fs.writeFileSync(new URL("harvest2.log", out), log.join("\n") + "\n");

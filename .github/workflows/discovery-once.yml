@@ -14,9 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node discovery/harvest.mjs
+      - run: node discovery/harvest2.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f discovery/out
-          git commit -m "discovery: harvest output" && git push
+          git commit -m "discovery: second harvest output" && git push
