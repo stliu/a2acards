@@ -12,18 +12,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        page: [fm]
+        page: [parity]
     env:
       ONLY: ${{ matrix.page }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - if: startsWith(matrix.page, 'p')
+        uses: actions/checkout@v4
+        with: { ref: perf/fast-first-paint, path: site }
+      - if: startsWith(matrix.page, 'p')
+        run: cd site && npm ci --silent && npm run build
       - run: mkdir -p "$RUNNER_TEMP/t" && cd "$RUNNER_TEMP/t" && npm init -y >/dev/null && npm i --no-save puppeteer-core lighthouse && cp "$GITHUB_WORKSPACE"/perf/*.mjs . 
       - run: cd "$RUNNER_TEMP/t" && bash "$GITHUB_WORKSPACE/perf/run.sh" "$RUNNER_TEMP/out"
       - if: always()
         run: |
-          mkdir -p results/$GITHUB_RUN_NUMBER && cp -r "$RUNNER_TEMP"/out/. results/$GITHUB_RUN_NUMBER/
+          rm -rf site; mkdir -p results/$GITHUB_RUN_NUMBER && cp -r "$RUNNER_TEMP"/out/. results/$GITHUB_RUN_NUMBER/
           git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add -f results && git commit -qm "perf results $GITHUB_RUN_NUMBER $ONLY"
           for i in $(seq 1 15); do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 6 + 1)); done

@@ -1,6 +1,7 @@
 out=$1; mkdir -p $out
 export BASE=https://a2acards.com
 curl -s --compressed $BASE/registry/directory.json -o dir.json -w "directory.json %{size_download} ttfb %{time_starttransfer} total %{time_total}\n" | cat
+if [ "$ONLY" = parity ]; then node serve.mjs "$GITHUB_WORKSPACE/site/dist" 8099 & sleep 1; mkdir -p $out/shots; node parity.mjs https://a2acards.com http://localhost:8099 $out/shots; exit; fi
 [ "$ONLY" = fm ] && { node fm.mjs $out; exit; }
 case "$ONLY" in m*) bash "$GITHUB_WORKSPACE/perf/miss.sh" $out; exit;; esac
 mkdir -p $out/html
