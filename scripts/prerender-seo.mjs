@@ -80,7 +80,8 @@ function bindingChipHtml(binding) {
   return `<span title="${esc(binding)}" class="inline-block max-w-[240px] truncate rounded border px-1.5 py-0.5 font-mono text-[11px] font-medium leading-4 ${cls}">${esc(binding)}</span>`;
 }
 
-const FONT_LINKS = `<link rel="preload" href="${INTER_LATIN_URL}" as="font" type="font/woff2" crossorigin />`;
+// Fetched early, but after everything the first paint needs: the fallback has the same width.
+const FONT_LINKS = `<link rel="preload" href="${INTER_LATIN_URL}" as="font" type="font/woff2" fetchpriority="low" crossorigin />`;
 
 function listStatusBadgesHtml(entry) {
   const valid = entry.v1Valid && !entry.mcpUrl;
