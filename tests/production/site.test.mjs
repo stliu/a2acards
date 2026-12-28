@@ -85,10 +85,10 @@ test("production assets migrate the app studio and keep the registry discoverabl
   assert.doesNotMatch(xml, /<loc>https:\/\/a2acards\.com\/apps\/?<\/loc>/);
 
   // The app pages come fully rendered, so the first paint doesn't wait for the script.
-  const directory = await (await request("/directory/")).text();
-  const firstPage = JSON.parse(directory.match(/id="directory-first-page">([\s\S]*?)<\/script>/)[1]);
+  const directoryHtml = await (await request("/directory/")).text();
+  const firstPage = JSON.parse(directoryHtml.match(/id="directory-first-page">([\s\S]*?)<\/script>/)[1]);
   assert.equal(firstPage.length, 24);
-  for (const { slug } of firstPage) assert.ok(directory.includes(`href="/cards/${slug}/"`), `directory lists ${slug}`);
+  for (const { slug } of firstPage) assert.ok(directoryHtml.includes(`href="/cards/${slug}/"`), `directory lists ${slug}`);
   const fullDirectory = await (await request("/registry/directory.json")).json();
   assert.deepEqual(firstPage, fullDirectory.entries.slice(0, 24), "the full index starts with the same listings");
   assert.match(await (await request("/validator/")).text(), /<textarea id="card-json-editor"/);
