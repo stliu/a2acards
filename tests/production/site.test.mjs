@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
+import { gzipSync } from "node:zlib";
 import { unstable_startWorker } from "wrangler";
 
-const localStylesheet = /<link rel="stylesheet" href="\/assets\/[^"]+\.css"/;
+// The styles are in the page itself (scripts/inline-css.mjs), with nothing to wait for.
+const siteStyles = /<style>(?:(?!<\/style>)[\s\S])*--site-ink:/;
 
 test("production assets migrate the app studio and keep the registry discoverable", { timeout: 120_000 }, async (t) => {
   // The build already ran the prerender once. A second run against the same
@@ -51,13 +54,13 @@ test("production assets migrate the app studio and keep the registry discoverabl
   assert.match(html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "", studioLink);
   assert.match(html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "", studioLink);
   assert.doesNotMatch(html, /href="\/apps\/?"/);
-  assert.match(html, localStylesheet, "home page loads the site stylesheet");
+  assert.match(html, siteStyles, "home page carries the site styles");
 
   const cardSlug = fs.readdirSync("dist/cards", { withFileTypes: true }).find((entry) => entry.isDirectory())?.name;
   assert.ok(cardSlug, "at least one card page was pre-rendered");
   const card = await request(`/cards/${cardSlug}/`);
   assert.equal(card.status, 200);
-  assert.match(await card.text(), localStylesheet, "card page loads the site stylesheet");
+  assert.match(await card.text(), siteStyles, "card page carries the site styles");
 
   // Crawled listings show their 30-day uptime; the curated first-party card is not crawled.
   const summary = JSON.parse(fs.readFileSync("dist/registry/summary.json", "utf8"));
@@ -101,7 +104,7 @@ test("production assets migrate the app studio and keep the registry discoverabl
 
   const badgePage = await request("/badge/");
   assert.equal(badgePage.status, 200);
-  assert.match(await badgePage.text(), localStylesheet, "badge page loads the site stylesheet");
+  assert.match(await badgePage.text(), siteStyles, "badge page carries the site styles");
   assert.match(xml, /<loc>https:\/\/a2acards\.com\/badge\/<\/loc>/);
   const listedBadge = await request("/badge/listed.svg");
   assert.equal(listedBadge.status, 200);
@@ -133,7 +136,7 @@ test("production assets migrate the app studio and keep the registry discoverabl
     const id = reportFile.replace(/\.json$/, "");
     const reportPage = await request(`/reports/${id}/`);
     assert.equal(reportPage.status, 200);
-    assert.match(await reportPage.text(), localStylesheet, "report page loads the site stylesheet");
+    assert.match(await reportPage.text(), siteStyles, "report page carries the site styles");
     const reportData = await request(`/reports/${id}.json`);
     assert.match(reportData.headers.get("content-type") ?? "", /^application\/json\b/);
     assert.equal((await reportData.json()).id, id);
@@ -263,4 +266,47 @@ test("production assets migrate the app studio and keep the registry discoverabl
   assert.match(inquiryJson.reference_code, /^STD-\d{8}-[A-F0-9]{6}$/);
 
   assert.equal((await request("/apps/missing/")).status, 404);
+});
+
+// Limits that keep the first paint fast. They read dist/, so they don't depend on the network.
+// Raising one is a decision to make the site slower: check the page in Lighthouse first.
+test("pages paint from their HTML alone and stay within the speed budget", () => {
+  const kb = (content) => gzipSync(content).length / 1024;
+  const page = (route) => fs.readFileSync(path.join("dist", route, "index.html"), "utf8");
+  const cards = fs.readdirSync("dist/cards", { withFileTypes: true }).filter((entry) => entry.isDirectory());
+  const cardSizes = cards.map(({ name }) => [fs.statSync(path.join("dist/cards", name, "index.html")).size, name]);
+  const middleCard = cardSizes.sort(([a], [b]) => a - b)[cardSizes.length >> 1][1];
+
+  const budgets = {
+    "": 16,
+    directory: 24,
+    validator: 24,
+    submit: 24,
+    stats: 24,
+    guides: 16,
+    "guides/what-is-a2a": 16,
+    news: 16,
+    "categories/coding-dev": 40,
+    [`cards/${middleCard}`]: 24,
+  };
+  for (const [route, budget] of Object.entries(budgets)) {
+    const size = kb(page(route));
+    console.log(`/${route}: ${size.toFixed(1)} KB of ${budget} KB`);
+    assert.ok(size <= budget, `/${route} is ${size.toFixed(1)} KB compressed, over its ${budget} KB budget`);
+  }
+
+  for (const route of [...Object.keys(budgets), ...cards.map(({ name }) => `cards/${name}`)]) {
+    const html = page(route);
+    const head = html.slice(0, html.indexOf("</head>"));
+    assert.doesNotMatch(head, /<link\b[^>]*\brel="(?:stylesheet|preconnect|dns-prefetch)"/, `/${route} waits for another file or host`);
+    assert.doesNotMatch(head, /<script(?![^>]*\b(?:type="(?:module|application\/ld\+json)"|async|defer))/, `/${route} has a blocking script`);
+  }
+
+  const font = page("").match(/<link rel="preload" href="([^"]+)" as="font"/)?.[1];
+  assert.ok(font && new RegExp(`url\\(["']?${font.replaceAll(".", "\\.")}["']?\\)`).test(page("")), "the preloaded font is the one the styles use");
+  assert.ok(fs.statSync(path.join("dist", font)).size <= 50 * 1024, "the preloaded font is at most 50 KB");
+  const scripts = fs.readdirSync("dist/assets").filter((name) => name.endsWith(".js"));
+  const scriptSize = scripts.reduce((sum, name) => sum + kb(fs.readFileSync(path.join("dist/assets", name))), 0);
+  console.log(`scripts: ${scriptSize.toFixed(1)} KB`);
+  assert.ok(scriptSize <= 125, `the scripts are ${scriptSize.toFixed(1)} KB compressed, over their 125 KB budget`);
 });
