@@ -1,0 +1,102 @@
+<article class="mx-auto max-w-3xl space-y-8">
+  <header class="space-y-3 border-b border-[#E2E6EC] pb-6">
+    <h1 class="text-3xl font-semibold leading-tight text-[#111418] sm:text-4xl">AI Catalog: list your A2A agents in /.well-known/ai-catalog.json</h1>
+    <p class="text-base leading-relaxed text-[#4F5866]">An AI Catalog is one JSON file that lists the agents and other AI tools on your domain. The A2A 1.1 draft names it as the preferred way to find public agents. This guide shows a working file, how to serve it, and why it does not replace your Agent Card yet.</p>
+  </header>
+
+<section class="space-y-3" aria-labelledby="status">
+<h2 id="status" class="text-xl font-semibold text-[#111418]">Status: both specifications are drafts</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">Checked on December 28, 2026.</p>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li><strong>AI Catalog</strong> is at <a class="font-medium text-[#176345] underline underline-offset-2" href="https://github.com/Agent-Card/ai-catalog/blob/main/specification/ai-catalog.md">version 0.9</a>, a release candidate for 1.0. It is a separate project from A2A and also covers MCP servers, skills and datasets.</li>
+<li><strong>A2A 1.1</strong> is a release candidate too. Its <a class="font-medium text-[#176345] underline underline-offset-2" href="https://github.com/a2aproject/A2A/blob/dev-1.1/docs/topics/agent-discovery.md">discovery guide</a> marks the AI Catalog as preferred for public agents. The released A2A 1.0 does not mention the file.</li>
+</ul>
+<p class="text-sm leading-relaxed text-[#4F5866]">Keep serving <code>/.well-known/agent-card.json</code>. Clients on 1.0 look there, and the 1.1 draft keeps it as an option for a domain with a single agent.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="why">
+<h2 id="why" class="text-xl font-semibold text-[#111418]">Why a catalog</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]"><code>/.well-known/agent-card.json</code> can hold one card, so a domain can only announce one agent there. A catalog lists as many as you like. Each entry points to an Agent Card at any URL, or contains the card itself.</p>
+<div class="overflow-x-auto rounded-lg border border-[#E2E6EC]"><table class="w-full border-collapse text-left text-sm">
+<thead><tr><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]"></th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]"><code>agent-card.json</code></th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]"><code>ai-catalog.json</code></th></tr></thead>
+<tbody>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Agents per domain</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">One</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Many</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Contains</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">The full Agent Card</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">A list of links or embedded cards</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Other tool types</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">No</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Yes, such as MCP servers</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Status</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Released in A2A 1.0</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Draft</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="space-y-3" aria-labelledby="minimal-example">
+<h2 id="minimal-example" class="text-xl font-semibold text-[#111418]">A minimal catalog</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">This file lists two A2A agents:</p>
+<pre class="overflow-x-auto rounded-lg bg-[#122a21] p-4 text-xs leading-relaxed text-[#e2f2e7]"><code class="language-json">{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Example Corp",
+    "identifier": "agents.example.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:agents.example.com:assistant:a2a",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://agents.example.com/assistant/agent-card.json",
+      "displayName": "Assistant",
+      "description": "Answers questions about Example Corp products."
+    },
+    {
+      "identifier": "urn:air:agents.example.com:analytics:a2a",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://agents.example.com/analytics/agent-card.json"
+    }
+  ]
+}</code></pre>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li><code>specVersion</code> and <code>entries</code> are required. <code>host</code> is optional, but a catalog needs it to reach the specification&#39;s &quot;Discoverable&quot; level.</li>
+<li>Each entry needs an <code>identifier</code>, a <code>type</code>, and either <code>url</code> or <code>data</code>, never both. Use <code>data</code> to embed the card in the catalog.</li>
+<li>For an A2A agent, <code>type</code> is <code>application/a2a-agent-card+json</code>.</li>
+<li>The suggested identifier form is <code>urn:air:{publisher}:{name}</code> with an optional <code>:{kind}</code> at the end. Use a domain you control as the publisher, and keep the identifier the same when the URL changes.</li>
+<li>If you add a <code>version</code>, it must equal the <code>version</code> in the Agent Card.</li>
+</ul>
+</section>
+
+<section class="space-y-3" aria-labelledby="spec-version">
+<h2 id="spec-version" class="text-xl font-semibold text-[#111418]">Which specVersion to write</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">The examples you will find disagree. The AI Catalog specification says to write <code>"0.9"</code> for the current release candidate, and that 0.9 is not an alias for 1.0. Its own beginner pages and the A2A discovery guide show <code>"1.0"</code>, which the AI Catalog project describes as the planned final version.</p>
+<p class="text-sm leading-relaxed text-[#4F5866]">We suggest <code>"0.9"</code>, because the specification requires the version you actually implement. Plan to update the file when 1.0 is final.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="serve">
+<h2 id="serve" class="text-xl font-semibold text-[#111418]">Serve the file</h2>
+<ol class="list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li>Put the file at <code>https://your-domain/.well-known/ai-catalog.json</code>, over HTTPS.</li>
+<li>Send it as <code>Content-Type: application/ai-catalog+json</code>. Clients should also accept <code>application/json</code>.</li>
+<li>If browser apps should read it, add <code>Access-Control-Allow-Origin: *</code>. That is our advice, not a rule in the specification.</li>
+<li>If the file lives elsewhere, announce it with a link in your HTML, or with an HTTP <code>Link</code> header:</li>
+</ol>
+<pre class="overflow-x-auto rounded-lg bg-[#122a21] p-4 text-xs leading-relaxed text-[#e2f2e7]"><code class="language-html">&lt;link rel="ai-catalog" href="/catalog/ai.json" type="application/ai-catalog+json"&gt;</code></pre>
+<p class="text-sm leading-relaxed text-[#4F5866]">Then check what you published:</p>
+<pre class="overflow-x-auto rounded-lg bg-[#122a21] p-4 text-xs leading-relaxed text-[#e2f2e7]"><code class="language-bash">curl --fail --silent --show-error --include --max-time 10 -- \
+  'https://agents.example.com/.well-known/ai-catalog.json'</code></pre>
+<p class="text-sm leading-relaxed text-[#4F5866]">Open each entry&#39;s <code>url</code> as well, and check every card in the <a class="font-medium text-[#176345] underline underline-offset-2" href="/validator/">validator</a>. The validator checks Agent Cards, not catalogs.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="safety">
+<h2 id="safety" class="text-xl font-semibold text-[#111418]">Reading a catalog safely</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">A catalog is a list of claims. Anyone can write any agent&#39;s name into theirs.</p>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li>Compare the domain in the <code>identifier</code> and in the <code>url</code> with the domain you fetched the catalog from. A catalog may list other publishers&#39; agents.</li>
+<li>Fetch only <code>https</code> URLs, refuse ones that resolve to private or loopback addresses, and limit the size and time of each fetch.</li>
+<li>Treat embedded cards and descriptions as untrusted input.</li>
+<li>Before you call an agent, check its card for <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/sign-a2a-agent-card/">signatures</a> and <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-security/">authentication</a>. AI Catalog has its own optional signatures, called Trust Manifests.</li>
+</ul>
+<p class="text-sm leading-relaxed text-[#4F5866]">Leave internal agents out of a public catalog. The A2A draft lets you serve a different catalog from an authenticated URL for those.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="worth-it">
+<h2 id="worth-it" class="text-xl font-semibold text-[#111418]">Is it worth adding now?</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">Add one if your domain has several public agents, or if you want to be ready for 1.1 clients. It is a small static file. With a single agent on A2A 1.0, the well-known Agent Card is still what matters. A catalog also doesn&#39;t submit you anywhere: to appear in this directory, <a class="font-medium text-[#176345] underline underline-offset-2" href="/submit/">submit your card</a>.</p>
+<p class="text-sm leading-relaxed text-[#4F5866]">For the rest of the 1.1 draft, see <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-v1-1/">A2A 1.1 (release candidate)</a>. For registries and directories, see <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-agent-registry/">how agents find each other</a>.</p>
+</section>
+</article>

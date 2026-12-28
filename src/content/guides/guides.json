@@ -54,7 +54,7 @@
       "description": "How A2A agent discovery works: the well-known URI, Google Cloud and AWS agent registries that store Agent Cards, public directories, and how to get listed.",
       "keywords": ["A2A agent registry", "A2A agent discovery", "agent registry"],
       "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23"
+      "dateModified": "2026-12-28"
     },
     {
       "slug": "a2a-agent-card",
@@ -85,6 +85,20 @@
       "keywords": ["publish A2A Agent Card", "well-known agent-card.json"],
       "datePublished": "2026-12-01",
       "dateModified": "2026-12-08"
+    },
+    {
+      "slug": "ai-catalog",
+      "section": "agent-cards",
+      "title": "AI Catalog: list your A2A agents in /.well-known/ai-catalog.json",
+      "navTitle": "AI Catalog (ai-catalog.json)",
+      "description": "Publish an ai-catalog.json for your A2A agents: a working example, which specVersion to use, how to serve it, and why you still need agent-card.json.",
+      "keywords": ["ai-catalog.json", "AI Catalog", "A2A agent discovery", "well-known ai-catalog.json"],
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "checkedAgainst": {
+        "label": "AI Catalog 0.9 specification (release candidate)",
+        "url": "https://github.com/Agent-Card/ai-catalog/blob/main/specification/ai-catalog.md"
+      }
     },
     {
       "slug": "sign-a2a-agent-card",
