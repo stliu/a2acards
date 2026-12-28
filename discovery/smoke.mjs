@@ -13,3 +13,4 @@ for (let i = 0; i < 40; i++) { const t0 = Date.now(); const [r, b] = await get("
 t2.sort((a, b) => a - b); say("a2a", JSON.stringify(st), "median", t2[20], "max", t2[39]);
 fs.writeFileSync(new URL("./out/smoke.log", import.meta.url), log.join("\n") + "\n");
 // rerun 1798488286
+// rerun 1798488622
