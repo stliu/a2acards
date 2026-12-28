@@ -50,6 +50,7 @@ For a crawled listing, update the hosted JSON and the next successful crawl can 
 | Full catalog with embedded Agent Cards | [`/registry/index.json`](https://a2acards.com/registry/index.json) |
 | Individual registry entry | `/registry/cards/<slug>.json` |
 | Registry's own Agent Card | [`/.well-known/agent-card.json`](https://a2acards.com/.well-known/agent-card.json) |
+| AI Catalog (0.9 draft) with the site's own agent | [`/.well-known/ai-catalog.json`](https://a2acards.com/.well-known/ai-catalog.json) |
 | Agent guide | [`/llms.txt`](https://a2acards.com/llms.txt) |
 | Agent guide with every guide and listing | [`/llms-full.txt`](https://a2acards.com/llms-full.txt) |
 | Markdown view of a listing, category, or guide | `/cards/<slug>.md`, `/categories/<slug>.md`, `/guides/<slug>.md` |

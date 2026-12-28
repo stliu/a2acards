@@ -51,3 +51,17 @@ test("directory entry carries the same card the site serves", () => {
   assert.equal(registryEntry.cardUrl, "https://a2acards.com/.well-known/agent-card.json");
   assert.deepEqual(registryEntry.card, publicCard);
 });
+
+// AI Catalog 0.9, a release candidate: https://github.com/Agent-Card/ai-catalog
+test("own AI Catalog lists only the site's own agent, at the URL that serves its card", () => {
+  const catalog = readJson("public/.well-known/ai-catalog.json");
+  assert.equal(catalog.specVersion, "0.9");
+  assert.ok(catalog.host.displayName);
+  assert.equal(catalog.entries.length, 1);
+  const [entry] = catalog.entries;
+  assert.match(entry.identifier, /^urn:air:a2acards\.com:[^:]+(?::[^:]+)?$/);
+  assert.equal(entry.type, "application/a2a-agent-card+json");
+  assert.equal(entry.url, registryEntry.cardUrl);
+  assert.equal(entry.displayName, publicCard.name);
+  assert.ok(!("data" in entry), "an entry has either url or data");
+});
