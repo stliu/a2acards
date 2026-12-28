@@ -91,6 +91,30 @@ export function loadModeration(registryDir) {
   return { ignoreClaims: config.ignoreClaims ?? [], hidden: config.hidden ?? [] };
 }
 
+/**
+ * Discovery URLs found through other public directories (registry/discovered.json).
+ * Only the URL is kept. The crawler reads each card from the publisher's own server and
+ * adds it when it passes the A2A v1.0 schema.
+ */
+export function loadDiscovered(registryDir) {
+  const label = "registry/discovered.json";
+  const filePath = path.join(registryDir, "discovered.json");
+  if (!fs.existsSync(filePath)) return [];
+  const urls = readJson(filePath, label)?.urls;
+  if (!Array.isArray(urls)) throw new Error(`${label}: expected { "urls": [...] }`);
+  const seen = new Set();
+  for (const raw of urls) {
+    const url = isSafePublicHttpsUrl(raw);
+    if (!url || url.username || url.password) {
+      throw new Error(`${label}: ${JSON.stringify(raw)} is not a public HTTPS URL without credentials`);
+    }
+    const key = canonicalKey(raw);
+    if (seen.has(key)) throw new Error(`${label}: duplicate discovery URL ${raw}`);
+    seen.add(key);
+  }
+  return urls;
+}
+
 export function loadRegistrySources(registryDir) {
   const config = readJson(path.join(registryDir, "sources.json"), "registry/sources.json");
   if (config === null || typeof config !== "object" || Array.isArray(config)) {

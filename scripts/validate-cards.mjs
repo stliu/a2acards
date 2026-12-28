@@ -5,7 +5,7 @@ import {
   validateAgentCard,
   validateRegistryEntry,
 } from "../src/lib/a2a-validator.js";
-import { loadModeration, loadRegistrySources } from "./registry-sources.mjs";
+import { loadDiscovered, loadModeration, loadRegistrySources } from "./registry-sources.mjs";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
 const cardsDir = path.join(rootDir, "registry", "cards");
@@ -19,6 +19,7 @@ try {
   console.log(`OK   registry/seeds/ (${seeds.length} seeds validated)`);
   loadModeration(path.join(rootDir, "registry"));
   console.log("OK   registry/moderation.json");
+  console.log(`OK   registry/discovered.json (${loadDiscovered(path.join(rootDir, "registry")).length} URLs)`);
 } catch (error) {
   failed = true;
   console.error(`FAIL ${error.message}`);

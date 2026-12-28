@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "15 6 * * *"
   workflow_dispatch:
+    inputs:
+      new_only:
+        description: Only add URLs that are not listed yet
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,7 +38,7 @@ jobs:
         run: npm ci
 
       - name: Crawl and verify live A2A Agent Cards
-        run: npm run crawl
+        run: npm run crawl -- ${{ inputs.new_only && '--new-only' || '' }}
 
       - name: Validate and build static registry
         run: |
