@@ -14,3 +14,4 @@ t2.sort((a, b) => a - b); say("a2a", JSON.stringify(st), "median", t2[20], "max"
 fs.writeFileSync(new URL("./out/smoke.log", import.meta.url), log.join("\n") + "\n");
 // rerun 1798488286
 // rerun 1798488622
+// rerun 1798488902
