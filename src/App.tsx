@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { Bell, CheckCircle2, ChevronLeft, ChevronRight, Globe, Radio, Search, Signature, X } from "lucide-react";
+import { BadgeCheck, Bell, CheckCircle2, ChevronLeft, ChevronRight, Globe, Radio, Search, Signature, X } from "lucide-react";
 import summaryData from "./generated/registry-summary.json";
 import { CORE_PROTOCOL_BINDINGS, REGISTRY_CATEGORIES } from "./lib/a2a-schema";
 import type { RegistryCategory, RegistrySummaryIndex, RegistrySummaryItem } from "./lib/a2a-schema";
@@ -57,6 +57,7 @@ export function App() {
   const [onlyStreaming, setOnlyStreaming] = useState(initial.filters.streaming);
   const [onlyPush, setOnlyPush] = useState(initial.filters.push);
   const [onlySigned, setOnlySigned] = useState(initial.filters.signed);
+  const [onlyClaimed, setOnlyClaimed] = useState(initial.filters.claimed);
   const [page, setPage] = useState(initial.filters.page);
   const [validatorJson, setValidatorJson] = useState(VALIDATOR_PRESETS.minimalV1.json);
   const [selectedItem, setSelectedItem] = useState<RegistrySummaryItem | null>(() => {
@@ -76,6 +77,7 @@ export function App() {
     onlyStreaming,
     onlyPush,
     onlySigned,
+    onlyClaimed,
   ].join("|");
   const [lastFilterKey, setLastFilterKey] = useState(filterKey);
   if (filterKey !== lastFilterKey) {
@@ -102,6 +104,7 @@ export function App() {
       if (onlyStreaming && !item.streaming) return false;
       if (onlyPush && !item.pushNotifications) return false;
       if (onlySigned && !item.signed) return false;
+      if (onlyClaimed && item.trust?.publisherClaim?.status !== "claimed") return false;
       if (!q) return true;
 
       const haystack = [
@@ -118,7 +121,7 @@ export function App() {
 
       return haystack.includes(q);
     });
-  }, [deferredSearch, selectedCategory, selectedBinding, onlyV1Valid, onlyReachable, onlyStreaming, onlyPush, onlySigned]);
+  }, [deferredSearch, selectedCategory, selectedBinding, onlyV1Valid, onlyReachable, onlyStreaming, onlyPush, onlySigned, onlyClaimed]);
 
   const totalPages = Math.max(1, Math.ceil(filteredEntries.length / PAGE_SIZE));
   const safePage = clampPage(page, totalPages);
@@ -140,6 +143,7 @@ export function App() {
         streaming: onlyStreaming,
         push: onlyPush,
         signed: onlySigned,
+        claimed: onlyClaimed,
         page: safePage,
       });
     }
@@ -162,6 +166,7 @@ export function App() {
     onlyStreaming,
     onlyPush,
     onlySigned,
+    onlyClaimed,
     safePage,
   ]);
 
@@ -173,7 +178,8 @@ export function App() {
     onlyReachable ||
     onlyStreaming ||
     onlyPush ||
-    onlySigned;
+    onlySigned ||
+    onlyClaimed;
 
   function resetFilters() {
     setSearchQuery("");
@@ -184,6 +190,7 @@ export function App() {
     setOnlyStreaming(false);
     setOnlyPush(false);
     setOnlySigned(false);
+    setOnlyClaimed(false);
   }
 
   function handleOpenInValidator(jsonText: string) {
@@ -377,6 +384,21 @@ export function App() {
                   >
                     <Signature className="h-3.5 w-3.5" />
                     <span>Signature data</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-pressed={onlyClaimed}
+                    title="The publisher claimed the listing from its Agent Card"
+                    onClick={() => setOnlyClaimed((v) => !v)}
+                    className={`inline-flex h-7 items-center gap-1 rounded border px-2 text-[12px] font-medium transition-colors ${
+                      onlyClaimed
+                        ? "border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]"
+                        : "border-[#E2E6EC] bg-white text-[#4F5866] hover:border-[#98A2B3]"
+                    }`}
+                  >
+                    <BadgeCheck className="h-3.5 w-3.5" />
+                    <span>Claimed</span>
                   </button>
                 </div>
 

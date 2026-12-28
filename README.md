@@ -38,9 +38,15 @@ CI validates the seed files and rejects duplicate discovery URLs after normaliza
 
 In your PR description, include the discovery URL, any related issue, and what you checked. The [external seed check](.github/workflows/seed-ci.yml) scans open fork PRs to `main` on a five-minute schedule. It runs validation, tests, and a build for an addition of exactly one seed file. It reads the seed as JSON and uses the scripts and dependencies from `main`. GitHub shows the result on the checked commit as `a2acards/seed-ci`. Other fork changes go through maintainer review. To check that the agent itself responds, try a read-only request against the interface advertised by the card and mention any authentication it requires.
 
+### Claim a listing
+
+Publishers can claim their listing from their own Agent Card, with no account or issue. Add the `https://a2acards.com/extensions/listing/v1` extension to `capabilities.extensions`, with `params.cardUrl` set to the card's discovery URL. The next crawl marks the listing as claimed and applies the optional `category`, `repoUrl` and `hidden` values. See the [claim guide](https://a2acards.com/guides/claim-your-listing/).
+
+A claim shows control of the Agent Card, not of the agent's endpoints. Maintainers can add a discovery URL to `ignoreClaims` or `hidden` in [`registry/moderation.json`](registry/moderation.json), which wins over the card.
+
 ### Update an existing listing
 
-For a crawled listing, update the hosted JSON and the next successful crawl can pick it up. To change the category or optional links for a listing with a seed, edit its existing file under `registry/seeds/`. For a curated listing, update the existing manifest and keep its `slug` so its detail page, JSON, and badge URLs stay valid. If the discovery URL changes, open an issue linking to the current listing and the new URL.
+For a crawled listing, update the hosted JSON and the next successful crawl can pick it up. To change the category or link, [claim the listing](#claim-a-listing), or edit its existing file under `registry/seeds/` if it has one. For a curated listing, update the existing manifest and keep its `slug` so its detail page, JSON, and badge URLs stay valid. If the discovery URL changes, open an issue linking to the current listing and the new URL.
 
 ## Registry data
 
@@ -55,7 +61,7 @@ For a crawled listing, update the hosted JSON and the next successful crawl can 
 | Agent guide with every guide and listing | [`/llms-full.txt`](https://a2acards.com/llms-full.txt) |
 | Markdown view of a listing, category, or guide | `/cards/<slug>.md`, `/categories/<slug>.md`, `/guides/<slug>.md` |
 
-The registry JSON includes a `trust` object with the listing source, last recorded discovery check, A2A v1.0 schema result, declared endpoint hosts, ownership verification status, and listing report URL. Discovery and schema checks cover the listing document. Endpoint ownership is currently unverified, and the legacy `status` and `signed` fields describe card metadata only.
+The registry JSON includes a `trust` object with the listing source, last recorded discovery check, A2A v1.0 schema result, declared endpoint hosts, publisher claim, ownership verification status, and listing report URL. Discovery and schema checks cover the listing document. Endpoint ownership is currently unverified, and the legacy `status` and `signed` fields describe card metadata only.
 
 Crawled listings also have an `uptime` object: on how many of the last 30 UTC days the daily crawl fetched the Agent Card (`reachable` of `checks`), and `percent` once there are at least 7 checked days (`null` before that). The full entry adds `days`, one character per day, oldest first: `1` fetched, `0` fetch failed, `.` not checked. This measures the discovery URL only, not the agent's endpoints. The crawl keeps the history in [`registry/crawled/uptime.json`](registry/crawled/uptime.json), one fixed-length row per listing, and drops rows for listings it prunes. Curated listings are not crawled and have no uptime.
 
@@ -65,7 +71,7 @@ Each listing has a detail page at `/cards/<slug>/` and a badge at `/badges/<slug
 [![A2A Cards status](https://a2acards.com/badges/a2acards-registry.svg)](https://a2acards.com/cards/a2acards-registry/)
 ```
 
-For a badge that never changes with the crawl, use `/badge/listed.svg` with the same card page link. [The badge page](https://a2acards.com/badge/) fills in the code for your listing.
+For a badge that never changes with the crawl, use `/badge/listed.svg` with the same card page link. Claimed listings also have `/badge/claimed/<slug>.svg`. [The badge page](https://a2acards.com/badge/) fills in the code for your listing.
 
 ## A2A agent
 
