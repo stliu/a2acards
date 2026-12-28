@@ -1,0 +1,136 @@
+<article class="mx-auto max-w-3xl space-y-8">
+  <header class="space-y-3 border-b border-[#E2E6EC] pb-6">
+    <h1 class="text-3xl font-semibold leading-tight text-[#111418] sm:text-4xl">A2A 1.1 release candidate: what changes from 1.0</h1>
+    <p class="text-base leading-relaxed text-[#4F5866]">A2A 1.1 adds two-way streaming, an ordered task timeline and client-written artifacts to the Agent2Agent protocol. It is not final. This guide explains each change, what it means for your Agent Card, and which parts have already moved since the release candidate was tagged.</p>
+  </header>
+
+<section class="space-y-3" aria-labelledby="status">
+<h2 id="status" class="text-xl font-semibold text-[#111418]">Status: a release candidate, not a release</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">Checked on December 28, 2026. The A2A project tagged <a class="font-medium text-[#176345] underline underline-offset-2" href="https://github.com/a2aproject/A2A/tree/v1.1.0-rc"><code>v1.1.0-rc</code></a> on October 29, 2026. Work has continued on the <a class="font-medium text-[#176345] underline underline-offset-2" href="https://github.com/a2aproject/A2A/tree/dev-1.1"><code>dev-1.1</code> branch</a>, most recently on December 8, and there is no final 1.1 tag. The released version is still 1.0, with <a class="font-medium text-[#176345] underline underline-offset-2" href="https://github.com/a2aproject/A2A/tree/v1.0.1">1.0.1</a> as its latest patch.</p>
+<p class="text-sm leading-relaxed text-[#4F5866]">So treat everything below as a draft. Field names can still change, and some did after the release candidate: see <a class="font-medium text-[#176345] underline underline-offset-2" href="#after-the-tag">what changed after the tag</a>. Production agents should keep declaring <code>"protocolVersion": "1.0"</code>.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="at-a-glance">
+<h2 id="at-a-glance" class="text-xl font-semibold text-[#111418]">The changes at a glance</h2>
+<div class="overflow-x-auto rounded-lg border border-[#E2E6EC]"><table class="w-full border-collapse text-left text-sm">
+<thead><tr><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">Area</th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">A2A 1.0</th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">A2A 1.1 draft</th></tr></thead>
+<tbody>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Streaming</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">The agent streams to the client</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>SendLiveMessage</code> also lets the client send while the agent works</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Task record</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>history</code>, a list of messages</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>timeline</code>, ordered by a <code>generation</code> counter; <code>history</code> is deprecated</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Artifacts</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Written by the agent</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Clients can write them too, if the card sets <code>capabilities.userArtifacts</code></td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Waiting for updates</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Poll, stream or webhook</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Adds long-polling on <code>GetTask</code></td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Concurrent clients</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">No guard</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>ifGenerationMatch</code> rejects a message sent against an old task state</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Public discovery</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>/.well-known/agent-card.json</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>/.well-known/ai-catalog.json</code> preferred; the 1.0 path stays an option</td></tr>
+</tbody>
+</table></div>
+<p class="text-sm leading-relaxed text-[#4F5866]">The draft keeps 1.0 fields working: servers go on filling deprecated ones such as <code>history</code> for the whole 1.x line, and they are removed in 2.0.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="send-live-message">
+<h2 id="send-live-message" class="text-xl font-semibold text-[#111418]">Two-way streaming with SendLiveMessage</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">In 1.0, <code>SendStreamingMessage</code> takes one message and streams events back. In the 1.1 draft, <a class="font-medium text-[#176345] underline underline-offset-2" href="https://github.com/a2aproject/A2A/blob/dev-1.1/docs/specification.md#3112-send-live-message"><code>SendLiveMessage</code></a> keeps both directions open, so a client can add instructions or files while the agent is still working. It has the same name in JSON-RPC and gRPC, and is <code>POST /message:live</code> in HTTP+JSON.</p>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li><strong>On gRPC</strong>, both directions share one connection.</li>
+<li><strong>On HTTP</strong>, the first call&#39;s response stays open and carries the events. To send more, the client makes extra short calls to the same operation. Each of those returns the current task as an acknowledgement and does not repeat events.</li>
+</ul>
+<p class="text-sm leading-relaxed text-[#4F5866]">A stream belongs to one task. The first request either sends a message or subscribes to an existing task. If the agent can&#39;t accept one input, it answers with a <code>StreamError</code> for that input and the stream stays open.</p>
+<p class="text-sm leading-relaxed text-[#4F5866]">There is no separate capability flag. An agent offers live messages under <code>capabilities.streaming</code>, and an agent without it must return <code>UnsupportedOperationError</code>.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="timeline">
+<h2 id="timeline" class="text-xl font-semibold text-[#111418]">Generation and the task timeline</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">Every task gets a <code>generation</code> number. It starts at 1 and goes up by exactly 1 each time the task changes, whether that is a status update, a client message or an artifact chunk. Events carry the number too, which gives clients three things:</p>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li><strong>Order.</strong> Sort by <code>generation</code>, not by timestamps.</li>
+<li><strong>Gap detection.</strong> If you see 4 and then 6, you missed something. Call <code>GetTask</code> to catch up.</li>
+<li><strong>Support detection.</strong> A value of 0 means the server does not implement generations, so don&#39;t rely on them.</li>
+</ul>
+<p class="text-sm leading-relaxed text-[#4F5866]">The new <code>timeline</code> field lists client messages and agent statuses in that order. In this example the agent wrote an artifact at generation 3, so the timeline skips that number. Timestamps are left out to keep it short:</p>
+<pre class="overflow-x-auto rounded-lg bg-[#122a21] p-4 text-xs leading-relaxed text-[#e2f2e7]"><code class="language-json">{
+  "id": "task-7f3a",
+  "contextId": "ctx-21",
+  "status": { "state": "TASK_STATE_COMPLETED" },
+  "generation": "4",
+  "timeline": [
+    {
+      "generation": "1",
+      "message": {
+        "messageId": "msg-1",
+        "role": "ROLE_USER",
+        "parts": [{ "text": "Summarize the release notes" }]
+      }
+    },
+    { "generation": "2", "status": { "state": "TASK_STATE_WORKING" } },
+    { "generation": "4", "status": { "state": "TASK_STATE_COMPLETED" } }
+  ],
+  "artifacts": [
+    {
+      "artifactId": "summary",
+      "role": "ROLE_AGENT",
+      "parts": [{ "text": "Three breaking changes..." }],
+      "startGeneration": "3",
+      "endGeneration": "3"
+    }
+  ]
+}</code></pre>
+<p class="text-sm leading-relaxed text-[#4F5866]">The numbers are strings because the proto type is <code>int64</code>, which <a class="font-medium text-[#176345] underline underline-offset-2" href="https://protobuf.dev/programming-guides/json/">ProtoJSON</a> writes as a JSON string. Parse them before you compare.</p>
+<p class="text-sm leading-relaxed text-[#4F5866]">A client that asks for version 1.1 also receives a new stream event, <code>messageUpdate</code>, when a client message is added to the task. Clients on 1.0 don&#39;t get it.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="user-artifacts">
+<h2 id="user-artifacts" class="text-xl font-semibold text-[#111418]">Client-written artifacts and userArtifacts</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">In 1.0, artifacts are the agent&#39;s output. In the 1.1 draft a client can send them as well, in the <code>artifactUpdates</code> field of a send request, for example to hand over a document the agent should edit. Each artifact has a <code>role</code> that records who created it.</p>
+<p class="text-sm leading-relaxed text-[#4F5866]">The agent has to opt in with a new Agent Card capability, <code>userArtifacts</code>:</p>
+<pre class="overflow-x-auto rounded-lg bg-[#122a21] p-4 text-xs leading-relaxed text-[#e2f2e7]"><code class="language-json">{
+  "capabilities": {
+    "streaming": true,
+    "userArtifacts": true
+  }
+}</code></pre>
+<p class="text-sm leading-relaxed text-[#4F5866]">Without it, a request that carries <code>artifactUpdates</code> must fail with <code>UnsupportedOperationError</code>. When you create a task, you still need a <code>message</code> that says what to do with the artifacts. The message can only be left out when you add artifacts to an existing task.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="smaller-changes">
+<h2 id="smaller-changes" class="text-xl font-semibold text-[#111418]">Smaller changes</h2>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li><strong>Long-polling.</strong> Pass <code>currentGeneration</code> to <code>GetTask</code>, and the server should hold the request until the task moves past that number or a timeout is reached.</li>
+<li><strong>Safe follow-ups.</strong> Set <code>ifGenerationMatch</code> when you send a message. If the task has changed since, the agent returns the new <code>TaskGenerationMismatchError</code>: JSON-RPC <code>-32010</code>, HTTP 409, gRPC <code>ABORTED</code>.</li>
+<li><strong>Resuming a stream.</strong> <code>SubscribeToTask</code> accepts <code>lastSeenGeneration</code>. The server continues from there or sends a full snapshot.</li>
+<li><strong>Paused tasks.</strong> <code>TASK_STATE_INPUT_REQUIRED</code> and <code>TASK_STATE_AUTH_REQUIRED</code> should not close a stream by themselves.</li>
+<li><strong>gRPC addresses.</strong> An interface with the <code>GRPC</code> binding should give its <code>url</code> as <code>hostname:port</code>.</li>
+<li><strong>Subscribe over HTTP+JSON.</strong> The method table now lists <code>GET /tasks/{id}:subscribe</code>. The 1.0.1 text said <code>POST</code>, although its proto file already used <code>GET</code>.</li>
+<li><strong>Agent Card media type.</strong> The draft names <code>application/a2a-agent-card+json</code> for card documents. Its IANA registration is only proposed.</li>
+</ul>
+</section>
+
+<section class="space-y-3" aria-labelledby="after-the-tag">
+<h2 id="after-the-tag" class="text-xl font-semibold text-[#111418]">What changed after the release candidate was tagged</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">If you build against 1.1 now, note which draft your tools follow. These parts differ between the <code>v1.1.0-rc</code> tag and the <code>dev-1.1</code> branch as of December 28, 2026:</p>
+<div class="overflow-x-auto rounded-lg border border-[#E2E6EC]"><table class="w-full border-collapse text-left text-sm">
+<thead><tr><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">Part</th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]"><code>v1.1.0-rc</code> tag</th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]"><code>dev-1.1</code> branch</th></tr></thead>
+<tbody>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Field that sends input in a live request</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>sendMessage</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>request</code></td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Choosing how much of a task to return</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>timelineLength</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>view</code> (<code>taskView</code> when sending), full or summary</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Timestamps</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Only <code>status.timestamp</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>createdAt</code> and <code>updatedAt</code> on tasks, <code>timestamp</code> on events; <code>status.timestamp</code> is deprecated</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Agent Card at the interface URL</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Not mentioned</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Recommended: answer a GET on the interface URL with the card</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="space-y-3" aria-labelledby="sdk-support">
+<h2 id="sdk-support" class="text-xl font-semibold text-[#111418]">SDK support</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">The Python SDK has the furthest release we found: <a class="font-medium text-[#176345] underline underline-offset-2" href="https://github.com/a2aproject/a2a-python/releases/tag/v1.5.0-rc.0">a2a-python v1.5.0-rc.0</a>, a pre-release from December 22, 2026. Its changelog lists <code>SendLiveMessage</code>, task generations, long-polling, client artifacts and the later <code>view</code> field, so it follows the newer draft and not the October tag. It also makes 1.1 its current protocol version, so check which version your card declares before you deploy it.</p>
+<p class="text-sm leading-relaxed text-[#4F5866]">The JavaScript, Go and Rust repositories have 1.1 work on branches or on main. We did not find <code>SendLiveMessage</code> or <code>userArtifacts</code> in the latest tagged releases of the JavaScript, Go, Rust, Java or .NET SDKs. For the released versions, see the <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-sdks/">SDK overview</a>.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="what-to-do-now">
+<h2 id="what-to-do-now" class="text-xl font-semibold text-[#111418]">What to do now</h2>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li><strong>Running a 1.0 agent?</strong> Nothing is required. Keep your card on 1.0 and <a class="font-medium text-[#176345] underline underline-offset-2" href="/validator/">check it in the validator</a>.</li>
+<li><strong>Writing a client?</strong> Skip stream events you don&#39;t recognize instead of failing on them. The 1.1 draft requires this, and it costs nothing in 1.0.</li>
+<li><strong>Trying 1.1?</strong> Add a second <code>supportedInterfaces</code> entry with <code>"protocolVersion": "1.1"</code> and keep the 1.0 entry, so existing clients still connect. Pin your SDK version.</li>
+<li><strong>Sending requests?</strong> Set <code>A2A-Version</code> to the version the interface declares. Agents must reject versions they don&#39;t support.</li>
+</ul>
+<p class="text-sm leading-relaxed text-[#4F5866]">For how these objects work in the released version, see <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-tasks-messages-parts/">tasks, messages and parts</a> and <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-protocol-bindings/">protocol bindings</a>.</p>
+</section>
+</article>

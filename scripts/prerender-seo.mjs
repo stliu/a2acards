@@ -237,8 +237,12 @@ function renderGuideBreadcrumb(guide) {
       </nav>`;
 }
 
+// Most guides follow the released specification. A guide on a draft names its own in guides.json.
+const GUIDE_SPEC = { label: "A2A v1.0 specification", url: "https://a2a-protocol.org/latest/specification/" };
+
 function renderGuideFooter(guide, previous, next) {
-  const updated = `<p class="text-[13px] text-[#6B7482]">Last updated <time datetime="${esc(guide.dateModified)}">${esc(formatGuideDate(guide.dateModified))}</time>. Checked against the <a class="${linkClass}" href="https://a2a-protocol.org/latest/specification/">A2A v1.0 specification</a>.</p>`;
+  const spec = guide.checkedAgainst ?? GUIDE_SPEC;
+  const updated = `<p class="text-[13px] text-[#6B7482]">Last updated <time datetime="${esc(guide.dateModified)}">${esc(formatGuideDate(guide.dateModified))}</time>. Checked against the <a class="${linkClass}" href="${esc(spec.url)}">${esc(spec.label)}</a>.</p>`;
   const pager = [
     previous
       ? `<a href="/guides/${esc(previous.slug)}/" class="block rounded-lg border border-[#E2E6EC] bg-white p-4 hover:border-[#98A2B3]"><span class="block text-[12px] text-[#6B7482]">Previous</span><span class="mt-1 block text-sm font-medium text-[#111418]">${esc(previous.navTitle || previous.title)}</span></a>`
