@@ -6,12 +6,16 @@ export interface Registry {
   v1Compliant: number;
   legacyV03: number;
   schemaErrors: number;
-  /** Empty until /registry/directory.json has loaded. */
+  byCategory: Record<string, number>;
+  /** Every listing when `complete`. Before that, the first page of the directory or nothing. */
   entries: RegistrySummaryItem[];
+  complete: boolean;
 }
 
-/** Totals known at build time, for pages that don't need the listings. */
-export const REGISTRY_TOTALS: Registry = { ...meta, entries: [] };
+/** The totals known at build time, with the listings that the page already has. */
+export function startRegistry(entries: RegistrySummaryItem[] = []): Registry {
+  return { ...meta, entries, complete: false };
+}
 
 let pending: Promise<Registry> | null = null;
 
@@ -21,12 +25,29 @@ export function loadRegistry(): Promise<Registry> {
     .then(async (response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const index = await response.json();
-      const { v1Compliant, legacyV03, schemaErrors } = index.stats;
-      return { total: index.total, v1Compliant, legacyV03, schemaErrors, entries: index.entries };
+      const { v1Compliant, legacyV03, schemaErrors, byCategory } = index.stats;
+      return { total: index.total, v1Compliant, legacyV03, schemaErrors, byCategory, entries: index.entries, complete: true };
     })
     .catch((error) => {
       pending = null;
       throw error;
     });
   return pending;
+}
+
+/** Runs `task` once the page has loaded and the browser is idle. Returns a function that cancels it. */
+export function whenIdle(task: () => void): () => void {
+  let cancelled = false;
+  const run = () => { if (!cancelled) task(); };
+  const schedule = () => {
+    if (cancelled) return;
+    if ("requestIdleCallback" in window) window.requestIdleCallback(run, { timeout: 2000 });
+    else setTimeout(run, 200);
+  };
+  if (document.readyState === "complete") schedule();
+  else window.addEventListener("load", schedule, { once: true });
+  return () => {
+    cancelled = true;
+    window.removeEventListener("load", schedule);
+  };
 }

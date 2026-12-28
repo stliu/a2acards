@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { homeRedirectScript } from "./home-redirect.mjs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { extractInterfaces, validateAgentCard } from "../src/lib/a2a-validator.js";
 import { buildConnectSnippets, connectNotice } from "../src/lib/connect-snippets.js";
 import { safeHttpUrl } from "../src/lib/listing-trust.js";
@@ -998,28 +999,6 @@ function renderStatsPage(fullIndex, cssHref) {
   });
 }
 
-function renderDirectoryContent(summaryIndex) {
-  return `<div class="space-y-5">
-    <div class="space-y-1 border-b border-[#E2E6EC] pb-5">
-      <h1 class="text-[22px] font-semibold">A2A Agent Card Directory</h1>
-      <p class="text-[14px] text-[#4F5866]">Browse ${summaryIndex.total} public Agent Cards by capability and protocol binding. <a href="/stats/" class="text-[#0A7C59] hover:underline">Ecosystem report</a></p>
-    </div>
-    <nav class="flex flex-wrap gap-2" aria-label="Agent categories">
-      ${Object.entries(CATEGORY_SLUGS).map(([name, slug]) => `<a href="/categories/${slug}/" class="rounded-md border border-[#E2E6EC] bg-white px-3 py-1.5 text-[13px] font-medium hover:border-[#0A7C59]">${esc(name)}</a>`).join("\n")}
-    </nav>
-    <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" aria-label="Agent Cards">
-      ${summaryIndex.entries.slice(0, PAGE_SIZE).map((item) => `<li>
-        <a href="/cards/${encodeURIComponent(item.slug)}/" class="block h-full rounded-lg border border-[#E2E6EC] bg-white p-4 hover:border-[#0A7C59]">
-          <span class="flex flex-wrap items-center gap-2">${listStatusBadgesHtml(item)}<span class="text-[12px] text-[#0A7C59]">${esc(item.category)}</span></span>
-          <h2 class="mt-1 text-[15px] font-semibold">${esc(item.name)}</h2>
-          <p class="mt-2 line-clamp-2 text-[13px] leading-relaxed text-[#4F5866]">${esc(item.description)}</p>
-          <p class="mt-2 text-[12px] text-[#6B7482]">${esc(item.bindings.join(" · "))}</p>
-        </a>
-      </li>`).join("\n")}
-    </ul>
-  </div>`;
-}
-
 // Set in main(): puts the site styles into a finished page.
 let withStyles = (html) => html;
 
@@ -1032,7 +1011,8 @@ function writePage(routePath, html) {
   writeHtml(path.join(routePath, "index.html"), html);
 }
 
-function writeRouteSpaHtml(baseIndexHtml, routePath, { title, description, canonicalUrl, bodyHtml }) {
+/** A page of the React app, as the app itself renders it (src/entry-server.tsx). */
+function writeRouteSpaHtml(baseIndexHtml, routePath, { title, description, canonicalUrl, appHtml, dataHtml = "" }) {
   let html = baseIndexHtml;
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
   html = html.replace(
@@ -1055,13 +1035,14 @@ function writeRouteSpaHtml(baseIndexHtml, routePath, { title, description, canon
     /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
     `<meta property="og:url" content="${esc(canonicalUrl)}" />`
   );
-  const appRoot = /<div id="root">(?:<!-- prerender:start -->[\s\S]*?<!-- prerender:end -->)?<\/div>/;
-  if (!appRoot.test(html)) throw new Error("Cannot find the app root in the Vite entry page.");
-  html = html.replace(appRoot, () => `<div id="root"><!-- prerender:start -->${bodyHtml}<!-- prerender:end --></div>`);
+  const emptyRoot = '<div id="root"></div>';
+  if (!html.includes(emptyRoot)) throw new Error("Cannot find the app root in the Vite entry page.");
+  // Cloudflare must not rewrite e-mail addresses in here, or the HTML no longer matches the app.
+  html = html.replace(emptyRoot, () => `<!--email_off--><div id="root">${appHtml}</div>${dataHtml}<!--/email_off-->`);
   writePage(routePath, html);
 }
 
-function main() {
+async function main() {
   const fullIndex = JSON.parse(fs.readFileSync(path.join(generatedDir, "registry-full.json"), "utf8"));
   const summaryIndex = JSON.parse(fs.readFileSync(path.join(generatedDir, "registry-summary.json"), "utf8"));
   const indexPath = path.join(distDir, "index.html");
@@ -1077,11 +1058,8 @@ function main() {
   // The React pages render more than their first HTML shows, so they get every rule.
   withStyles = (html) => inlineStyles(html, cssHref, html.includes('<div id="root">') ? siteCss : pageStyles(html));
   const sitemapUrls = ["/", "/directory/", "/validator/", "/stats/", "/submit/"].map((route) => SITE_ORIGIN + route);
-  const spaLayout = (route, content) => renderPageLayout(
-    fullIndex.total,
-    route,
-    `<main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">${content}</main>`
-  );
+  const { renderApp } = await import(pathToFileURL(path.join(generatedDir, "ssr", "entry-server.js")).href);
+  const firstPage = summaryIndex.entries.slice(0, PAGE_SIZE).map(directoryItem);
 
   // 1. Pre-render SPA tool routes with tailored SEO meta
   writeRouteSpaHtml(baseIndexHtml, "directory", {
@@ -1089,35 +1067,22 @@ function main() {
     description:
       "Browse public Agent2Agent Agent Cards by capability, protocol binding, and category. Inspect a card's interfaces, skills, and discovery details.",
     canonicalUrl: `${SITE_ORIGIN}/directory/`,
-    bodyHtml: spaLayout("directory", renderDirectoryContent(summaryIndex)),
+    appHtml: renderApp("/directory/", firstPage),
+    dataHtml: `<script type="application/json" id="directory-first-page">${JSON.stringify(firstPage).replace(/</g, "\\u003c")}</script>`,
   });
   writeRouteSpaHtml(baseIndexHtml, "validator", {
     title: "A2A v1.0 Agent Card Validator & v0.3 Migration Checker | a2acards.com",
     description:
       "Validate /.well-known/agent-card.json manifests against the A2A v1.0 schema, detect deprecated v0.3 fields, and preview directory cards.",
     canonicalUrl: `${SITE_ORIGIN}/validator/`,
-    bodyHtml: spaLayout("validator", `<div class="space-y-3">
-      <h1 class="text-[22px] font-semibold">A2A v1.0 Agent Card Validator</h1>
-      <p class="text-[14px] text-[#4F5866]">Paste Agent Card JSON or fetch it from its discovery URL to check required fields, protocol bindings, and v0.3 migration diagnostics.</p>
-      <a href="/guides/a2a-v0-3-to-v1/" class="text-[14px] text-[#0A7C59] underline">Read the v0.3 to v1.0 migration guide</a>
-    </div>`),
+    appHtml: renderApp("/validator/"),
   });
   writeRouteSpaHtml(baseIndexHtml, "submit", {
     title: "Submit an A2A Agent Card to a2acards.com | Open Registry",
     description:
       "Request a listing for a public A2A Agent Card URL through GitHub. Agents can submit using the machine-readable contract.",
     canonicalUrl: `${SITE_ORIGIN}/submit/`,
-    bodyHtml: spaLayout("submit", `<div class="space-y-3">
-      <h1 class="text-[22px] font-semibold">Submit an Agent Card</h1>
-      <p class="text-[14px] text-[#4F5866]">Submit a public HTTPS discovery URL and choose a category. The GitHub issue tracks review and accepted cards appear after crawling and deployment.</p>
-      <ul class="space-y-2 text-[14px] text-[#0A7C59]">
-        <li><a href="https://github.com/stliu/a2acards/issues/new?template=submit-agent-card.yml" class="underline">Open a GitHub issue</a></li>
-        <li><a href="https://github.com/stliu/a2acards#submit-a-pr" class="underline">Submit a pull request</a></li>
-        <li><a href="/submit/agent.json" class="underline">Agent submission contract (JSON)</a></li>
-        <li><a href="/guides/publish-a2a-agent-card/" class="underline">How to publish an Agent Card</a></li>
-        <li><a href="/guides/claim-your-listing/" class="underline">Claim or take down your listing</a></li>
-      </ul>
-    </div>`),
+    appHtml: renderApp("/submit/"),
   });
 
   const homeDescription =
@@ -1475,4 +1440,4 @@ ${Object.entries(CATEGORY_SLUGS)
   );
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) await main();
