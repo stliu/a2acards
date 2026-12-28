@@ -3,7 +3,6 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { serializeCrawl } from "../scripts/crawl-cards.mjs";
 import { directoryItem, fitIndex } from "../scripts/registry-files.mjs";
 import { loadDiscovered } from "../scripts/registry-sources.mjs";
 import { emptyHistory, recordCrawl } from "../src/lib/uptime.js";
@@ -35,14 +34,6 @@ test("directory items keep what the directory page and the agent read", () => {
   assert.deepEqual(item.health, { latencyMs: 12 });
   assert.equal(item.v1Valid, true);
   assert.equal("streaming" in item, false);
-});
-
-test("crawl data has one entry per line and reads back unchanged", () => {
-  const payload = { schemaVersion: "1.0", total: 2, entries: [{ slug: "a", card: { name: "A\nB" } }, { slug: "b" }] };
-  const text = serializeCrawl(payload);
-  assert.deepEqual(JSON.parse(text), payload);
-  assert.equal(text.trimEnd().split("\n").length, 4);
-  assert.deepEqual(JSON.parse(serializeCrawl({ total: 0, entries: [] })), { total: 0, entries: [] });
 });
 
 test("listings a run did not check keep their recorded day", () => {

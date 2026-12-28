@@ -1,5 +1,5 @@
 // One-off: rebuild registry/crawled/uptime.json from the crawl results that
-// are already in git history (each daily crawl commits registry/crawled/cards.json).
+// are already in git history (each daily crawl commits registry/crawled/).
 //
 // Every day it replays is a real crawl result: a listing counts as fetched only
 // if that crawl recorded health.status "online" for it. Needs full git history
@@ -10,6 +10,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { CRAWL_PATHS, readCrawlAt } from "./crawl-store.mjs";
 import {
   addDays,
   normalizeHistory,
@@ -20,7 +21,6 @@ import {
 } from "../src/lib/uptime.js";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
-const relPath = "registry/crawled/cards.json";
 const outPath = path.join(rootDir, "registry", "crawled", "uptime.json");
 
 const args = process.argv.slice(2);
@@ -60,13 +60,13 @@ export function replay(snapshots) {
 }
 
 function main() {
-  const shas = git("log", "--format=%H", "--reverse", ref, "--", relPath).split("\n").filter(Boolean);
+  const shas = git("log", "--format=%H", "--reverse", ref, "--", ...CRAWL_PATHS).split("\n").filter(Boolean);
   const payloads = [];
   for (const sha of shas) {
     try {
-      payloads.push(JSON.parse(git("show", `${sha}:${relPath}`)));
+      payloads.push(readCrawlAt(rootDir, sha));
     } catch {
-      // Commit deleted or broke the file; nothing to replay from it.
+      // No readable crawl result at this commit; nothing to replay from it.
     }
   }
   const snapshots = snapshotsFromPayloads(payloads);

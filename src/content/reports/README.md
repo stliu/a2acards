@@ -31,7 +31,7 @@ Then open a pull request titled `Report: A2A ecosystem report, <Month YYYY>`.
 
 - **Period:** every daily crawl after the previous report's last crawl, up to `--until`. The first report (2026-12) starts at the first crawl in history.
 - **Comparison:** changes are measured from the previous report's last crawl. The first report compares with the first crawl in its period.
-- **Data:** `registry/crawled/cards.json` at each crawl commit, merged with the curated cards in `registry/cards/` at the same commit, the same way `npm run build:registry` does it.
+- **Data:** the listings in `registry/crawled/` at each crawl commit, merged with the curated cards in `registry/cards/` at the same commit, the same way `npm run build:registry` does it.
 - **Validator results:** every stored card is checked again with the current validator in `src/lib/a2a-validator.js`, so all crawls in a report use the same rules. Rule ids link to `/validator/rules/<id>/`.
 
 The page text is filled in from the JSON by `scripts/report-render.mjs`, so every number on the page comes from the data file.

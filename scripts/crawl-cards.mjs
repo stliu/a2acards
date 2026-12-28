@@ -7,6 +7,7 @@ import {
   REGISTRY_CATEGORIES,
   validateAgentCard,
 } from "../src/lib/a2a-validator.js";
+import { readCrawl, writeCrawl } from "./crawl-store.mjs";
 import { fetchJsonWithLimit } from "./fetch-public-json.mjs";
 import { canonicalKey, isSafePublicHttpsUrl, loadDiscovered, loadRegistrySources } from "./registry-sources.mjs";
 import { normalizeHistory, recordCrawl, serializeHistory, utcDay } from "../src/lib/uptime.js";
@@ -15,7 +16,6 @@ import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 const registryDir = path.resolve(import.meta.dirname, "..", "registry");
 const curatedDir = path.join(registryDir, "cards");
 const crawledDir = path.join(registryDir, "crawled");
-const crawledCardsPath = path.join(crawledDir, "cards.json");
 const crawledStatsPath = path.join(crawledDir, "stats.json");
 const uptimePath = path.join(crawledDir, "uptime.json");
 
@@ -28,11 +28,6 @@ const newOnly = process.argv.includes("--new-only");
 /** Stable order that spreads listings on the same host over the whole crawl. */
 function spreadKey(url) {
   return createHash("sha256").update(url).digest("hex");
-}
-
-/** One entry per line keeps the file small and its daily diff readable. */
-export function serializeCrawl({ entries, ...head }) {
-  return `${JSON.stringify(head).slice(0, -1)},"entries":[\n${entries.map((entry) => JSON.stringify(entry)).join(",\n")}\n]}\n`;
 }
 
 function slugify(value) {
@@ -186,8 +181,8 @@ async function main() {
   // Load previous crawled cards to preserve slugs and failure counts (SEO stability)
   const existingByKey = new Map();
   let previousCrawlAt = nowIso;
-  if (fs.existsSync(crawledCardsPath)) {
-    const prev = JSON.parse(fs.readFileSync(crawledCardsPath, "utf8"));
+  const prev = readCrawl(crawledDir);
+  if (prev) {
     previousCrawlAt = prev.lastCrawledAt || nowIso;
     for (const entry of prev.entries || []) {
       if (isSafePublicHttpsUrl(entry.cardUrl) && !existingByKey.has(canonicalKey(entry.cardUrl))) {
@@ -342,23 +337,8 @@ async function main() {
     }
   }
 
-  // Sort deterministically: online first, v1 valid first, then slug
-  nextEntries.sort((a, b) => {
-    const aOnline = a.health?.status === "online" ? 1 : 0;
-    const bOnline = b.health?.status === "online" ? 1 : 0;
-    if (aOnline !== bOnline) return bOnline - aOnline;
-    if (Boolean(a.v1Valid) !== Boolean(b.v1Valid)) return a.v1Valid ? -1 : 1;
-    return a.slug.localeCompare(b.slug);
-  });
-
-  const payload = {
-    schemaVersion: "1.0",
-    lastCrawledAt: newOnly ? previousCrawlAt : nowIso,
-    total: nextEntries.length,
-    entries: nextEntries,
-  };
-
-  fs.writeFileSync(crawledCardsPath, serializeCrawl(payload), "utf8");
+  const payload = { schemaVersion: "1.0", lastCrawledAt: newOnly ? previousCrawlAt : nowIso, entries: nextEntries };
+  writeCrawl(crawledDir, payload);
 
   // Reachability history for the 30-day uptime on card pages. Listings that
   // were pruned above drop out of the history too.

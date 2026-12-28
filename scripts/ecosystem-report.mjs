@@ -189,7 +189,7 @@ export function buildReport({ id, published, snapshots, baseline, command, repos
     },
     source: {
       repository,
-      path: "registry/crawled/cards.json",
+      path: "registry/crawled",
       firstCommit: first.commit,
       lastCommit: last.commit,
       command,

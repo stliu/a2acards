@@ -3,7 +3,7 @@ import { readListingClaim } from "../src/lib/listing-claim.js";
 import { isFirstPartyListing } from "../src/lib/listing-trust.js";
 
 // Combines curated entries (registry/cards/) with crawled entries
-// (registry/crawled/cards.json) the same way for the live registry build
+// (registry/crawled/) the same way for the live registry build
 // and for the monthly ecosystem reports, so both count the same cards.
 
 /** Host and path without "www." or trailing slashes, used to spot duplicate discovery URLs. */
@@ -44,7 +44,7 @@ function applyClaim({ claimHost: _ignored, ...entry }, { ignoreClaims, hidden })
  * @param {{ curated?: object[], crawled?: object[], now?: string,
  *   moderation?: { ignoreClaims?: string[], hidden?: string[] } }} input
  *   curated: registry/cards entries that already passed validateRegistryEntry.
- *   crawled: the `entries` array of registry/crawled/cards.json.
+ *   crawled: the `entries` array that readCrawl gives (crawl-store.mjs).
  *   moderation: discovery URLs from registry/moderation.json. It wins over a publisher's claim.
  * @returns {object[]} entries with source, signed, specVersion, v1Valid, errorCount and warningCount set,
  *   and claimHost on claimed listings. Hidden listings are left out.
