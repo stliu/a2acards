@@ -131,7 +131,7 @@ test("leaves out what is no new A2A card, each with its reason", () => {
   const same = probe("copy.dev");
   const results = decide(
     [
-      { url: cardUrl("down.dev"), readable: false, problem: "HTTP 500" },
+      { url: cardUrl("down.dev"), readable: false, problem: "HTTP\n 500\n" },
       { url: cardUrl("page.dev"), readable: true },
       probe("empty.dev", {}, { supportedInterfaces: [] }),
       probe("mcp.dev", {}, { supportedInterfaces: [{ url: "https://mcp.dev/mcp", protocolBinding: "MCP" }] }),
