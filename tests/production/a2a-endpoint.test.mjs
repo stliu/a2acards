@@ -28,7 +28,7 @@ test("the built site serves a callable A2A v1.0 agent", { timeout: 120_000 }, as
   const rpc = await fetch(local(byBinding.JSONRPC.url), {
     method: "POST",
     headers: { "Content-Type": "application/json", "A2A-Version": "1.0" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "SendMessage", params: message([{ text: "registry v1" }]) }),
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "SendMessage", params: message([{ text: "a2acards registry v1" }]) }),
   });
   assert.equal(rpc.status, 200);
   const rpcBody = await rpc.json();
