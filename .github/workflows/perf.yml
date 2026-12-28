@@ -12,17 +12,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        page: [p1440, p412, papp]
+        page: [home, directory, card, cardBig, category, guide, guides, article, news, validator, submit, stats, lighthouse]
     env:
       ONLY: ${{ matrix.page }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - if: startsWith(matrix.page, 'p')
+      - if: startsWith(matrix.page, 'x')
         uses: actions/checkout@v4
         with: { ref: perf/hydrate-app, path: site }
-      - if: startsWith(matrix.page, 'p')
+      - if: startsWith(matrix.page, 'x')
         run: cd site && npm ci --silent && npm run build
       - run: mkdir -p "$RUNNER_TEMP/t" && cd "$RUNNER_TEMP/t" && npm init -y >/dev/null && npm i --no-save puppeteer-core lighthouse && cp "$GITHUB_WORKSPACE"/perf/*.mjs . 
       - run: cd "$RUNNER_TEMP/t" && bash "$GITHUB_WORKSPACE/perf/run.sh" "$RUNNER_TEMP/out"

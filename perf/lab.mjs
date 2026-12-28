@@ -8,7 +8,7 @@ const NET = {
   mobile4g: { vp: { width: 412, height: 823, isMobile: true, deviceScaleFactor: 1.75, hasTouch: true }, cpu: 4, net: { latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8, offline: false } },
   slow3g: { vp: { width: 412, height: 823, isMobile: true, deviceScaleFactor: 1.75, hasTouch: true }, cpu: 4, net: { latency: 400, downloadThroughput: 4e5 / 8, uploadThroughput: 4e5 / 8, offline: false } },
 };
-const CASES = [["desktop", "none"], ["mobile4g", "none"], ["slow3g", "none"], ["desktop", "thirdparty8s"], ["desktop", "thirdpartyBlocked"]].filter(([p]) => !only || only.split(",").includes(p));
+const CASES = [["desktop", "none"], ["mobile4g", "none"], ["slow3g", "none"], ["desktop", "thirdparty8s"], ["desktop", "thirdpartyBlocked"], ["desktop", "stall8s"]].filter(([p]) => !only || only.split(",").includes(p));
 const host = new URL(base).host;
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const results = [];
@@ -20,7 +20,7 @@ for (const [name, path] of Object.entries(PAGES)) for (const [prof, tp] of CASES
   const P = NET[prof];
   await page.setViewport(P.vp);
   const cdp = await page.createCDPSession();
-  await cdp.send("Network.enable");
+  await cdp.send("Network.enable"); await cdp.send("Network.setBlockedURLs", { urls: ["*/cdn-cgi/rum*"] });
   if (P.net) await cdp.send("Network.emulateNetworkConditions", P.net);
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: P.cpu });
   const reqs = new Map();
@@ -31,6 +31,7 @@ for (const [name, path] of Object.entries(PAGES)) for (const [prof, tp] of CASES
     await page.setRequestInterception(true);
     page.on("request", async (r) => {
       const h = new URL(r.url()).host;
+      if (tp === "stall8s") { if (r.resourceType() !== "document") await new Promise((s) => setTimeout(s, 8000)); return r.continue().catch(() => {}); }
       if (h === host || r.url().startsWith("data:")) return r.continue();
       if (tp === "thirdpartyBlocked") return r.abort();
       await new Promise((s) => setTimeout(s, 8000)); r.continue().catch(() => {});
