@@ -383,6 +383,9 @@ function cardPageUrl(slug) {
 
 function scoreEntry(entry, searchTerms) {
   if (!searchTerms?.length) return 1;
+  // Most entries match nothing. One combined text rules them out before the per-field scoring.
+  const text = `${entry.name || ""}\n${entry.slug || ""}\n${(entry.tags || []).join(" ")}\n${entry.organization || ""}\n${entry.category || ""}\n${entry.description || ""}`.toLowerCase();
+  if (!searchTerms.every((term) => text.includes(term))) return 0;
   const fields = [
     [String(entry.name || "").toLowerCase(), 5],
     [String(entry.slug || ""), 4],
