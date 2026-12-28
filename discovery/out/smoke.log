@@ -1,28 +1,28 @@
-directory 2924109 bytes total 4571 {"v1":3211,"v03":1051,"err":309,"online":4565}
+directory 3650280 bytes total 5767 {"v1":3211,"v03":1918,"err":638,"online":5761}
 sampled listings 43 bad none
 /registry/cards/no-such-x.json 404
 /cards/no-such-x.md 404
 /badges/no-such-x.svg 404
 /cards/no-such-x/ 404
-/ 200 24495 
+/ 200 24499 
 /directory/ 200 39125 
-/registry/summary.json 200 6660964 
-/registry/index.json 200 23060672 
-/sitemap.xml 200 495146 urls 4332
-/llms.txt 200 14211 
-/llms-full.txt 200 1410988 
-/categories/coding-dev/ 200 211101 
-/categories/coding-dev.md 200 419248 
-/stats/ 200 59963 Cards with v1.0 schema errors 309 of 4,571 indexed cards Mix
-/validator/rules/ 200 41482 
-weather 200 discover-agent-cards 37
-hotel 200 discover-agent-cards 73
-legal 200 discover-agent-cards 61
+/registry/summary.json 200 8371473 
+/registry/index.json 200 23072488 
+/sitemap.xml 200 594352 urls 5199
+/llms.txt 200 14212 
+/llms-full.txt 200 1733883 
+/categories/coding-dev/ 200 211773 
+/categories/coding-dev.md 200 536504 
+/stats/ 200 66674 Cards with v1.0 schema errors 638 of 5,767 indexed cards Mix
+/validator/rules/ 200 41485 
+weather 200 discover-agent-cards 46
+hotel 200 discover-agent-cards 81
+legal 200 discover-agent-cards 75
 a2acards registry v1 200 discover-agent-cards 1
-ai 200 discover-agent-cards 2780
-music 200 discover-agent-cards 129
-中文 200 discover-agent-cards 3
-stats 200 registry-stats 4571
-v1:false travel 200 discover-agent-cards 123
-crypto wallet 200 discover-agent-cards 16
-a2a {"200":40} median 30 max 539
+ai 200 discover-agent-cards 3578
+music 200 discover-agent-cards 137
+中文 200 discover-agent-cards 5
+stats 200 registry-stats 5767
+v1:false travel 200 discover-agent-cards 234
+crypto wallet 200 discover-agent-cards 24
+a2a {"200":40} median 22 max 582
