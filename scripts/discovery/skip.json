@@ -1,0 +1,43 @@
+{
+  "about": "Agent Cards that someone looked at and did not add, so that a discovery run does not ask again. This says nothing about their publishers: a card can be here because it was closed, unfinished or not a fit for the directory at that time. To have one looked at again, open an issue.",
+  "urls": [
+    "https://a2a-card-guard.onrender.com/.well-known/agent-card.json",
+    "https://a2a-escrow-worker.colefarrar70.workers.dev/.well-known/agent-card.json",
+    "https://a2a.renoolab.fr/.well-known/agent-card.json",
+    "https://aftergoodbye.agenturo.app/.well-known/agent-card.json",
+    "https://among-errand-perceive.ngrok-free.dev/.well-known/agent-card.json",
+    "https://anf2.eh4.me/.well-known/agent-card.json",
+    "https://api.getemboss.ai/.well-known/agent-card.json",
+    "https://api.xsi-ai.com/.well-known/agent-card.json",
+    "https://de-linker.com/.well-known/agent-card.json",
+    "https://desaira.com/.well-known/agent-card.json",
+    "https://edi-match-gate.onrender.com/.well-known/agent-card.json",
+    "https://escortfox.com/.well-known/agent-card.json",
+    "https://genesis-nexus.nahidbselim.workers.dev/.well-known/agent-card.json",
+    "https://hooks.sovereigninsights.net/.well-known/agent-card.json",
+    "https://humanshot.dev/.well-known/agent-card.json",
+    "https://idle-city.taile0c565.ts.net/.well-known/agent-card.json",
+    "https://innernetcorp.com/registry/agent-api/a2a/v1/agent-card.json",
+    "https://jlosic-colabora.vercel.app/.well-known/agent-card.json",
+    "https://kavel-media-studio.bd-pages.workers.dev/.well-known/agent-card.json",
+    "https://luroa-frutas-ia.dockhosting.cloud/.well-known/agent-card.json",
+    "https://monimaker-tools.netlify.app/.well-known/agent-card.json",
+    "https://nexus-m2m-gateway.rakhmadaa.workers.dev/.well-known/agent-card.json",
+    "https://nova.veriticaldramasscript.com/.well-known/agent-card.json",
+    "https://nuditok.com/.well-known/agent-card.json",
+    "https://openapi-to-mcp-converter.onrender.com/.well-known/agent-card.json",
+    "https://pay-lane.com/.well-known/agent-card.json",
+    "https://satport.app/.well-known/agent-card.json",
+    "https://sec-edgar-xbrl-normalizer.onrender.com/.well-known/agent-card.json",
+    "https://thatseasier.com/.well-known/agent-card.json",
+    "https://useotto.xyz/.well-known/a2a/prediction-markets-agent.json",
+    "https://veida-image-a2a.bd-pages.workers.dev/.well-known/agent-card.json",
+    "https://www.gaipagents.com/agents/art-intelligence/.well-known/agent-card.json",
+    "https://www.gaipagents.com/agents/opportunity-broker/.well-known/agent-card.json",
+    "https://x402.iafri.com/.well-known/agent-card.json"
+  ],
+  "hosts": [
+    "main-kill-isr.mintlify.me",
+    "sanhaoyoung821208-d5dv139af0958c-1255559199.tcloudbaseapp.com"
+  ]
+}
