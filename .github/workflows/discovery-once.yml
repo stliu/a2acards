@@ -6,17 +6,24 @@ on:
 permissions:
   contents: write
 jobs:
-  harvest:
+  org:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node discovery/harvest2.mjs
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f discovery/out
-          git commit -m "discovery: second harvest output" && git push
+        with: { node-version: 22 }
+      - run: node discovery/harvest3.mjs
+      - run: bash discovery/save.sh harvest3
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node discovery/probe.mjs discovery/out/list1.json.gz discovery/out/probe1-${{ matrix.shard }}.jsonl.gz ${{ matrix.shard }}/4
+      - run: bash discovery/save.sh probe1-${{ matrix.shard }}
