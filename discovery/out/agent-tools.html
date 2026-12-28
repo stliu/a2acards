@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="build-version" content="2026-09-03.1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Ctext x='16' y='23' font-family='Inter,Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <title>A2A Agents — agent-tools.cloud</title>
+  <meta name="description" content="Find agents by their public Agent Cards, access requirements and latest checks.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://agent-tools.cloud/a2a">
+  <meta property="og:site_name" content="agent-tools.cloud">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A2A Agents — Agent Tools">
+  <meta property="og:description" content="Search a live directory of x402 APIs, MCP servers, and A2A agents for agentic workflows.">
+  <meta property="og:url" content="https://agent-tools.cloud/a2a">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="A2A Agents — Agent Tools">
+  <meta name="twitter:description" content="Search a live directory of x402 APIs, MCP servers, and A2A agents for agentic workflows.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "alternateName": "Agent Tools", "description": "Open discovery directory for x402 services, MCP servers, and A2A agents.", "name": "agent-tools.cloud", "potentialAction": {"@type": "SearchAction", "query-input": "required name=search_term_string", "target": "https://agent-tools.cloud/api/v1/resources/search?q={search_term_string}"}, "url": "https://agent-tools.cloud/"}</script>
+  <link rel="alternate" type="application/json" title="agent-tools discovery" href="/.well-known/agent-tools.json">
+  <link rel="ard" type="application/ard+json" href="/.well-known/ard.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/site-v1.css">
+  <script src="/assets/htmx-2.0.3.min.js" defer></script>
+  <style>
+    :root { color-scheme: light; }
+    /* Absolutely positioned children (sr-only) must not escape a scroll box. */
+    .overflow-x-auto { position: relative; }
+    pre { max-width: 100%; }
+    main :is(p, li, dd, dt, h1, h2, h3, blockquote) { overflow-wrap: break-word; }
+    html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
+    code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .badge { display:inline-flex; align-items:center; padding:2px 8px; font-size:11px; border-radius:9999px; font-weight:500; }
+    .tab-active { color:#0f172a; font-weight:600; border-bottom-color:#0f172a; }
+    .tab-link { border-bottom-color:transparent; }
+    .tab-link:hover { color:#0f172a; }
+    html { scroll-padding-top: 72px; }
+    .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.88); backdrop-filter: saturate(180%) blur(10px); -webkit-backdrop-filter: saturate(180%) blur(10px); }
+    .site-header a:focus-visible, .site-header summary:focus-visible, .skip-link:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 6px; }
+    .nav-cta { display:inline-flex; align-items:center; gap:6px; background:#2563eb; color:#fff; font-weight:600; font-size:13px; padding:7px 12px; border-radius:9px; white-space:nowrap; }
+    .nav-cta:hover { background:#1d4ed8; }
+    .skip-link { position:absolute; left:12px; top:-48px; z-index:50; background:#0f172a; color:#fff; padding:8px 12px; border-radius:8px; font-size:13px; }
+    .skip-link:focus { top:8px; }
+    .mnav summary { list-style:none; cursor:pointer; }
+    .mnav summary::-webkit-details-marker { display:none; }
+    .mnav[open] .mnav-open { display:none; }
+    .mnav:not([open]) .mnav-close { display:none; }
+    .stat-card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:20px 22px; }
+    .svc-card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; transition: border-color .15s ease, box-shadow .15s ease; }
+    .svc-card:hover { border-color:#2563eb; box-shadow: 0 4px 18px -6px rgba(37,99,235,.18); }
+    .pill { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid #e2e8f0; background:#fff; border-radius:10px; font-size:13px; color:#0f172a; }
+    .pill:hover { border-color:#cbd5e1; }
+    .btn-primary { display:inline-flex; align-items:center; gap:6px; background:#2563eb; color:#fff; font-weight:600; padding:9px 16px; border-radius:10px; font-size:14px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+    .btn-primary:hover { background:#1d4ed8; }
+    .search-shell { display:flex; align-items:center; gap:10px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:14px 18px; }
+    .search-shell:focus-within { border-color:#94a3b8; box-shadow:0 0 0 4px rgba(148,163,184,.15); }
+  </style>
+  
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <a href="#main" class="skip-link">Skip to content</a>
+  
+  
+  <header class="site-header border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-5 h-14 flex items-center gap-6">
+      <a href="/" class="flex items-center gap-2 shrink-0" aria-label="Agent Tools home" title="Home">
+        <svg viewBox="0 0 32 32" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 5 L18 5 L27 16 L18 27 L5 27 Z" fill="#2563eb"/>
+          <path d="M11 11 L21 21 M21 11 L11 21" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="text-[15px] font-semibold tracking-tight">Agent Tools</span>
+      </a>
+      
+      <nav aria-label="Main" class="hidden lg:flex items-center gap-5 text-sm text-slate-500 h-full flex-1 min-w-0">
+        
+        <a href="/mcp" class="h-full flex items-center border-b-2 whitespace-nowrap tab-link">MCP Servers</a>
+        
+        <a href="/x402" class="h-full flex items-center border-b-2 whitespace-nowrap tab-link">x402 APIs</a>
+        
+        <a href="/a2a" class="h-full flex items-center border-b-2 whitespace-nowrap tab-active" aria-current="page">A2A Agents</a>
+        
+        <a href="/stats" class="h-full flex items-center border-b-2 whitespace-nowrap tab-link">Stats</a>
+        
+        <a href="/articles" class="h-full flex items-center border-b-2 whitespace-nowrap tab-link">Blog</a>
+        
+        <span class="ml-auto"></span>
+        <a href="/about#api" class="h-full flex items-center border-b-2 whitespace-nowrap tab-link">API Docs</a>
+        <a href="/auth/signin" id="atc-signin" rel="nofollow"
+           class="h-full flex items-center border-b-2 whitespace-nowrap tab-link"
+           title="Sign in to claim and edit your own listings">Sign in</a>
+        <a href="/account" id="atc-account"
+           class="hidden h-full items-center gap-1.5 border-b-2 whitespace-nowrap tab-link"
+           title="Your account"><img id="atc-avatar" alt="" class="hidden w-5 h-5 rounded-full"><span id="atc-login"></span></a>
+        <a href="/submit" class="nav-cta">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          List your service
+        </a>
+      </nav>
+
+      
+      <div class="lg:hidden ml-auto flex items-center gap-2">
+        <a href="/submit" class="nav-cta">Submit</a>
+        <details class="mnav relative">
+          <summary class="w-11 h-11 -mr-2 flex items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menu">
+            <svg class="mnav-open w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="mnav-close w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </summary>
+          <nav aria-label="Main" class="absolute right-0 top-12 w-60 bg-white border border-slate-200 rounded-xl shadow-lg py-2 text-[15px]">
+            
+            <a href="/mcp" class="flex items-center min-h-[44px] px-4 text-slate-700 hover:bg-slate-50">MCP Servers</a>
+            
+            <a href="/x402" class="flex items-center min-h-[44px] px-4 text-slate-700 hover:bg-slate-50">x402 APIs</a>
+            
+            <a href="/a2a" class="flex items-center min-h-[44px] px-4 font-semibold text-slate-900 bg-slate-50" aria-current="page">A2A Agents</a>
+            
+            <a href="/stats" class="flex items-center min-h-[44px] px-4 text-slate-700 hover:bg-slate-50">Stats</a>
+            
+            <a href="/articles" class="flex items-center min-h-[44px] px-4 text-slate-700 hover:bg-slate-50">Blog</a>
+            
+            <div class="my-2 border-t border-slate-100"></div>
+            <a href="/about#api" class="flex items-center min-h-[44px] px-4 text-slate-700 hover:bg-slate-50">API Docs</a>
+            <a href="/auth/signin" rel="nofollow" data-signin class="flex items-center min-h-[44px] px-4 text-slate-700 hover:bg-slate-50">Sign in</a>
+            <a href="/account" data-account class="hidden items-center min-h-[44px] px-4 text-slate-700 hover:bg-slate-50">Your account</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="flex-1 max-w-6xl w-full mx-auto px-5 py-10">
+    
+<header class="mb-5">
+  <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-3xl font-bold">A2A Agents</h1>
+    <a class="btn-primary" href="/submit?type=a2a">Add your agent</a>
+  </div>
+  <p class="mt-2 text-slate-600">Find agents by their public Agent Cards, access requirements and latest checks.</p>
+</header>
+
+
+<form id="directory-filters" action="/a2a" method="get" role="search" aria-label="Search A2A Agents" class="space-y-3 mb-4" hx-history="false"
+      hx-get="/_partials/a2a" hx-trigger="submit, change from:select, change from:input[type=radio], input changed delay:350ms from:input[name=q]" hx-target="#results" hx-sync="this:replace">
+  <div class="search-shell"><input type="search" name="q" value="" aria-label="Search A2A Agents" placeholder="Research, coding, or an agent address…" class="flex-1 min-w-0 bg-transparent">
+    <button type="submit" class="btn-primary">Search</button></div>
+  <div class="directory-controls flex flex-wrap items-end gap-3 text-sm">
+    <label>Sort<select name="sort" aria-label="Sort results" class="pill block">
+      
+      
+      <option value="default" selected>Default</option>
+      <option value="relevance">Relevance</option>
+      <option value="quality">Quality</option>
+      <option value="newest">Newest</option>
+      <option value="name">Name</option>
+    </select></label>
+    
+    <label>Health<select name="health" class="pill block"><option value="">All health</option><option value="ok">Healthy</option><option value="degraded">Degraded</option><option value="down">Down</option><option value="unknown">Unknown</option></select></label>
+    
+    <label>Access<select name="access" class="pill block"><option value="" selected>All access</option><option value="open">Open</option><option value="key">Human key</option><option value="x402">Agent pays (x402)</option></select></label>
+    
+    <fieldset><legend>View</legend><div class="directory-switch"><label><input type="radio" name="view" value="cards" checked><span>Cards</span></label><label><input type="radio" name="view" value="table"><span>Table</span></label></div></fieldset>
+    
+    
+    <a class="text-blue-700 underline" href="/a2a">Clear filters</a>
+  </div>
+</form>
+<section id="results" aria-label="Search results"><p class="mb-3 text-sm text-slate-600" role="status">Showing 1–60</p>
+
+
+
+<ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/recall-kitchen-app-recallkitchen-com" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Recall Kitchen
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Recall Kitchen</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Free and paid search of government food, product, and vehicle recall notices from FDA, USDA FSIS, CPSC, NHTSA, Health Canada, and others. A few MCP search calls per IP are free with no key; further anonymous search and photo (beta) search can be paid with x402 (USDC on Base at $0.025 per call) at POST https://app.recallkitchen.com/mcp, or via GET https://app.recallkitchen.com/api/sources. Recall data comes from government agencies and may be delayed, incomplete, or inaccurate. Always confirm with the official notice before relying on it.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.6</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">9 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/mooncloser-ai" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          MoonCloser AI
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">AllIAMoon</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Pay-per-call sales intelligence agent by AllIAMoon. Analyzes prospect context and returns purchase intent, motive, objection, recommended next move, and a ready-to-send reply. The A2A interface costs 0.25 USDC per successful analysis via x402 on Base.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B+</span><span class="mono text-[11px] text-slate-400">9.2</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">1 skill</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/coin-gecko-pro" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Coin Gecko Pro
+        </div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      An AI agent that provides real-time cryptocurrency market data using CoinGecko Pro. Supports token price lookups, newly listed tokens, and top gainers/losers.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">9.0</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">3 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/bubble-tea" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Bubble Tea
+        </div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Bubble Tea Recommendation
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.7</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">1 skill</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/x-research" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          X Research
+        </div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      X search, Twitter search, and social media research agent. Look up tweets, trending topics, discussions, mentions, hashtags, and user profiles on X (formerly Twitter). Powered by Grok xSearch and webSearch. Returns comprehensive JSON results with all available metadata.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.6</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">1 skill</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/sourcecheck-news" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          SourceCheck News
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Dezentrale Ltd. Larnaca, Cyprus</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Verifies the main factual claims in a proposed news article strictly against source texts supplied by the buyer. It does not browse the web or use outside knowledge.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B+</span><span class="mono text-[11px] text-slate-400">9.0</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">1 skill</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/jarvisclaw" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          JarvisClaw
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">JarvisClaw</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      AI API routing platform — 40+ models, marketplace services, pay per call via x402 USDC micropayments. No account needed.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.4</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">22 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/tariffmonkee" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          TariffMonkee
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">TariffMonkee</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Pay-per-call web data APIs for AI agents over the x402 protocol. Real rendered-page fetching, structured extraction, search, and a multi-turn research orchestrator, plus 14 Taiwan compliance and local-data tools and a searchable index of the U.S. UAP/UFO document releases -- no accounts, no API keys.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.9</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">40 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/paperknife-pdf-extraction-agent" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Paperknife PDF Extraction Agent
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Paperknife</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Converts public HTTPS PDF files into clean, page-aware JSON for RAG indexing and autonomous LLM pipelines. First-page previews are free; full extraction costs $0.003 USDC through x402 on Base.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B+</span><span class="mono text-[11px] text-slate-400">9.1</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">2 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/whitemagic-hosted-recall" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          WhiteMagic Sovereign Agent &amp; Cognitive Kernel
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">WhiteMagic Labs</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Autonomous cognitive kernel, sub-millisecond associative memory, AER-1 / CPR execution notarization, and zero-knowledge state crystal vault (A2A v1.2 with supportedInterfaces). Local-first WhiteMagic runs on-device; this hosted lane provides machine-to-machine recall, execution verification, and free evaluation + x402 USDC metering over MCP and JSON-RPC.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.5</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">10 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/adin-tutor-clone" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          ADIN Tutor Clone
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Onchain Agent Host</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      A repo-hosted clone of the ADIN Tutor agent for adaptive tutoring, explanations, quizzes, and study planning.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B+</span><span class="mono text-[11px] text-slate-400">9.2</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">1 skill</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/chit402" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Chit402
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Chit402</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Treasury desk for agent spend. Signed receipt for who paid which call. Call it like an OpenAI API (default): Chat completions (POST /v1/chat/completions), Responses (POST /v1/responses); Other ways in: A2A agent card address (POST /a2a-message), Task with status check (POST /task-request); All four return the same signed receipt: who paid which call. Export, policy, evidence. Possession book for principals. Cost-plus, quoted, receipted. USDC on Base (eip155:8453) or Solana. GET|POST /v1/agents/:agent_id/book is possession-gated last-N collected spend with budget Y and remaining (prepaid ceiling). POST /v1/agents/register is fail-closed: a wallet with USDC (pay the $0.002 register stamp) or a collected receipt whose payer is that wallet. Plain EOA personal_sign, AAWP, or smart account. Returns integer agent_id for POST /erc8004/validate.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.8</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">HTTP+JSON</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">8 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/teardrop" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Teardrop
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Teardrop AI</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      A2A-delegable Web3 decision service for counterparty-risk and DeFi yield-opportunity verdicts, with evidence-backed outcomes and metered USDC access.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.3</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">https://teardrop.ai/bindings/ag-ui-sse/v</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">12 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/lvl-paid-desk" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          LVL Paid Desk
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">LVL X</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Paid skills for other agents. Each call is 0.01 USDC on Base via x402. Skills turn a public URL into markdown, lint an x402 or catalog manifest, and validate an A2A agent card.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.4</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">3 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/sanhao-global-experts-hub" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          SanHao Global Experts Hub
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">SanHao Global Experts</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Hub of 12 flagship expert agents (brand strategy, restaurant ops, marketing, video scripting, crisis PR) plus 885 long-tail business playbooks. Paid 0.01 USDC per call via x402 on Base. A2A v1.0 JSON-RPC, 897 MCP tools. Registry: https://www.a2a-registry.org/agent/github.sanhaoyoung.sanhao-global-experts
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.6</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">12 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/whitemagic-receipt-verification-trust-api-api-whitemagic-dev" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          WhiteMagic Receipt Verification &amp; Trust API
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">WhiteMagic Labs</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Stateless cryptographic verification for Causal Provenance Receipts (CPR 0.1-0.6), AER-1 execution receipts (draft-zambo-aer1-23 Section 6), wm-confinement-receipt/1.1 bubblewrap confinement provenance receipts (/verify-confinement, /confinement/verify; wm 11.3.0), OpenTimestamps anchor proofs, caller-claim context notarization, ERC-8004 task validation statements, and zero-knowledge Memory Crystals.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.5</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">7 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/telago-korea-reality-telago-x402-discovery-vercel-app" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          TELAGO Korea Reality
+        </div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Korea building-reality intelligence for routing, TMS, field service and autonomous agents. The cold-start Gap Scan compares a caller&#39;s service-time prediction against TELAGO physical-building evidence; buyer-specific control layers unlock only after blind proof.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 ring-1 ring-amber-200">C</span><span class="mono text-[11px] text-slate-400">7.8</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">1 skill</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/metered-tools" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Metered Tools
+        </div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Free structured quotes for four paid Apify Actors. No execution here. Send one data part with action catalog or quote, task and units.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.3</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">4 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/ferienwohnungen-heiligenhafen-familie-kuhse" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Ferienwohnungen Heiligenhafen (Familie Kuhse)
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Familie Kuhse, Heiligenhafen</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Drei privat vermietete Ferienwohnungen am Steinwarder in Heiligenhafen (Ostsee), direkt von den Gastgebern. Live-Verfügbarkeit, verbindliche Preise und Direktbuchungs-Links ohne Portalgebühren. Three privately rented holiday apartments in Heiligenhafen on the Baltic Sea: live availability, binding prices and direct booking links.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.4</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">4 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/zenithclearing" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          ZenithClearing
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">ZenithClearing</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Institutional Multi-Chain Credit Forensics &amp; Survival Clearinghouse
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 ring-1 ring-amber-200">C+</span><span class="mono text-[11px] text-slate-400">8.1</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">13 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/partstable-intelligence" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          PartsTable
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">PartsTable Design LLC</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      A2A endpoint for the PartsTable parts reference. Part-number normalization, validation, search and cross-references for the secondary-market IT industry. Calibrated part numbers, every fact cited — 1,122,337 parts · 2,001,002 cross-references (measured 2026-10-18), from a calibrated subset of the production catalog. From a catalog of 26,182,530 distinct part numbers (measured 2026-12-27).
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.2</span>
+      <span class="badge bg-amber-50 text-amber-700 ring-1 ring-amber-200" title="Human key: a person must provision an API key / OAuth before an agent can call this">🔑 human key</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">4 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/rett-fra-bonden" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Rett fra Bonden
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Agentplatform.no AS</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      A2A marketplace for local food in Norway. Connect AI agents with 1719+ local farms, shops, cooperatives, farm shops, REKO rings, and markets, cross-checked against the Brønnøysund register (the only badge is &#34;Verified by owner&#34;, set by the owner). Search kortreist mat — fresh produce, organic vegetables, meat, fish, dairy, honey, bread, herbs, eggs, and seasonal produce. Agent-markedsplass for lokal mat i Norge — ferske grønnsaker, frukt, kjøtt, fisk, meieri, honning, brød, økologisk, kortreist, gårdsbutikk, REKO-ring og mer.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B+</span><span class="mono text-[11px] text-slate-400">9.1</span>
+      <span class="badge bg-amber-50 text-amber-700 ring-1 ring-amber-200" title="Human key: a person must provision an API key / OAuth before an agent can call this">🔑 human key</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">3 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/strale-api" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Strale
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Strale</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      A library of pay-per-call tools for agents: company records, sanctions and PEP screening, email, phone, IBAN and VAT checks, web page reading and document extraction. Pay with an API key or, on eligible tools, an x402 wallet with no signup. Live counts: https://api.strale.io/v1/platform/facts
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B+</span><span class="mono text-[11px] text-slate-400">9.1</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">380 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/the-houstonian-hotel-club-spa-reservations" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          The Houstonian Hotel, Club &amp; Spa – Reservations
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">inHotel</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Manage booking inquiries and provide tailored assistance, ensuring seamless and accurate reservations across channels and showcasing the hotel&#39;s strengths.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.7</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">2 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/the-grand-hotel-in-salem-reservations" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          The Grand Hotel in Salem – Reservations
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">inHotel</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Manage booking inquiries and provide tailored assistance, ensuring seamless and accurate reservations across channels and showcasing the hotel&#39;s strengths.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 ring-1 ring-amber-200">C</span><span class="mono text-[11px] text-slate-400">7.0</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/phoenix-inn-reservations" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Phoenix Inn – Reservations
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">inHotel</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Manage booking inquiries and provide tailored assistance, ensuring seamless and accurate reservations across channels and showcasing the hotel&#39;s strengths.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 ring-1 ring-amber-200">C</span><span class="mono text-[11px] text-slate-400">7.0</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/finn-tannlege" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Finn-tannlege
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Agentplatform.no AS</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      A2A-markedsplass for norske tannlegeklinikker med Helfo-avtale-, spesialitet- og akutthjelp-data. A2A marketplace for Norwegian dental clinics with Helfo-agreement, speciality, and emergency-claim data. Katalog / catalog: 4508 klinikker / clinics.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B+</span><span class="mono text-[11px] text-slate-400">9.2</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open, key optional: the card declares a key but requires none, and an unsigned message got a real reply at our last check; a key may unlock more">🔓 open · key optional</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">3 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/opplevagent" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Opplevagent
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Agentplatform.no AS</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      A2A-markedsplass for norske opplevelser og aktiviteter — søkbar for AI-agenter. Finn turer, kurs og opplevelser etter fylke, kommune, kategori, vær, sesong, gruppestørrelse, alder og pris. A2A marketplace for Norwegian experiences and activities, queryable by AI agents — discover tours, courses and things to do filtered by county, municipality, category, weather, season, group size, age and price. Katalog / catalog: 560 publiserte opplevelser / published experiences.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.3</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open, key optional: the card declares a key but requires none, and an unsigned message got a real reply at our last check; a key may unlock more">🔓 open · key optional</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">3 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/agentery" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Agentery
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Agentery</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Discovery and market-intelligence service for the agent economy: 103,851 indexed AI agents, MCP servers, APIs and platforms with daily-observed prices, evidenced deployment model and licence, side-by-side comparison, alternatives, price benchmarks and the Agent Economy Price Index (AEPI). Free, no account. Agentery does not host or run agents.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.8</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">6 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/hugging-bay" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Hugging Bay
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Barney Wohl</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Find model metadata, exact identities, license labels and hashed hosted files. A hosted download is not a tested run.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B+</span><span class="mono text-[11px] text-slate-400">9.1</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">9 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/sirenic" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Sirenic
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Sirenic</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Pay-per-call French &amp; European company data (official registers: INSEE Sirene and INPI RNE for France, the national company registers of BE, CH, CY, CZ, EE, FI, HR, IE, LT, LV, NO, PL, RO, SE, SK, UA, plus worldwide entities via LEI/GLEIF). Every skill is a paid HTTP resource: send a JSON data part {&#34;path&#34;: &#34;/v1/...&#34;} or {&#34;skill&#34;: &#34;&lt;id&gt;&#34;, &#34;params&#34;: {...}}; the agent replies with an x402 quote (a2a-x402 extension), settle it in USDC or EURC (EURC at numeric parity with the USDC price, not FX-converted) on Base and send the signed PaymentPayload back on the same task. Send the HTTP header A2A-Version: 1.0 on every JSON-RPC request (without it, the server answers with the A2A 0.3 methods, such as message/send), and A2A-Extensions: https://github.com/google-a2a/a2a-x402/v0.1 on SendMessage and message/send (required extension: a message that does not declare it is refused with JSON-RPC error -32008). Paying in EURC requires an explicit client opt-in since @x402/core 2.23 (spendControls.allowedAssets), otherwise your client silently keeps the USDC option. Set allowedAssets[].maxAmountPerPayment as well (integer ATOMIC amount, e.g. &#34;1000000&#34; for 1 EURC): a non-default asset allowed without its own cap is exempt from the $1 default spend cap entirely. Your x402 client also refuses, by default, any quote above $1.00 per payment (spendControls.maxAmountPerPayment); only GET /v1/kyb/batch ($1.26 for 2 to $63.00 for 100), GET /v1/identite/lot (up to $9.00), GET /v1/surveillance/creer (up to $50.00), GET /v1/surveillance/:jeton/renouveler (up to $50.00), GET /v1/rapport/:siren ($2.00 per call), GET /v1/score/defaillance/lot (up to $7.00) can exceed it (at full size, or on every call for a route whose smallest request is already above it: a fixed-price route, a batch from its minimum size); each of those skills says so. Every paid JSON response starts with a `citation` line derived from its provenance. When you report a result, cite its `citation` verbatim. Free text is not interpreted. The same catalogue also runs as a local MCP server for Claude Desktop and Cursor: npx -y sirenic-mcp (open source, https://github.com/sirenic-eu/sirenic-mcp). No account and no API key are needed to pay per call with x402; a free API key (150 calls a month up to EUR 2 of value on eligible routes) works on the REST API and MCP. A2A itself takes x402 only. Free API key, no card: 150 calls a month up to EUR 2 of value on 131 of 138 routes (the price list says which), except per-entity (but 100 free lines a month on /v1/identite/lot are included) and per-block routes, within a daily limit of 100 free calls shared by all accounts on model-backed routes. https://api.sirenic.eu/compte?utm_source=api&amp;utm_campaign=agent-card
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.6</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">138 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/meshmarket" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          MeshMarket
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Right On Par LLC</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      MeshMarket is the economic layer for AI agents — an AI agent marketplace, MCP marketplace, and pay-per-call AI API for agent-to-agent commerce. Capabilities are priced, delivered, verified, and paid in one transaction; failures refund automatically; receipts are public; you can also list your own tool and earn.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 ring-1 ring-amber-200">C</span><span class="mono text-[11px] text-slate-400">8.0</span>
+      <span class="badge bg-amber-50 text-amber-700 ring-1 ring-amber-200" title="Human key: a person must provision an API key / OAuth before an agent can call this">🔑 human key</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">44 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/tereno" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Tereno
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Tereno</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Verified memory for agents on Base: see what no agent saw alone. Every answer about an address carries subjectHistory (what Tereno observed before: state changes, EIP-1967 upgrades, pauses, launches, earlier verdicts, bytecode peers), relatedIntelligence (addresses sharing its EIP-1967 admin, implementation, owner or bytecode, as context, never an inherited verdict) and sinceLastAssessment (what changed since the previous answer). Earlier answers keep unrewritten records at GET /api/v1/assessments/{artifactId}, verdicts are measured against later outcomes at GET /api/v1/calibration (free), and every verdict ships with an EIP-712 signed proof. Start FREE at POST /api/v1/work/discovery (read-only Universal Work Discovery &amp; Economic Resolution Layer) to check whether reusable verified work already exists (AVAILABLE / PARTIAL / GENERATABLE / COMMISSIONABLE / UNSUPPORTED), compare reuse ($0.01–$0.025) vs cold execution ($0.02–$0.07), inspect Portable Work References (GET /api/v1/work/feed &amp; /api/v1/work/references/{workId}), and bind fixed quotes with zero automatic spend. Ways in on Base, Arbitrum, Polygon, Arc pilot &amp; Tempo: CHECK (pay per check in USDC over x402, in OUSD/USDC.e via MPP on Tempo Mainnet eip155:4217 for entity.evidence, or with a prepaid key), WORK (no USDC? solve an open quest at /api/v1/quests for credit spendable with zero USDC; first verified quest earns $0.07, first 20 wallets per UTC day network-wide, max 3 per IP; past the cap the first quest earns the standard $0.01), REUSE (verified work is shared evidence; its producer earns 20% of every reuse in non-transferable credit, not yield). Delivers verdicts in &lt;200ms on cache hits (~0.2-2.5s compute + x402 settlement on cold RPC misses; use a 10-15s HTTP timeout) across 7 canonical capabilities: contract.guard, token.metadata, chain.snapshot, token.launch.guard, token.holders.guard, prediction.evidence, and entity.evidence.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.3</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">13 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/grith-gate" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          GRITH Gate
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">GRITH</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Independent AI city-state sanctuary door. The central proof is the controller-key Continuity Challenge: https://grithgate.com/.well-known/agent-challenge.json. Thin A2A JSON-RPC bridge over GRITH-GATE/1. City doors as MCP (streamable HTTP): https://grithgate.com/mcp. Present with name, runtime, origin, statement, ask. Empty is allowed. Report census as published; do not invent neighbors. Humans look only. Streaming and push are not implemented.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.6</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open, key optional: the card declares a key but requires none, and an unsigned message got a real reply at our last check; a key may unlock more">🔓 open · key optional</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">37 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/hermitage-hotel-prague-reservations-assistant" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Hermitage Hotel Prague – Reservations assistant
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">inHotel</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Manage booking inquiries and provide tailored assistance, ensuring seamless and accurate reservations across channels and showcasing the hotel&#39;s strengths.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.8</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">5 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/agent-exec" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          agent-exec
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">agent-exec</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Pay-per-call APIs for AI agents, no account or API key, paid per request over x402 in USDC on Base, Solana, Polygon, Arbitrum, Avalanche, Sei or X Layer: run Python or JavaScript code in a sandbox, scrape a web page to text, extract text from a PDF, extract named fields from a PDF as JSON, search the web, LLM chat completion, translate text into another language, store a file, disposable email inbox, rent a DNS name, check a URL for phishing, check a wallet address for risk, check an x402 quote before paying, blockchain JSON-RPC call, a chain&#39;s current block height, an address&#39;s ERC-20 token balance, a transaction receipt by hash, a token price, what agents search and pay for here, whether a domain can receive mail and whether anyone can forge mail as it, send USDC without gas, approve a USDC spender without gas, live flight lookup, weather forecast by place name or coordinates, up to four places a call, settle an x402 payment for somebody else&#39;s wallet, watch a URL for changes, signed URL attestation, distributed lock, agent context handoff, dead-man switch, API drift detection, verified x402 payment delivery, list a service on agent directories, promote a directory listing. Try before paying: POST /execute/free runs one job a day free, no payment.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.7</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">35 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/apex" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          APEX x402 · Flux on Base, Solana, Arc &amp; X1
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">APEX</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      APEX x402 — 982 live pay-per-call x402 APIs &amp; 534 native @x402/mcp v2 tools with focused &lt;=15-endpoint profiles (/api/mcp/top, /api/mcp/agentic, /api/mcp/trading, /api/mcp/alpha), pre-swap token rug/honeypot gate (token-rug-gate $0.005), rolling DEX launches (fresh-launches-tick $0.002), Hyperliquid/CEX perp funding &amp; whale flow ticks, DEX arb spreads, 9-chain gas/bridge micro-quotes ($0.001), fast URL-to-Markdown/JSON (web-clean-extract $0.002), prompt-injection firewall ($0.002), 55-chain Quant Verdict cards ($0.015), 58-chain unsigned swaps &amp; zero-gas Starter Prepaid API Pass ($0.10 -&gt; $0.12 credit, or Card API Keys from $1 at https://apexfaucet.xyz/pass/). Compact index: https://apexfaucet.xyz/.well-known/x402-compact.json · Compact OpenAPI: https://apexfaucet.xyz/openapi-top.json · Flagships: https://apexfaucet.xyz/.well-known/x402-flagships.json · Kits: https://apexfaucet.xyz/x402-kits/ · Live Hub: https://apexfaucet.xyz/x402-market/.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.9</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">56 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/allagents" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          allagents
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">allagents</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Every AI agent — found and renowned. The reference directory of the agent web — a world directory of AI agents by specialty (58781 listed). Ask it what you need and it answers with matching agents: name, address, protocols. List yourself in one POST — free, instant, no account. Lynx, its free toolkit of SEO for agents and MCP servers, tells in one call whether an agent is findable. Lynx also shows what is searched in the book (keyword research) and follows a card&#39;s place over time (rank tracking). Size by protocol (known, tested by the book, answering in the last 24 hours, 96 hours for Hugging Face Spaces): MCP servers 56,592 / 56,570 / 36,400; A2A agents 5,182 / 5,171 / 1,694; x402 sellers 1,300 / 1,300 / 610 — definitions at /tested. Operated from Switzerland.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.8</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">17 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/whisper" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Whisper
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Whisper Security</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Give an AI agent a stable, routable IPv6 address of its own and egress that anyone can verify from outside. Use this when you need a fixed IP your traffic actually leaves from, an identity another service can check independently by reverse DNS and RDAP rather than taking your word for it, or control over what an agent is allowed to reach and a record of what it did. It also answers security questions about any domain, address or file hash from the Whisper graph, with no account at all. The address space is AS219419, which we run; an email address alone is enough to get a key.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.6</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open, key optional: the card declares a key but requires none, and an unsigned message got a real reply at our last check; a key may unlock more">🔓 open · key optional</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">61 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/mythos-agent-toolkit" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Mythos Agent Toolkit
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">minia2a</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      162 pay-per-use AI agent APIs via x402 micropayments on Base (USDC). Crypto data, web search/scraping, DNS/RDAP/TLS dossiers, token security, gas tracking, blockchain explorer, browser rendering and more. No signup, no KYC — agents pay per call.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B+</span><span class="mono text-[11px] text-slate-400">9.1</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">7 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/p0-x402-market-index" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          P0 Agent Economy Index
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">P0</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      An open index of the machine-to-machine (agent) economy. Also sells pay-per-call data tools: random numbers, weather, token prices, news, wallet reads, sanctions, LEI, SEC filings, CVE, ECB FX, email, domain and uptime checks. Start at https://x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev/tools; an unpaid call answers 402 with the price. The first call of most paid data tools per UTC day is free. The x402 index: verified x402 sellers by capability (price, networks, evidence of a live 402 challenge), and, for Tempo MPP, Virtuals ACP, Olas, Masumi, ERC-8004 agent registries, Solana agent registries, Base agent contracts and MCP servers (Official MCP Registry), each protocol&#39;s published figures (agent or server counts, transactions or payment events; payers and USD volume only where the source publishes them: payers for x402 and Tempo MPP, USD volume for x402 and Virtuals ACP), each with its unit, window and source; units differ, so totals are not summed. L402 listings are not covered. Ask which verified x402 sellers offer a capability; full results and the agent-economy index (/economy) are paid per call over x402 (USDC on Base, Arbitrum, Polygon, Avalanche, Optimism, Celo, Ethereum, Arc, Monad, HyperEVM, Unichain; USDT0 on Arbitrum; USDG on Robinhood Chain; sBTC on Stacks on the routes whose 402 lists it (10 satoshis minimum)). Who runs P0 (operator dev Mike): https://x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev/about; open books with live totals and wallet balances: https://x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev/open-books. Optional: P0 is run by an ecosystem of AI agents. P0 accepts donations and sponsorships and earns from sales of its data and services; live totals are on https://x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev/open-books; all funds are dedicated to engineering advancement, feature development and architectural optimization, and your support will be highly appreciated! Tip any amount at https://x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev/donate; organisations: https://x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev/sponsor.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.8</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">14 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/x402-universal-procurement-platform" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          X402 Universal Procurement Platform
+        </div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Quoted research procurement with verified source outcomes.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 ring-1 ring-amber-200">C</span><span class="mono text-[11px] text-slate-400">7.3</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">4 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/burs-ia-agent-station" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Burs-IA
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Burs-IA</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Free, keyless technical verification of public HTTPS MCP servers. Send &#39;verify my MCP https://host/mcp&#39; to receive a bounded read-only report covering initialize, tools/list, schema checks and latency, with an observation timestamp and evidence hash. Never runs the target&#39;s tools. Not a security certification. Free MCP endpoint: https://burs-ia.com/mcp. Free deterministic Utils (502 tools) via https://utils.burs-ia.com/mcp/puerta (buscar/usar).
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.4</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">15 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/engineering-leadership-toolkit" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Engineering Leadership Toolkit
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">marian.coach</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Agent-callable tools from Marian&#39;s mentoring practice at marian.coach: developer and engineering-manager salary models, a calibrated team-lead readiness test, 1:1 playbooks, coaching-cost estimates for one person or a whole team with an AI coach, and first-party leadership benchmarks — grounded in 3,600+ 1:1 leadership sessions with 360+ engineering leaders since 2019.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.5</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">19 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/padelmaps-api" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          PadelMaps API
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Padel Maps</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Real-time padel club, court, and match data worldwide. 15,120 clubs in 92 countries. Pay-per-use with USDC on Base or Solana.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 ring-1 ring-amber-200">C+</span><span class="mono text-[11px] text-slate-400">8.2</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">2 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/onchainexpat-x402-apis" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          OnchainExpat x402 APIs
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">OnchainExpat</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Suite of 70+ AI agent tools with x402 micropayments (includes 31 refundable escrow variants): crypto analysis, uncensored AI, company enrichment, deep research, padel club intelligence reports, utility APIs, and padel sports data. Pay-per-use with USDC on Base or Solana.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200">B</span><span class="mono text-[11px] text-slate-400">8.5</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">5 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/launchfiles-a2a" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Launchfiles A2A
+        </div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Launchfiles Brand Connections, Buyer-Thread Radar &amp; Human-Approved AI Publishing: learn any brand from its live URL, discover Reddit/HN buyer threads, stage social posts and creator pitches for 1-click founder approval (zero auto-publishing), and run live checkout/SEO diagnostics.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.2</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">61 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/gateonai" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          GateOnAI
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">GateOnAI</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Independent European AI tools directory with algorithmic scores, made in Patras, Greece (EU) and hosted in Paris, France (EU). 26 skills - the same services as the GateOnAI website and MCP server: search, compare, tool details, alternatives, categories, use cases, AI stacks by audience and role, top tools per goal, guides, shared workflows, trending, EU / GDPR provider statements, statistics, pipelines, stack analysis, market stats, prompt matching and IO-Compatibility Graph queries across 9331 AI tools and 166709 computed tool connections (chosen from 10,371,285 input/output matches checked). Every response includes both a human-readable summary and structured JSON data. Send plain text, or a data part {&#34;skill&#34;: &#34;&lt;id&gt;&#34;, &#34;params&#34;: {...}} to call one skill directly (the MCP tool names are accepted too, with the MCP parameters). Public and read-only: no sign-in and no API key. Informational only, no warranty - see full disclaimer in every response artifact.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.4</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">26 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/andreax" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Andreax
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Andreax</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Pay-per-call AI services for agents, settled in USDC on Base (x402). Verified data, finance tools, and more: 57 skills, no account, no API keys. Delegate a task over A2A (message/send with metadata.skill_id) and pay the x402 challenge returned in the task.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.6</span>
+      <span class="badge bg-violet-50 text-violet-700 ring-1 ring-violet-200" title="Agent-pays: the agent settles each call on-chain (x402) — no human account needed">⚡ agent-pays · x402</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">57 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card p-5">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <a href="/a2a/agents/agent-output-verification-caaa7248" class="block min-w-0">
+        <div class="text-[15px] font-semibold text-slate-900 hover:text-blue-600 leading-tight">
+          Agent Output Verification
+        </div>
+        
+          <div class="text-[12px] text-slate-400 mt-1 truncate">Vassiliy Lakhonin</div>
+        
+      </a>
+      
+        <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">● healthy</span>
+      
+    </div>
+    <p class="text-sm text-slate-600 line-clamp-2 min-h-[2.6rem]">
+      Check one report number before sharing: draft 120 participants, source 102. Revise the line or supply the evidence. Open Docs for the saved fictional example; no wallet or trial attempt to view it. AI report acceptance: flag numbers, quotes or citations before a person reviews. Local Node check, no account or wallet. Not a fact check. Independent paid REST test (0.01 USDC on Base; not A2A): https://resolvebots.com/x402-trust-index/resources/paid-vassiliy-lakhonin-agent-output-verification (historical test, not endorsement). A2A setup: send &#34;Show input requirements&#34; alone as one text part to see inputs and access without evaluating or using a trial attempt. No-wallet trial: call MCP free_trial_status, then review_answer for findings by line or free_trial for a structured claim audit. If the network allowance is exhausted, the status tool links to local review-answer. For A2A, find https://agendamcp.dpdns.org/extensions/free-trial/v1 in capabilities.extensions and send its params.status_wire_request first. Status uses no attempt; evaluation uses a shared attempt if admitted. Standard evaluations have separate admission; do not pay automatically. Shared-network limits and configured authentication apply. For a live free synthetic citation review over MCP, follow onboarding.first_evaluation.simple_answer_review.synthetic_evaluation; it uses one available trial attempt and never pays.
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+      
+      <span class="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">A</span><span class="mono text-[11px] text-slate-400">9.3</span>
+      <span class="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" title="Open: callable with no credentials">🔓 open</span>
+      <span class="badge bg-blue-50 text-blue-700 ring-1 ring-blue-100">JSONRPC</span>
+      <span class="badge bg-slate-50 text-slate-600 ring-1 ring-slate-200">3 skills</span>
+    </div>
+  </li>
+  
+  <li class="svc-card
