@@ -77,7 +77,9 @@ For a badge that never changes with the crawl, use `/badge/listed.svg` with the 
 
 The site is also an A2A v1.0 agent, described by its own [Agent Card](https://a2acards.com/.well-known/agent-card.json). Send it a message at `https://a2acards.com/a2a/v1`, over JSON-RPC (POST to that URL) or HTTP+JSON (`/a2a/v1/message:send`), to search cards by skill, category, binding, v1.0 validity and reachability, fetch one card, validate a card, or read the directory totals. See [how to call it](https://a2acards.com/guides/call-the-a2acards-agent/).
 
-The agent is a small Cloudflare Worker script in [`worker/`](worker/). Workers Static Assets still serve every other path; only `/a2a` and `/a2a/*` run the script (`run_worker_first` in [`wrangler.jsonc`](wrangler.jsonc)). It reads the same `/registry/*.json` files the build publishes, so it needs no database and no secrets.
+The agent is a small Cloudflare Worker script in [`worker/`](worker/). It reads the same registry data the build publishes, so it needs no database and no secrets.
+
+The script also serves the JSON, Markdown and badge of each listing (`/registry/cards/<slug>.json`, `/cards/<slug>.md`, `/badges/<slug>.svg`). Workers Static Assets limit the number of files, so the build packs these small files into 512 larger ones ([`worker/listing-files.js`](worker/listing-files.js)). Static assets serve every other path without running the script (`run_worker_first` in [`wrangler.jsonc`](wrangler.jsonc)).
 
 ## News
 
@@ -102,7 +104,7 @@ Run the same checks as CI before opening a PR.
 npm run validate:cards && npm test && npm run build
 ```
 
-`npm run build` generates the registry JSON and badges, type-checks and bundles the app, and pre-renders the static pages. Run `npm run build && npm run preview` to check the static card, category, stats, and guide pages locally. Run `npm run crawl` to refresh the local snapshot in `registry/crawled/`, or `npm run crawl -- --new-only` to add new URLs without rechecking current listings. The [deployment workflow](.github/workflows/deploy.yml) publishes the build to Cloudflare Workers Static Assets.
+`npm run build` generates the registry JSON and badges, type-checks and bundles the app, and pre-renders the static pages. Run `npm run build && npm run preview` to check the static card, category, stats, and guide pages locally, or `npm run build && npx wrangler dev` to run the Worker as well. Run `npm run crawl` to refresh the local snapshot in `registry/crawled/`, or `npm run crawl -- --new-only` to add new URLs without rechecking current listings. The [deployment workflow](.github/workflows/deploy.yml) publishes the build to Cloudflare Workers Static Assets.
 
 ## License
 

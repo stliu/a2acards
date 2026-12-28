@@ -160,6 +160,33 @@ test("production assets migrate the app studio and keep the registry discoverabl
   const cardPage = await (await request("/cards/a2acards-registry/")).text();
   assert.match(cardPage, /<link rel="alternate" type="text\/markdown" href="\/cards\/a2acards-registry\.md"/);
 
+  // The JSON, Markdown and badge of a listing come from the listing packs, through the Worker.
+  for (const slug of ["a2acards-registry", crawled.slug]) {
+    for (const [route, type, maxAge, body] of [
+      [`/registry/cards/${slug}.json`, "application/json; charset=utf-8", 600, new RegExp(`^\\{\\n  "slug": "${slug}"`)],
+      [`/cards/${slug}.md`, "text/markdown; charset=utf-8", 3600, /^# /],
+      [`/badges/${slug}.svg`, "image/svg+xml; charset=utf-8", 3600, /^<svg [\s\S]*<\/svg>\n$/],
+    ]) {
+      const file = await request(route);
+      assert.equal(file.status, 200, route);
+      assert.equal(file.headers.get("content-type"), type, route);
+      assert.equal(file.headers.get("cache-control"), `public, max-age=${maxAge}`, route);
+      assert.equal(file.headers.get("access-control-allow-origin"), "*", route);
+      assert.equal(file.headers.get("x-content-type-options"), "nosniff", route);
+      assert.match(await file.text(), body, route);
+      const head = await request(route, { method: "HEAD" });
+      assert.equal(head.status, 200, `HEAD ${route}`);
+      const cached = await request(route, { headers: { "If-None-Match": file.headers.get("etag") } });
+      assert.equal(cached.status, 304, `${route} with its ETag`);
+    }
+  }
+  for (const route of ["/registry/cards/no-such-listing.json", "/cards/no-such-listing.md", "/badges/no-such-listing.svg", "/badges/"]) {
+    const missing = await request(route);
+    assert.equal(missing.status, 404, route);
+    assert.match(await missing.text(), /<html\b/, `${route} shows the 404 page`);
+  }
+  assert.equal((await request(`/badges/${crawled.slug}.svg`, { method: "POST" })).status, 405);
+
   // The directory page and the A2A agent read this smaller index.
   const directory = await (await request("/registry/directory.json")).json();
   assert.equal(directory.entries.length, summary.entries.length);

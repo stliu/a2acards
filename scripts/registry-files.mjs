@@ -56,3 +56,8 @@ export function directoryItem(item) {
   for (const flag of ["streaming", "pushNotifications", "hasAuth", "signed", "v1Valid"]) if (item[flag]) out[flag] = true;
   return out;
 }
+
+/** The text of /registry/cards/{slug}.json. */
+export function listingJson(entry) {
+  return `${JSON.stringify(entry, null, 2)}\n`;
+}
