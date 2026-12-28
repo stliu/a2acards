@@ -1,0 +1,22 @@
+name: Discovery (branch only)
+on:
+  push:
+    branches: [registry/discovery-2026-12-28]
+    paths: ["discovery/*.mjs", ".github/workflows/discovery-once.yml"]
+permissions:
+  contents: write
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node discovery/harvest.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f discovery/out
+          git commit -m "discovery: harvest output" && git push
