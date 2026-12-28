@@ -205,6 +205,7 @@ export function renderStatsContent({ stats, entries }) {
       <ul class="list-disc space-y-2 pl-5 text-[14px] leading-relaxed text-[#4F5866]">
         <li>The discovery sample includes indexed crawled entries with timestamped check results. A reachable result means the crawler received recognizable Agent Card JSON and accepted the card for indexing. Failed repeat checks can remain in the index as unreachable.</li>
         <li>Discovery response time runs from the HTTP GET request to receipt of the response headers. It measures the URL that publishes the Agent Card.</li>
+        <li>Publishers submit listings, and we also look for discovery URLs in other public directories: <a href="https://localmark.ai/data" class="text-[#0A7C59] hover:underline">LocalMark open data</a> (CC BY 4.0), <a href="https://agent-tools.cloud/a2a" class="text-[#0A7C59] hover:underline">agent-tools.cloud</a>, a2a-registry.org, Agenstry, A2A Pages, a2aregistry.org, Emissar and A2A List. We take only the URL. The crawler reads every card from the publisher's own server.</li>
         <li>The <a href="/validator/" class="text-[#0A7C59] hover:underline">v1.0 validator</a> checks Agent Card JSON fields. Bindings and capabilities describe publisher declarations. A card can declare more than one binding.</li>
       </ul>
       <p class="flex flex-wrap gap-x-5 gap-y-2 text-[13px]">

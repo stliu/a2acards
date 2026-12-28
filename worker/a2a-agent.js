@@ -3,7 +3,7 @@
 // It answers one A2A v1.0 SendMessage request with one Message. The agent is
 // stateless: it never creates tasks, so task methods answer TaskNotFound.
 // Registry data comes from the static files the build already publishes
-// (/registry/summary.json and /registry/cards/{slug}.json), loaded through the
+// (/registry/directory.json and /registry/cards/{slug}.json), loaded through the
 // `loadJson` function the caller passes in.
 
 import { REGISTRY_CATEGORIES, validateAgentCard } from "../src/lib/a2a-validator.js";
@@ -383,6 +383,9 @@ function cardPageUrl(slug) {
 
 function scoreEntry(entry, searchTerms) {
   if (!searchTerms?.length) return 1;
+  // Most entries match nothing. One combined text rules them out before the per-field scoring.
+  const text = `${entry.name || ""}\n${entry.slug || ""}\n${(entry.tags || []).join(" ")}\n${entry.organization || ""}\n${entry.category || ""}\n${entry.description || ""}`.toLowerCase();
+  if (!searchTerms.every((term) => text.includes(term))) return 0;
   const fields = [
     [String(entry.name || "").toLowerCase(), 5],
     [String(entry.slug || ""), 4],
@@ -597,7 +600,7 @@ export function resultText(result) {
  * or null when it doesn't exist.
  */
 export async function runSkill(route, loadJson) {
-  const summary = await loadJson("/registry/summary.json");
+  const summary = await loadJson("/registry/directory.json");
   if (!summary) throw new A2AError("internal", "The registry index is unavailable.");
   switch (route.skill) {
     case "discover-agent-cards":

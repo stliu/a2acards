@@ -6,6 +6,7 @@ import { normalizeHistory, summarizeUptime } from "../src/lib/uptime.js";
 import { renderHome } from "./render-home.mjs";
 import { mergeRegistryEntries } from "./registry-entries.mjs";
 import { loadModeration } from "./registry-sources.mjs";
+import { directoryItem, fitIndex, INDEX_MAX_BYTES } from "./registry-files.mjs";
 import { summarizeDeclaredBindings, summarizeDiscovery } from "./stats-report.mjs";
 import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 
@@ -259,26 +260,20 @@ const summaryIndex = {
 const homeTemplate = fs.readFileSync(path.join(rootDir, "src", "content", "home.html"), "utf8");
 fs.writeFileSync(path.join(generatedDir, "home.html"), renderHome(homeTemplate, summaryIndex), "utf8");
 
-fs.writeFileSync(
-  path.join(generatedDir, "registry-summary.json"),
-  JSON.stringify(summaryIndex, null, 2) + "\n",
-  "utf8"
-);
-fs.writeFileSync(
-  path.join(generatedDir, "registry-full.json"),
-  JSON.stringify(fullIndex, null, 2) + "\n",
-  "utf8"
-);
-fs.writeFileSync(
-  path.join(publicRegistryDir, "summary.json"),
-  JSON.stringify(summaryIndex, null, 2) + "\n",
-  "utf8"
-);
-fs.writeFileSync(
-  path.join(publicRegistryDir, "index.json"),
-  JSON.stringify(fullIndex, null, 2) + "\n",
-  "utf8"
-);
+const write = (dir, name, value) => fs.writeFileSync(path.join(dir, name), JSON.stringify(value) + "\n", "utf8");
+
+write(generatedDir, "registry-summary.json", summaryIndex);
+write(generatedDir, "registry-full.json", fullIndex);
+// The app bundle gets the totals only. It loads the listings from /registry/directory.json.
+write(generatedDir, "registry-meta.json", { total: summaryIndex.total, v1Compliant: stats.v1Compliant });
+write(publicRegistryDir, "summary.json", summaryIndex);
+write(publicRegistryDir, "directory.json", { ...summaryIndex, entries: summaryEntries.map(directoryItem) });
+
+const publicIndex = fitIndex(fullIndex, INDEX_MAX_BYTES);
+if (publicIndex.cardsOmitted) {
+  console.log(`registry/index.json: left out the ${publicIndex.cardsOmitted} largest cards to stay under the file size limit.`);
+}
+write(publicRegistryDir, "index.json", publicIndex);
 
 console.log(
   `Built registry (${entries.length} cards, ${v1Compliant} v1.0 valid, ${legacyV03} v0.3 legacy) + ${entries.length} badges.`

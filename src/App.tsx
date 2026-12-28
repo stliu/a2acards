@@ -1,8 +1,9 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { BadgeCheck, Bell, CheckCircle2, ChevronLeft, ChevronRight, Globe, Radio, Search, Signature, X } from "lucide-react";
-import summaryData from "./generated/registry-summary.json";
 import { CORE_PROTOCOL_BINDINGS, REGISTRY_CATEGORIES } from "./lib/a2a-schema";
-import type { RegistryCategory, RegistrySummaryIndex, RegistrySummaryItem } from "./lib/a2a-schema";
+import type { RegistryCategory, RegistrySummaryItem } from "./lib/a2a-schema";
+import { loadRegistry } from "./lib/registry";
+import type { Registry } from "./lib/registry";
 import { AgentCardTile } from "./components/AgentCardTile";
 import { CardInspector } from "./components/CardInspector";
 import { Header } from "./components/Header";
@@ -15,7 +16,6 @@ import { clampPage, readDirectoryFilters, writeDirectoryFilters } from "./lib/di
 import type { DirectoryFilters } from "./lib/directory-url.js";
 import homeHtml from "./generated/home.html?raw";
 
-const registry = summaryData as RegistrySummaryIndex;
 const PAGE_SIZE = 24;
 const TAB_PATHS: Record<AppTab, string> = {
   home: "/",
@@ -45,8 +45,10 @@ function readInitialState(): { tab: AppTab; cardSlug: string | null; filters: Di
   };
 }
 
-export function App() {
+export function App({ initialRegistry }: { initialRegistry: Registry }) {
   const initial = useMemo(() => readInitialState(), []);
+  const [registry, setRegistry] = useState(initialRegistry);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [activeTab, setActiveTab] = useState<AppTab>(initial.tab);
   const [searchQuery, setSearchQuery] = useState(initial.filters.q);
   const deferredSearch = useDeferredValue(searchQuery);
@@ -64,6 +66,18 @@ export function App() {
     if (!initial.cardSlug) return null;
     return registry.entries.find((e) => e.slug === initial.cardSlug) ?? null;
   });
+
+  const indexLoaded = registry.entries.length > 0;
+  useEffect(() => {
+    if (activeTab !== "directory" || indexLoaded) return;
+    let current = true;
+    setLoadFailed(false);
+    loadRegistry().then(
+      (loaded) => { if (current) setRegistry(loaded); },
+      () => { if (current) setLoadFailed(true); }
+    );
+    return () => { current = false; };
+  }, [activeTab, indexLoaded]);
 
 
   // Go back to the first page when the filters change, but keep a page number
@@ -92,7 +106,7 @@ export function App() {
       counts.set(entry.category, (counts.get(entry.category) ?? 0) + 1);
     }
     return counts;
-  }, []);
+  }, [registry]);
 
   const filteredEntries = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
@@ -121,7 +135,7 @@ export function App() {
 
       return haystack.includes(q);
     });
-  }, [deferredSearch, selectedCategory, selectedBinding, onlyV1Valid, onlyReachable, onlyStreaming, onlyPush, onlySigned, onlyClaimed]);
+  }, [registry, deferredSearch, selectedCategory, selectedBinding, onlyV1Valid, onlyReachable, onlyStreaming, onlyPush, onlySigned, onlyClaimed]);
 
   const totalPages = Math.max(1, Math.ceil(filteredEntries.length / PAGE_SIZE));
   const safePage = clampPage(page, totalPages);
@@ -230,7 +244,7 @@ export function App() {
                   </code>{" "}
                   endpoints ·{" "}
                   <span className="font-mono text-[13px] text-[#0A7C59]">
-                    {registry.stats.v1Compliant} v1.0 valid
+                    {registry.v1Compliant} v1.0 valid
                   </span>
                   {" · "}
                   <a href="/stats/" className="text-[#0A7C59] hover:underline">
@@ -421,16 +435,22 @@ export function App() {
 
             {pageEntries.length === 0 ? (
               <div className="rounded-lg border border-[#E2E6EC] bg-white px-6 py-12 text-center">
-                <p className="text-[14px] font-medium text-[#111418]">
-                  No Agent Cards match the current filters.
+                <p className="text-[14px] font-medium text-[#111418]" role="status">
+                  {indexLoaded
+                    ? "No Agent Cards match the current filters."
+                    : loadFailed
+                      ? "The directory index did not load."
+                      : "Loading Agent Cards..."}
                 </p>
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="mt-3 inline-flex h-8 items-center rounded-md border border-[#D0D5DD] bg-white px-3 text-[12px] font-medium text-[#111418] hover:border-[#98A2B3]"
-                >
-                  Clear all filters
-                </button>
+                {(indexLoaded || loadFailed) && (
+                  <button
+                    type="button"
+                    onClick={indexLoaded ? resetFilters : () => window.location.reload()}
+                    className="mt-3 inline-flex h-8 items-center rounded-md border border-[#D0D5DD] bg-white px-3 text-[12px] font-medium text-[#111418] hover:border-[#98A2B3]"
+                  >
+                    {indexLoaded ? "Clear all filters" : "Reload"}
+                  </button>
+                )}
               </div>
             ) : (
               <>

@@ -88,7 +88,7 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
   const interfaces = mcpUrl
     ? [{ url: mcpUrl, protocolBinding: "Streamable HTTP", protocolVersion: undefined }]
     : card ? extractInterfaces(card as unknown as Record<string, unknown>) : [];
-  const trust = entry ? entry.trust ?? buildListingTrust({ ...entry, v1Valid }) : summary.trust;
+  const trust = entry ? entry.trust ?? buildListingTrust({ ...entry, v1Valid }) : undefined;
   const discoveryCheckedAt = trust?.discovery.checkedAt;
   const uptime = entry ? entry.uptime : summary.uptime;
   const isCrawled = (entry?.source ?? summary.source) === "crawled";
@@ -593,7 +593,7 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                     Declared Skills ({skills.length})
                   </div>
                   <span className="font-mono text-[11px] text-[#6B7482]">
-                    Updated {summary.updatedAt}
+                    Updated {entry?.updatedAt ?? summary.updatedAt}
                   </span>
                 </div>
 

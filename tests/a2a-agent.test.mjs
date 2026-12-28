@@ -75,7 +75,7 @@ const fullCards = {
 };
 
 async function loadJson(path) {
-  if (path === "/registry/summary.json") return summary;
+  if (path === "/registry/directory.json") return summary;
   const slug = /^\/registry\/cards\/([a-z0-9-]+)\.json$/.exec(path)?.[1];
   return (slug && fullCards[slug]) || null;
 }
@@ -378,7 +378,7 @@ test("HTTP+JSON binding maps operations and errors to HTTP", async () => {
 test("the Worker only handles /a2a and serves everything else from assets", async () => {
   const info = await worker.fetch(new Request("https://a2acards.com/a2a"), env);
   assert.equal((await info.json()).interfaces[0].url, "https://a2acards.com/a2a/v1");
-  const asset = await worker.fetch(new Request("https://a2acards.com/registry/summary.json"), env);
+  const asset = await worker.fetch(new Request("https://a2acards.com/registry/directory.json"), env);
   assert.equal((await asset.json()).stats.total, 5);
   const preflight = await worker.fetch(new Request("https://a2acards.com/a2a/v1", { method: "OPTIONS" }), env);
   assert.equal(preflight.status, 204);

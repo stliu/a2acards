@@ -32,7 +32,7 @@ Keep the returned issue URL to track review. Accepted cards appear in the direct
 }
 ```
 
-CI validates the seed files and rejects duplicate discovery URLs after normalization. The crawler loads the seed files in filename order and reuses existing public slugs. [`registry/sources.json`](registry/sources.json) holds the shared feed and crawler settings. After the merge, the listing appears once the crawler fetches the card and the updated registry deploys. The crawl records discovery URL status and latency in `registry/crawled/` and is scheduled daily at 06:15 UTC. See the [crawl workflow](.github/workflows/crawl.yml).
+CI validates the seed files and rejects duplicate discovery URLs after normalization. The crawler loads the seed files in filename order and reuses existing public slugs. [`registry/sources.json`](registry/sources.json) holds the shared feed and crawler settings. After the merge, the listing appears once the crawler fetches the card and the updated registry deploys. [`registry/discovered.json`](registry/discovered.json) lists discovery URLs found through other public directories ([LocalMark open data](https://localmark.ai/data) under CC BY 4.0, [agent-tools.cloud](https://agent-tools.cloud/a2a), a2a-registry.org, Agenstry, A2A Pages, a2aregistry.org, Emissar and A2A List). Only the URL comes from there. The crawler reads each card from the publisher's server and adds it if it passes the A2A v1.0 schema. The crawl records discovery URL status and latency in `registry/crawled/` and is scheduled daily at 06:15 UTC. See the [crawl workflow](.github/workflows/crawl.yml).
 
 **Curated listing.** Use the [manifest generator](https://a2acards.com/submit/) to create a registry entry at `registry/cards/<slug>.json` with the full A2A v1.0 card under `card`. Match the filename to the entry's `slug` and keep the embedded card in sync with the hosted JSON. The site builds curated entries from the checked-in JSON. See the [example entry](registry/cards/a2acards-registry.json).
 
@@ -102,7 +102,7 @@ Run the same checks as CI before opening a PR.
 npm run validate:cards && npm test && npm run build
 ```
 
-`npm run build` generates the registry JSON and badges, type-checks and bundles the app, and pre-renders the static pages. Run `npm run build && npm run preview` to check the static card, category, stats, and guide pages locally. Run `npm run crawl` to refresh the local snapshot in `registry/crawled/`. The [deployment workflow](.github/workflows/deploy.yml) publishes the build to Cloudflare Workers Static Assets.
+`npm run build` generates the registry JSON and badges, type-checks and bundles the app, and pre-renders the static pages. Run `npm run build && npm run preview` to check the static card, category, stats, and guide pages locally. Run `npm run crawl` to refresh the local snapshot in `registry/crawled/`, or `npm run crawl -- --new-only` to add new URLs without rechecking current listings. The [deployment workflow](.github/workflows/deploy.yml) publishes the build to Cloudflare Workers Static Assets.
 
 ## License
 

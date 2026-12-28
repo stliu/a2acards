@@ -160,6 +160,15 @@ test("production assets migrate the app studio and keep the registry discoverabl
   const cardPage = await (await request("/cards/a2acards-registry/")).text();
   assert.match(cardPage, /<link rel="alternate" type="text\/markdown" href="\/cards\/a2acards-registry\.md"/);
 
+  // The directory page and the A2A agent read this smaller index.
+  const directory = await (await request("/registry/directory.json")).json();
+  assert.equal(directory.entries.length, summary.entries.length);
+  for (const file of fs.readdirSync("dist/registry").filter((name) => name.endsWith(".json"))) {
+    assert.ok(fs.statSync(`dist/registry/${file}`).size < 25 * 1024 * 1024, `${file} fits the static asset size limit`);
+  }
+  const assetCount = fs.readdirSync("dist", { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile()).length;
+  assert.ok(assetCount <= 20_000, `${assetCount} files fit the 20,000 static asset limit`);
+
   for (const route of ["/directory/", "/guides/", "/guides/what-is-a2a/", "/registry/index.json", "/.well-known/agent-card.json"]) {
     assert.equal((await request(route)).status, 200, route);
   }

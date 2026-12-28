@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -7,8 +8,8 @@ import {
   validateAgentCard,
 } from "../src/lib/a2a-validator.js";
 import { fetchJsonWithLimit } from "./fetch-public-json.mjs";
-import { canonicalKey, isSafePublicHttpsUrl, loadRegistrySources } from "./registry-sources.mjs";
-import { normalizeHistory, recordCrawl, serializeHistory } from "../src/lib/uptime.js";
+import { canonicalKey, isSafePublicHttpsUrl, loadDiscovered, loadRegistrySources } from "./registry-sources.mjs";
+import { normalizeHistory, recordCrawl, serializeHistory, utcDay } from "../src/lib/uptime.js";
 import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 
 const registryDir = path.resolve(import.meta.dirname, "..", "registry");
@@ -19,6 +20,20 @@ const crawledStatsPath = path.join(crawledDir, "stats.json");
 const uptimePath = path.join(crawledDir, "uptime.json");
 
 const CONCURRENCY = 12;
+
+// `--new-only` adds candidates that are not listed yet and leaves every current listing as the
+// last full crawl recorded it, so an extra run does not count as another failed check.
+const newOnly = process.argv.includes("--new-only");
+
+/** Stable order that spreads listings on the same host over the whole crawl. */
+function spreadKey(url) {
+  return createHash("sha256").update(url).digest("hex");
+}
+
+/** One entry per line keeps the file small and its daily diff readable. */
+export function serializeCrawl({ entries, ...head }) {
+  return `${JSON.stringify(head).slice(0, -1)},"entries":[\n${entries.map((entry) => JSON.stringify(entry)).join(",\n")}\n]}\n`;
+}
 
 function slugify(value) {
   return safeDisplayText(value)
@@ -170,10 +185,12 @@ async function main() {
 
   // Load previous crawled cards to preserve slugs and failure counts (SEO stability)
   const existingByKey = new Map();
+  let previousCrawlAt = nowIso;
   if (fs.existsSync(crawledCardsPath)) {
     const prev = JSON.parse(fs.readFileSync(crawledCardsPath, "utf8"));
+    previousCrawlAt = prev.lastCrawledAt || nowIso;
     for (const entry of prev.entries || []) {
-      if (isSafePublicHttpsUrl(entry.cardUrl)) {
+      if (isSafePublicHttpsUrl(entry.cardUrl) && !existingByKey.has(canonicalKey(entry.cardUrl))) {
         existingByKey.set(canonicalKey(entry.cardUrl), entry);
       }
       if (entry.slug) usedSlugs.add(entry.slug);
@@ -221,7 +238,15 @@ async function main() {
     }
   }
 
-  const candidates = Array.from(candidateMap.values());
+  // 4. Discovery URLs found through other public directories
+  for (const url of loadDiscovered(registryDir)) {
+    addCandidate({ url, requireValid: true });
+  }
+
+  const candidates = Array.from(candidateMap.entries())
+    .filter(([key]) => !newOnly || !existingByKey.has(key))
+    .map(([, cand]) => cand)
+    .sort((a, b) => spreadKey(a.url).localeCompare(spreadKey(b.url)));
   console.log(`Probing ${candidates.length} candidate A2A Agent Card URLs (concurrency=${CONCURRENCY})...`);
 
   const probeResults = await runPool(candidates, CONCURRENCY, async (cand) => {
@@ -229,7 +254,8 @@ async function main() {
     return { cand, res };
   });
 
-  const nextEntries = [];
+  const nextEntries = newOnly ? [...existingByKey.values()] : [];
+  const listedKeys = new Set(existingByKey.keys());
   let onlineCount = 0;
   let unreachableKept = 0;
   let rejectedCount = 0;
@@ -252,6 +278,14 @@ async function main() {
         rejectedCount++;
         continue;
       }
+
+      // A new URL from another directory has to pass the v1.0 schema and lead to a card we don't list yet.
+      const resolvedKey = canonicalKey(res.resolvedUrl || cand.url);
+      if (!prev && (listedKeys.has(resolvedKey) || curatedKeys.has(resolvedKey) || (cand.requireValid && !validation.valid))) {
+        rejectedCount++;
+        continue;
+      }
+      listedKeys.add(resolvedKey);
 
       const slug = prev?.slug || buildSlug(card, res.resolvedUrl || cand.url, usedSlugs);
       const category = classifyCategory(card, cand.category || prev?.category);
@@ -319,12 +353,12 @@ async function main() {
 
   const payload = {
     schemaVersion: "1.0",
-    lastCrawledAt: nowIso,
+    lastCrawledAt: newOnly ? previousCrawlAt : nowIso,
     total: nextEntries.length,
     entries: nextEntries,
   };
 
-  fs.writeFileSync(crawledCardsPath, JSON.stringify(payload, null, 2) + "\n", "utf8");
+  fs.writeFileSync(crawledCardsPath, serializeCrawl(payload), "utf8");
 
   // Reachability history for the 30-day uptime on card pages. Listings that
   // were pruned above drop out of the history too.
@@ -334,15 +368,18 @@ async function main() {
   const uptime = recordCrawl(
     previousUptime,
     todayDate,
-    nextEntries.map((entry) => [entry.slug, entry.health?.status === "online"])
+    nextEntries.map((entry) => [
+      entry.slug,
+      utcDay(entry.health?.lastCheckedAt) === todayDate ? entry.health.status === "online" : null,
+    ])
   );
   fs.writeFileSync(uptimePath, serializeHistory(uptime), "utf8");
 
   const stats = {
-    lastCrawledAt: nowIso,
+    lastCrawledAt: payload.lastCrawledAt,
     probedCandidates: candidates.length,
-    online: onlineCount,
-    unreachableKept,
+    online: newOnly ? nextEntries.filter((e) => e.health?.status === "online").length : onlineCount,
+    unreachableKept: newOnly ? nextEntries.filter((e) => e.health?.status === "unreachable").length : unreachableKept,
     rejectedOrSkipped: rejectedCount,
     v1Valid: nextEntries.filter((e) => e.v1Valid).length,
     legacyV03: nextEntries.filter((e) => e.specVersion === "0.3-legacy").length,

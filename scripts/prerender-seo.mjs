@@ -892,10 +892,26 @@ function renderRulePage(rule, affected, checked, totalCards, cssHref) {
   });
 }
 
-function renderCategoryPage(category, catSlug, items, totalCards, cssHref) {
-  const canonicalUrl = `${SITE_ORIGIN}/categories/${catSlug}/`;
+const CATEGORY_PAGE_SIZE = 120;
+
+/** "" for the first page of a category, "page/2/" and so on after that. */
+function categoryPagePath(page) {
+  return page > 1 ? `page/${page}/` : "";
+}
+
+function renderCategoryPage(category, catSlug, items, totalCards, cssHref, page = 1) {
+  const canonicalUrl = `${SITE_ORIGIN}/categories/${catSlug}/${categoryPagePath(page)}`;
+  const pages = Math.max(1, Math.ceil(items.length / CATEGORY_PAGE_SIZE));
+  const pageLink = (n, label) => `<a href="/categories/${catSlug}/${categoryPagePath(n)}" class="rounded-md border border-[#E2E6EC] bg-white px-3 py-1.5 text-[13px] font-medium hover:border-[#0A7C59]">${label}</a>`;
+  const pager = pages > 1
+    ? `<nav class="flex flex-wrap items-center gap-2" aria-label="Pages">
+        ${page > 1 ? pageLink(page - 1, "Previous") : ""}
+        ${Array.from({ length: pages }, (_, i) => i + 1 === page ? `<span aria-current="page" class="rounded-md border border-[#111418] bg-[#111418] px-3 py-1.5 text-[13px] font-medium text-white">${page}</span>` : pageLink(i + 1, i + 1)).join("\n        ")}
+        ${page < pages ? pageLink(page + 1, "Next") : ""}
+      </nav>`
+    : "";
   const hasMcpListing = items.some((entry) => entry.mcpUrl);
-  const title = `${category} ${hasMcpListing ? "Agent Listings" : "A2A Agent Cards"} (${items.length}) | a2acards.com`;
+  const title = `${category} ${hasMcpListing ? "Agent Listings" : "A2A Agent Cards"} (${items.length})${page > 1 ? `, page ${page}` : ""} | a2acards.com`;
   const description = hasMcpListing
     ? `Browse ${items.length} indexed ${category} Agent Cards and MCP discovery listings.`
     : `Browse ${items.length} indexed ${category} Agent Cards for the Agent2Agent (A2A) protocol (/.well-known/agent-card.json).`;
@@ -911,6 +927,7 @@ function renderCategoryPage(category, catSlug, items, totalCards, cssHref) {
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         ${items
+          .slice((page - 1) * CATEGORY_PAGE_SIZE, page * CATEGORY_PAGE_SIZE)
           .map((entry) => {
             const bindings = entry.mcpUrl
               ? ["Streamable HTTP"]
@@ -931,11 +948,12 @@ function renderCategoryPage(category, catSlug, items, totalCards, cssHref) {
           })
           .join("")}
       </div>
+      ${pager}
     </main>
     ${renderSharedFooter()}
   `;
 
-  const headHtml = markdownAlternate(`/categories/${catSlug}.md`);
+  const headHtml = page === 1 ? markdownAlternate(`/categories/${catSlug}.md`) : "";
   return renderStaticShell({ title, description, canonicalUrl, cssHref, headHtml, bodyHtml });
 }
 
@@ -1123,7 +1141,7 @@ function main() {
       headHtml: `${bingVerification}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Agent guide" />
     <link rel="alternate" type="application/json" href="/submit/agent.json" title="Agent Card submission contract" />
-    <script type="module">${homeRedirectScript(fullIndex.entries.map((entry) => entry.slug))}</script>`,
+    <script type="module">${homeRedirectScript()}</script>`,
       bodyHtml: renderPageLayout(fullIndex.total, "home", `<main class="w-full flex-1">${homeHtml}</main>`),
     }),
     "utf8"
@@ -1296,7 +1314,9 @@ function main() {
   }
   for (const [catName, catSlug] of Object.entries(CATEGORY_SLUGS)) {
     const items = byCat.get(catName) || [];
-    writePage(`categories/${catSlug}`, renderCategoryPage(catName, catSlug, items, fullIndex.total, cssHref));
+    for (let page = 1; page <= Math.max(1, Math.ceil(items.length / CATEGORY_PAGE_SIZE)); page += 1) {
+      writePage(`categories/${catSlug}/${categoryPagePath(page)}`, renderCategoryPage(catName, catSlug, items, fullIndex.total, cssHref, page));
+    }
     fs.writeFileSync(
       path.join(distDir, "categories", `${catSlug}.md`),
       renderCategoryMarkdown(SITE_ORIGIN, catName, catSlug, items),
@@ -1353,7 +1373,7 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 ## Discover agents
 
 - [Registry summary](${SITE_ORIGIN}/registry/summary.json): GET the public JSON and filter entries by category, tags, bindings, or v1Valid.
-- [Full registry](${SITE_ORIGIN}/registry/index.json): GET all ${fullIndex.total} catalog entries with embedded Agent Card JSON.
+- [Full registry](${SITE_ORIGIN}/registry/index.json): GET all ${fullIndex.total} catalog entries with embedded Agent Card JSON. An entry with cardOmitted has its card at /registry/cards/{slug}.json.
 - [Example registry entry](${SITE_ORIGIN}/registry/cards/a2acards-registry.json): GET /registry/cards/{slug}.json for the full registry entry and its embedded card.
 - [Registry Agent Card](${SITE_ORIGIN}/.well-known/agent-card.json): The A2A v1.0 Agent Card of the a2acards.com agent.
 - [Registry A2A agent](${SITE_ORIGIN}/a2a/v1): POST a JSON-RPC SendMessage here, or use HTTP+JSON at /a2a/v1/message:send, to find cards by skill, category, binding, v1.0 validity and reachability, fetch or validate one card, or read the directory totals.

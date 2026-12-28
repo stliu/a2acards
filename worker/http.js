@@ -34,19 +34,19 @@ function json(body, status = 200, contentType = "application/json", extra = {}) 
   });
 }
 
-let cachedSummary = null;
+let cachedDirectory = null;
 
 /** Reads a JSON file from the deployed static assets. */
 function assetLoader(env) {
   return async (path) => {
-    if (path === "/registry/summary.json" && cachedSummary && Date.now() - cachedSummary.at < INDEX_TTL_MS) {
-      return cachedSummary.value;
+    if (path === "/registry/directory.json" && cachedDirectory && Date.now() - cachedDirectory.at < INDEX_TTL_MS) {
+      return cachedDirectory.value;
     }
     const response = await env.ASSETS.fetch(new Request(new URL(path, SITE_ORIGIN)));
     if (response.status === 404) return null;
     if (!response.ok) throw new A2AError("internal", "The registry data is unavailable.");
     const value = await response.json();
-    if (path === "/registry/summary.json") cachedSummary = { at: Date.now(), value };
+    if (path === "/registry/directory.json") cachedDirectory = { at: Date.now(), value };
     return value;
   };
 }

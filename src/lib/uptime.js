@@ -91,7 +91,8 @@ function shiftRow(row, days, windowDays) {
  *
  * @param history normalized history (not modified)
  * @param date UTC day of the crawl, YYYY-MM-DD
- * @param results iterable of [slug, reached] for every listing the crawl kept
+ * @param results iterable of [slug, reached] for every listing the crawl kept.
+ *   `reached` is null for a listing this run did not check.
  * @returns a new history. Listings missing from `results` are dropped, so the
  *   file follows the listings that are still in the directory.
  */
@@ -111,7 +112,7 @@ export function recordCrawl(history, date, results) {
     let row = typeof prev === "string" && prev.length === windowDays
       ? shiftRow(prev, shift, windowDays)
       : ".".repeat(windowDays);
-    if (index >= 0) {
+    if (index >= 0 && reached !== null) {
       row = row.slice(0, index) + (reached ? "1" : "0") + row.slice(index + 1);
     }
     next[slug] = row;
