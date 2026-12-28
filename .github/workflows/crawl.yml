@@ -50,12 +50,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet registry/crawled/; then
+          git add -A registry/crawled/
+          if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No changes in registry/crawled/."
             exit 0
           fi
-          git add registry/crawled/
           DATE=$(date -u +%Y-%m-%d)
           git commit -m "chore(crawl): refresh live A2A Agent Cards ($DATE)"
           git push origin main

@@ -4,6 +4,7 @@ import { extractInterfaces, validateRegistryEntry } from "../src/lib/a2a-validat
 import { buildListingTrust } from "../src/lib/listing-trust.js";
 import { normalizeHistory, summarizeUptime } from "../src/lib/uptime.js";
 import { renderHome } from "./render-home.mjs";
+import { readCrawl } from "./crawl-store.mjs";
 import { mergeRegistryEntries } from "./registry-entries.mjs";
 import { loadModeration } from "./registry-sources.mjs";
 import { renderBadgeSvg } from "./badge-svg.mjs";
@@ -14,7 +15,7 @@ import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
 const cardsDir = path.join(rootDir, "registry", "cards");
-const crawledPath = path.join(rootDir, "registry", "crawled", "cards.json");
+const crawledDir = path.join(rootDir, "registry", "crawled");
 const uptimePath = path.join(rootDir, "registry", "crawled", "uptime.json");
 const generatedDir = path.join(rootDir, "src", "generated");
 const publicRegistryDir = path.join(rootDir, "public", "registry");
@@ -65,8 +66,8 @@ const uptimeHistory = normalizeHistory(
 );
 let lastCrawledAt;
 let crawledEntries = [];
-if (fs.existsSync(crawledPath)) {
-  const crawled = JSON.parse(fs.readFileSync(crawledPath, "utf8"));
+const crawled = readCrawl(crawledDir);
+if (crawled) {
   lastCrawledAt = crawled.lastCrawledAt;
   crawledEntries = crawled.entries || [];
 }

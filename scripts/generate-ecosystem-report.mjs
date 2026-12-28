@@ -18,11 +18,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { validateRegistryEntry } from "../src/lib/a2a-validator.js";
+import { CRAWL_PATHS, readCrawlAt } from "./crawl-store.mjs";
 import { mergeRegistryEntries } from "./registry-entries.mjs";
 import { REPORTS_DIR, REPORT_ID_PATTERN, buildReport, loadReports } from "./ecosystem-report.mjs";
 
 const REPOSITORY = "https://github.com/stliu/a2acards";
-const CRAWL_PATH = "registry/crawled/cards.json";
 const CURATED_DIR = "registry/cards";
 const rootDir = path.resolve(import.meta.dirname, "..");
 
@@ -61,12 +61,12 @@ function readCurated(commit) {
 
 /** Every crawl snapshot on the ref, oldest first, one per crawl time. */
 function readSnapshots(ref) {
-  const commits = git(["log", "--reverse", "--format=%H", ref, "--", CRAWL_PATH]).split("\n").filter(Boolean);
+  const commits = git(["log", "--reverse", "--format=%H", ref, "--", ...CRAWL_PATHS]).split("\n").filter(Boolean);
   const byCrawl = new Map();
   for (const commit of commits) {
     let crawled;
     try {
-      crawled = JSON.parse(git(["show", `${commit}:${CRAWL_PATH}`]));
+      crawled = readCrawlAt(rootDir, commit);
     } catch {
       continue;
     }

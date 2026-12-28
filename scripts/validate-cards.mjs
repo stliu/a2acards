@@ -6,10 +6,11 @@ import {
   validateRegistryEntry,
 } from "../src/lib/a2a-validator.js";
 import { loadDiscovered, loadModeration, loadRegistrySources } from "./registry-sources.mjs";
+import { readCrawl } from "./crawl-store.mjs";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
 const cardsDir = path.join(rootDir, "registry", "cards");
-const crawledPath = path.join(rootDir, "registry", "crawled", "cards.json");
+const crawledDir = path.join(rootDir, "registry", "crawled");
 const selfCardPath = path.join(rootDir, "public", ".well-known", "agent-card.json");
 
 let failed = false;
@@ -77,17 +78,17 @@ for (const file of files) {
 }
 
 let crawledCount = 0;
-if (fs.existsSync(crawledPath)) {
-  const crawled = JSON.parse(fs.readFileSync(crawledPath, "utf8"));
+const crawled = readCrawl(crawledDir);
+if (crawled) {
   for (const entry of crawled.entries || []) {
     if (!entry.slug || !isRecognizableAgentCard(entry.card)) {
       failed = true;
-      console.error(`FAIL registry/crawled/cards.json entry "${entry.slug || "unknown"}"`);
+      console.error(`FAIL registry/crawled entry "${entry.slug || "unknown"}"`);
     } else {
       crawledCount++;
     }
   }
-  console.log(`OK   registry/crawled/cards.json (${crawledCount} crawled entries verified)`);
+  console.log(`OK   registry/crawled (${crawledCount} crawled entries verified)`);
 }
 
 if (failed) {
