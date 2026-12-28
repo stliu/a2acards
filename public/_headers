@@ -21,11 +21,6 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=600
 
-/badges/*
-  Content-Type: image/svg+xml; charset=utf-8
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=3600
-
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600
@@ -44,11 +39,6 @@
   Content-Type: text/markdown; charset=utf-8
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=1800
-
-/cards/*.md
-  Content-Type: text/markdown; charset=utf-8
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=3600
 
 /categories/*.md
   Content-Type: text/markdown; charset=utf-8

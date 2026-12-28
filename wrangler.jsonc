@@ -15,9 +15,10 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    // Everything else is served straight from the static assets, so only the
-    // A2A endpoint and studio brief intake run the Worker script.
-    "run_worker_first": ["/a2a", "/a2a/*", "/api/studio-inquiry"]
+    // Everything else is served straight from the static assets. The Worker
+    // script runs for the A2A endpoint, the studio brief intake, and the JSON,
+    // Markdown and badge of a listing, which are packed (worker/listing-files.js).
+    "run_worker_first": ["/a2a", "/a2a/*", "/api/studio-inquiry", "/registry/cards/*", "/cards/*.md", "/badges/*"]
   },
   "d1_databases": [
     {

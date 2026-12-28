@@ -6,7 +6,8 @@ import { normalizeHistory, summarizeUptime } from "../src/lib/uptime.js";
 import { renderHome } from "./render-home.mjs";
 import { mergeRegistryEntries } from "./registry-entries.mjs";
 import { loadModeration } from "./registry-sources.mjs";
-import { directoryItem, fitIndex, INDEX_MAX_BYTES } from "./registry-files.mjs";
+import { renderBadgeSvg } from "./badge-svg.mjs";
+import { directoryItem, fitIndex, INDEX_MAX_BYTES, listingJson } from "./registry-files.mjs";
 import { summarizeDeclaredBindings, summarizeDiscovery } from "./stats-report.mjs";
 import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 
@@ -19,60 +20,19 @@ const publicRegistryDir = path.join(rootDir, "public", "registry");
 const publicCardsDir = path.join(publicRegistryDir, "cards");
 const publicBadgesDir = path.join(rootDir, "public", "badges");
 
+// The deployed site serves each listing's JSON and badge from packs (scripts/listing-packs.mjs).
+// `npm run dev` has no Worker, so it asks for them as separate files.
+const writeListingFiles = process.argv.includes("--listing-files");
+
 fs.mkdirSync(generatedDir, { recursive: true });
 fs.mkdirSync(publicCardsDir, { recursive: true });
 fs.mkdirSync(publicBadgesDir, { recursive: true });
 
-// Clean stale per-card JSON and SVG badges before regenerating
+// Remove the per-card JSON and SVG badges of an earlier run, so that none is copied to dist/
 for (const dir of [publicCardsDir, publicBadgesDir]) {
   for (const f of fs.readdirSync(dir)) {
     fs.unlinkSync(path.join(dir, f));
   }
-}
-
-function escapeXml(str) {
-  return safeDisplayText(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function renderBadgeSvg(entry) {
-  const label = entry.mcpUrl ? "Agent Card" : "A2A Card";
-  const isOnline = !entry.health || entry.health.status === "online";
-  let value = "v1.0 Valid";
-  let color = "#0A7C59";
-
-  if (!isOnline) {
-    value = "Unreachable";
-    color = "#6B7482";
-  } else if (entry.mcpUrl) {
-    value = "MCP only";
-    color = "#B45309";
-  } else if (!entry.v1Valid) {
-    value = entry.specVersion === "0.3-legacy" ? "v0.3 Legacy" : "Partial v1.0";
-    color = "#B45309";
-  }
-
-  const labelWidth = 64;
-  const valueWidth = Math.max(66, value.length * 6.8 + 16);
-  const totalWidth = Math.round(labelWidth + valueWidth);
-  const labelX = Math.round(labelWidth / 2);
-  const valueX = Math.round(labelWidth + valueWidth / 2);
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="20" role="img" aria-label="${escapeXml(
-    `${label}: ${value}`
-  )}">
-  <title>${escapeXml(`${entry.card.name} — ${label}: ${value}`)}</title>
-  <rect width="${labelWidth}" height="20" rx="3" fill="#111418"/>
-  <rect x="${labelWidth - 3}" width="${Math.round(valueWidth) + 3}" height="20" rx="3" fill="${color}"/>
-  <rect x="${labelWidth - 3}" width="6" height="20" fill="${color}"/>
-  <g fill="#FFFFFF" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600">
-    <text x="${labelX}" y="14">${escapeXml(label)}</text>
-    <text x="${valueX}" y="14">${escapeXml(value)}</text>
-  </g>
-</svg>\n`;
 }
 
 // 1. Curated entries (strict A2A v1.0)
@@ -165,13 +125,10 @@ const summaryEntries = entries.map((entry) => {
   }
   byCategory[entry.category] = (byCategory[entry.category] || 0) + 1;
 
-  // Write per-card full JSON & SVG badge
-  fs.writeFileSync(
-    path.join(publicCardsDir, `${entry.slug}.json`),
-    JSON.stringify(entry, null, 2) + "\n",
-    "utf8"
-  );
-  fs.writeFileSync(path.join(publicBadgesDir, `${entry.slug}.svg`), renderBadgeSvg(entry), "utf8");
+  if (writeListingFiles) {
+    fs.writeFileSync(path.join(publicCardsDir, `${entry.slug}.json`), listingJson(entry), "utf8");
+    fs.writeFileSync(path.join(publicBadgesDir, `${entry.slug}.svg`), renderBadgeSvg(entry), "utf8");
+  }
 
   return {
     slug: entry.slug,
@@ -276,5 +233,5 @@ if (publicIndex.cardsOmitted) {
 write(publicRegistryDir, "index.json", publicIndex);
 
 console.log(
-  `Built registry (${entries.length} cards, ${v1Compliant} v1.0 valid, ${legacyV03} v0.3 legacy) + ${entries.length} badges.`
+  `Built registry (${entries.length} cards, ${v1Compliant} v1.0 valid, ${legacyV03} v0.3 legacy).`
 );

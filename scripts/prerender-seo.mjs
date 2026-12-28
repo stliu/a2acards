@@ -32,6 +32,9 @@ import {
   renderNewsJson,
   renderRssFeed,
 } from "./news.mjs";
+import { renderBadgeSvg } from "./badge-svg.mjs";
+import { writePacks } from "./listing-packs.mjs";
+import { listingJson } from "./registry-files.mjs";
 import { badgeListings, claimedBadgeSvg, renderBadgePage } from "./badge-page.mjs";
 import { loadReports } from "./ecosystem-report.mjs";
 import {
@@ -1325,18 +1328,22 @@ function main() {
     sitemapUrls.push(`${SITE_ORIGIN}/categories/${catSlug}/`);
   }
 
+  const listingFiles = [];
   for (const entry of fullIndex.entries) {
     const sameCat = (byCat.get(entry.category) || [])
       .filter((e) => e.slug !== entry.slug)
       .slice(0, 5);
     writePage(`cards/${entry.slug}`, renderCardPage(entry, sameCat, fullIndex.total, cssHref));
-    fs.writeFileSync(
-      path.join(distDir, "cards", `${entry.slug}.md`),
-      renderCardMarkdown(SITE_ORIGIN, entry, CATEGORY_SLUGS[entry.category] || "enterprise"),
-      "utf8"
-    );
+    listingFiles.push({
+      slug: entry.slug,
+      json: listingJson(entry),
+      md: renderCardMarkdown(SITE_ORIGIN, entry, CATEGORY_SLUGS[entry.category] || "enterprise"),
+      svg: renderBadgeSvg(entry),
+    });
     sitemapUrls.push(`${SITE_ORIGIN}/cards/${entry.slug}/`);
   }
+  const packs = writePacks(distDir, listingFiles);
+  console.log(`Packed the files of ${packs.listings} listings. The largest pack has ${packs.largest} bytes.`);
 
   const ruleHits = collectRuleHits(fullIndex.entries);
   writePage("validator/rules", renderRuleIndexPage(ruleHits, fullIndex.total, cssHref));

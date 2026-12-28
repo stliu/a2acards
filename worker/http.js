@@ -9,6 +9,7 @@ import {
   emptyTaskList,
   handleSendMessage,
 } from "./a2a-agent.js";
+import { matchListingFile, readListingEntry } from "./listing-files.js";
 
 export const MAX_BODY_BYTES = 64 * 1024;
 export const A2A_BASE_PATH = "/a2a/v1";
@@ -36,9 +37,11 @@ function json(body, status = 200, contentType = "application/json", extra = {}) 
 
 let cachedDirectory = null;
 
-/** Reads a JSON file from the deployed static assets. */
+/** Reads a JSON file of the deployed site. */
 function assetLoader(env) {
   return async (path) => {
+    const listing = matchListingFile(path);
+    if (listing) return readListingEntry(env, SITE_ORIGIN, listing.slug);
     if (path === "/registry/directory.json" && cachedDirectory && Date.now() - cachedDirectory.at < INDEX_TTL_MS) {
       return cachedDirectory.value;
     }
