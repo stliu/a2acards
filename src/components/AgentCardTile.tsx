@@ -1,5 +1,6 @@
 import { ArrowUpRight, Bell, KeyRound, Radio, Signature } from "lucide-react";
 import type { RegistrySummaryItem } from "../lib/a2a-schema";
+import { schemaKind, schemaLabel, schemaNotice } from "../lib/schema-label.js";
 import { bindingBadgeClass } from "../lib/ui-helpers";
 
 interface AgentCardTileProps {
@@ -20,13 +21,14 @@ export function AgentCardTile({ item }: AgentCardTileProps) {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <span
+                title={schemaNotice(item) ?? undefined}
                 className={`inline-flex h-5 items-center rounded border px-1.5 font-mono text-[11px] font-medium ${
-                  item.v1Valid && !item.mcpUrl
+                  schemaKind(item) === "valid"
                     ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]"
                     : "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
                 }`}
               >
-                {item.mcpUrl ? "MCP only" : item.v1Valid ? "v1.0" : item.specVersion === "0.3-legacy" ? "v0.3" : "mixed"}
+                {schemaLabel(item)}
               </span>
               {discoveryStatus === "reachable" && (
                 <span

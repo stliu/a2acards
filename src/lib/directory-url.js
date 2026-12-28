@@ -1,4 +1,4 @@
-export const FLAG_PARAMS = ["v1", "reachable", "streaming", "push", "signed", "claimed"];
+export const FLAG_PARAMS = ["v1", "v03", "errors", "reachable", "streaming", "push", "signed", "claimed"];
 
 /** Keep a page number inside 1..totalPages. */
 export function clampPage(page, totalPages) {
@@ -20,6 +20,9 @@ export function readDirectoryFilters(params, { categories, bindings }) {
     page: Number.isFinite(page) && page > 1 ? page : 1,
   };
   for (const flag of FLAG_PARAMS) filters[flag] = params.get(flag) === "1";
+  // A card has one schema state, so only one of these filters can be on.
+  if (filters.v1) filters.v03 = false;
+  if (filters.v1 || filters.v03) filters.errors = false;
   return filters;
 }
 

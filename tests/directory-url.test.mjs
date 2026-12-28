@@ -17,6 +17,16 @@ test("directory filters round-trip through the URL", () => {
   assert.equal(out.toString(), "q=travel&category=Developer&binding=GRPC&v1=1&reachable=1&page=3");
 });
 
+test("only one schema filter is on at a time", () => {
+  const read = (qs) => {
+    const { v1, v03, errors } = readDirectoryFilters(new URLSearchParams(qs), options);
+    return [v1, v03, errors];
+  };
+  assert.deepEqual(read("v03=1"), [false, true, false]);
+  assert.deepEqual(read("errors=1"), [false, false, true]);
+  assert.deepEqual(read("v1=1&v03=1&errors=1"), [true, false, false]);
+});
+
 test("unknown filter values fall back to defaults", () => {
   const filters = readDirectoryFilters(new URLSearchParams("category=Nope&binding=SOAP&page=-4&v1=true"), options);
   assert.equal(filters.category, "All");

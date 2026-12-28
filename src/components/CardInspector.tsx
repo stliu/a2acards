@@ -17,6 +17,7 @@ import type { RegistryEntry, RegistrySummaryItem } from "../lib/a2a-schema";
 import { buildConnectSnippets, connectNotice } from "../lib/connect-snippets.js";
 import { CLAIM_GUIDE_PATH } from "../lib/listing-claim.js";
 import { buildListingTrust, safeHttpUrl } from "../lib/listing-trust.js";
+import { schemaLabelLong, schemaNotice } from "../lib/schema-label.js";
 import { formatUptimePercent } from "../lib/uptime.js";
 import { bindingBadgeClass } from "../lib/ui-helpers";
 
@@ -84,6 +85,8 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
   const mcpUrl = entry ? entry.mcpUrl : summary.mcpUrl;
   const cardUrl = entry?.cardUrl ?? summary.cardUrl;
   const v1Valid = entry?.v1Valid ?? summary.v1Valid;
+  const schemaItem = entry ? { ...entry, v1Valid } : summary;
+  const schemaNote = schemaNotice(schemaItem);
   const discoveryLatency = (entry ? entry.health : summary.health)?.latencyMs;
   const interfaces = mcpUrl
     ? [{ url: mcpUrl, protocolBinding: "Streamable HTTP", protocolVersion: undefined }]
@@ -158,7 +161,7 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                     : "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
                 }`}
               >
-                {mcpUrl ? "MCP only" : v1Valid ? "A2A v1.0 Valid" : entry?.specVersion ?? summary.specVersion}
+                {schemaLabelLong(schemaItem)}
               </span>
               <span className="rounded bg-[#F1F3F6] px-1.5 py-0.5 text-[11px] font-medium text-[#4F5866]">
                 {summary.category}
@@ -534,6 +537,7 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                       </button>
                     </div>
                   </div>
+                  {schemaNote && <p className="text-[12px] text-[#B45309]">{schemaNote}</p>}
                   <p className="text-[12px] text-[#6B7482]">{connectNotice(connect)}</p>
                   <div className="flex flex-wrap gap-1.5" role="group" aria-label="Connection examples">
                     {connect.snippets.map((snippet) => (

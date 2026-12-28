@@ -94,7 +94,7 @@ export function loadModeration(registryDir) {
 /**
  * Discovery URLs found through other public directories (registry/discovered.json).
  * Only the URL is kept. The crawler reads each card from the publisher's own server and
- * adds it when it passes the A2A v1.0 schema.
+ * labels it with its A2A schema state.
  */
 export function loadDiscovered(registryDir) {
   const label = "registry/discovered.json";

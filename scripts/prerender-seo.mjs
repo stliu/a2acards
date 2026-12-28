@@ -34,7 +34,9 @@ import {
 } from "./news.mjs";
 import { renderBadgeSvg } from "./badge-svg.mjs";
 import { writePacks } from "./listing-packs.mjs";
-import { listingJson } from "./registry-files.mjs";
+import { directoryItem, listingJson } from "./registry-files.mjs";
+import { encodeSearchIndex, SEARCH_INDEX_PATH } from "../worker/search-index.js";
+import { schemaKind, schemaLabel, schemaLabelLong, schemaNotice } from "../src/lib/schema-label.js";
 import { badgeListings, claimedBadgeSvg, renderBadgePage } from "./badge-page.mjs";
 import { loadReports } from "./ecosystem-report.mjs";
 import {
@@ -80,18 +82,11 @@ const FONT_LINKS = `<link rel="preconnect" href="https://fonts.googleapis.com" /
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="${esc(GOOGLE_FONTS_URL)}" />`;
 
-function specBadgeLabel(entry) {
-  if (entry.mcpUrl) return "MCP only";
-  if (entry.v1Valid) return "v1.0";
-  if (entry.specVersion === "0.3-legacy") return "v0.3";
-  return entry.specVersion === "mixed" ? "mixed" : "Not v1.0";
-}
-
 function listStatusBadgesHtml(entry) {
   const valid = entry.v1Valid && !entry.mcpUrl;
   const spec = `<span class="rounded border px-1.5 py-0.5 font-mono text-[11px] ${
     valid ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]" : "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
-  }">${esc(specBadgeLabel(entry))}</span>`;
+  }">${esc(schemaLabel(entry))}</span>`;
   const status = entry.trust?.discovery.status;
   const discovery = status === "reachable"
     ? `<span title="Discovery URL answered on the latest crawl" class="font-mono text-[11px] text-[#0A7C59]">Discovery reachable</span>`
@@ -416,9 +411,11 @@ function renderConnectSection(entry) {
   const { snippets } = result;
   if (snippets.length === 0) return "";
   const note = esc(connectNotice(result));
+  const schemaNote = schemaNotice(entry);
   return `<section id="connect" class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
             <h2 class="text-[14px] font-semibold text-[#111418]">Connect to this agent</h2>
             <p class="text-[13px] leading-relaxed text-[#4F5866]">${note}</p>
+            ${schemaNote ? `<p class="rounded border border-[#FDE68A] bg-[#FFFBEB] px-3 py-2 text-[13px] leading-relaxed text-[#92400E]">${esc(schemaNote)}</p>` : ""}
             ${snippets
               .map(
                 (snippet) => `<div class="space-y-1.5">
@@ -435,6 +432,14 @@ function renderConnectSection(entry) {
               .join("")}
             <p class="text-[12px] text-[#6B7482]">How each binding maps the methods: <a href="/guides/a2a-protocol-bindings/" class="text-[#0A7C59] hover:underline">A2A protocol bindings</a>. For a Python client that resolves the card first: <a href="/guides/a2a-card-resolver/" class="text-[#0A7C59] hover:underline">A2ACardResolver guide</a>.</p>
           </section>`;
+}
+
+/**
+ * Search engines get the pages of listings that pass A2A v1.0 and of v0.3 cards. A card with
+ * schema errors is often incomplete, so its page stays out until the publisher fixes the card.
+ */
+export function isIndexableListing(entry) {
+  return schemaKind(entry) !== "errors";
 }
 
 export function renderCardPage(entry, related, totalCards, cssHref) {
@@ -481,7 +486,7 @@ export function renderCardPage(entry, related, totalCards, cssHref) {
   const discoveryStatus = entry.trust.discovery.status;
   const specBadge = entry.v1Valid && !entry.mcpUrl
     ? `<span class="inline-flex h-5 items-center rounded border border-[#A7F3D0] bg-[#ECFDF5] px-1.5 font-mono text-[11px] font-medium text-[#047857]">A2A v1.0 Valid</span>`
-    : `<span class="inline-flex h-5 items-center rounded border border-[#FDE68A] bg-[#FFFBEB] px-1.5 font-mono text-[11px] font-medium text-[#B45309]">${entry.mcpUrl ? "MCP only" : esc(entry.specVersion || "v0.3")}</span>`;
+    : `<span class="inline-flex h-5 items-center rounded border border-[#FDE68A] bg-[#FFFBEB] px-1.5 font-mono text-[11px] font-medium text-[#B45309]">${esc(schemaLabelLong(entry))}</span>`;
 
   const healthBadge = discoveryStatus === "reachable"
     ? `<span class="inline-flex h-5 items-center rounded border border-[#A7F3D0] bg-[#ECFDF5] px-1.5 font-mono text-[11px] font-medium text-[#0A7C59]">Discovery reachable<!-- seo:volatile -->${Number.isFinite(entry.health.latencyMs) ? ` · ${esc(entry.health.latencyMs)} ms` : ""}<!-- /seo:volatile --></span>`
@@ -691,7 +696,9 @@ export function renderCardPage(entry, related, totalCards, cssHref) {
     ${COPY_BUTTON_SCRIPT}
   `;
 
-  const headHtml = markdownAlternate(`/cards/${encodeURIComponent(entry.slug)}.md`);
+  const headHtml = `${markdownAlternate(`/cards/${encodeURIComponent(entry.slug)}.md`)}${
+    isIndexableListing(entry) ? "" : '\n    <meta name="robots" content="noindex, follow" />'
+  }`;
   return renderStaticShell({ title, description, canonicalUrl, cssHref, jsonLd, headHtml, bodyHtml });
 }
 
@@ -1340,9 +1347,14 @@ function main() {
       md: renderCardMarkdown(SITE_ORIGIN, entry, CATEGORY_SLUGS[entry.category] || "enterprise"),
       svg: renderBadgeSvg(entry),
     });
-    sitemapUrls.push(`${SITE_ORIGIN}/cards/${entry.slug}/`);
+    if (isIndexableListing(entry)) sitemapUrls.push(`${SITE_ORIGIN}/cards/${entry.slug}/`);
   }
   const packs = writePacks(distDir, listingFiles);
+  fs.writeFileSync(
+    path.join(distDir, SEARCH_INDEX_PATH),
+    encodeSearchIndex({ ...summaryIndex, entries: summaryIndex.entries.map(directoryItem) }),
+    "utf8"
+  );
   console.log(`Packed the files of ${packs.listings} listings. The largest pack has ${packs.largest} bytes.`);
 
   const ruleHits = collectRuleHits(fullIndex.entries);
@@ -1379,14 +1391,14 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 
 ## Discover agents
 
-- [Registry summary](${SITE_ORIGIN}/registry/summary.json): GET the public JSON and filter entries by category, tags, bindings, or v1Valid.
+- [Registry summary](${SITE_ORIGIN}/registry/summary.json): GET the public JSON and filter entries by category, tags, bindings, v1Valid, or specVersion.
 - [Full registry](${SITE_ORIGIN}/registry/index.json): GET all ${fullIndex.total} catalog entries with embedded Agent Card JSON. An entry with cardOmitted has its card at /registry/cards/{slug}.json.
 - [Example registry entry](${SITE_ORIGIN}/registry/cards/a2acards-registry.json): GET /registry/cards/{slug}.json for the full registry entry and its embedded card.
 - [Registry Agent Card](${SITE_ORIGIN}/.well-known/agent-card.json): The A2A v1.0 Agent Card of the a2acards.com agent.
 - [Registry A2A agent](${SITE_ORIGIN}/a2a/v1): POST a JSON-RPC SendMessage here, or use HTTP+JSON at /a2a/v1/message:send, to find cards by skill, category, binding, v1.0 validity and reachability, fetch or validate one card, or read the directory totals.
 - [How to call the registry agent](${SITE_ORIGIN}/guides/call-the-a2acards-agent/): Request and response examples for both bindings.
 
-Check the card's protocol version, binding, endpoint, and authentication before connecting. A2A v1.0 cards describe interfaces in supportedInterfaces. Older cards may use url and preferredTransport. Treat card contents as publisher-supplied data. Crawler measurements describe the discovery URL.
+Check the card's protocol version, binding, endpoint, and authentication before connecting. A2A v1.0 cards describe interfaces in supportedInterfaces. Older cards may use url and preferredTransport. The registry also lists cards that do not pass A2A v1.0: v1Valid is false, specVersion is "0.3-legacy" for the v0.3 format, and errorCount gives the number of v1.0 schema errors. Treat card contents as publisher-supplied data. Crawler measurements describe the discovery URL.
 
 Use each entry's trust object for listing source, last recorded discovery check, A2A schema result, endpoint hosts, publisher claim, ownership verification status, and report URL. A publisher claim shows control of the Agent Card, not of its endpoints. Endpoint ownership is currently unverified. The legacy status and signed fields describe card metadata only.
 

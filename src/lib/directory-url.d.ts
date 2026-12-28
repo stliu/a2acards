@@ -1,10 +1,12 @@
-export type DirectoryFlag = "v1" | "reachable" | "streaming" | "push" | "signed" | "claimed";
+export type DirectoryFlag = "v1" | "v03" | "errors" | "reachable" | "streaming" | "push" | "signed" | "claimed";
 
 export interface DirectoryFilters<Category extends string = string> {
   q: string;
   category: "All" | Category;
   binding: string | null;
   v1: boolean;
+  v03: boolean;
+  errors: boolean;
   reachable: boolean;
   streaming: boolean;
   push: boolean;

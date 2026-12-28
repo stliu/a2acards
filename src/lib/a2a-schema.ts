@@ -157,6 +157,8 @@ export interface RegistryStats {
   online: number;
   v1Compliant: number;
   legacyV03: number;
+  /** Cards in the v1.0 or a mixed format that fail the v1.0 schema. */
+  schemaErrors: number;
   mixed: number;
   streamingCount: number;
   pushCount: number;

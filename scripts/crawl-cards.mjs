@@ -240,7 +240,7 @@ async function main() {
 
   // 4. Discovery URLs found through other public directories
   for (const url of loadDiscovered(registryDir)) {
-    addCandidate({ url, requireValid: true });
+    addCandidate({ url });
   }
 
   const candidates = Array.from(candidateMap.entries())
@@ -279,9 +279,9 @@ async function main() {
         continue;
       }
 
-      // A new URL from another directory has to pass the v1.0 schema and lead to a card we don't list yet.
+      // A new URL can redirect to a card we already list.
       const resolvedKey = canonicalKey(res.resolvedUrl || cand.url);
-      if (!prev && (listedKeys.has(resolvedKey) || curatedKeys.has(resolvedKey) || (cand.requireValid && !validation.valid))) {
+      if (!prev && (listedKeys.has(resolvedKey) || curatedKeys.has(resolvedKey))) {
         rejectedCount++;
         continue;
       }

@@ -10,6 +10,9 @@ import {
 } from "../worker/a2a-agent.js";
 import worker from "../worker/index.js";
 import { MAX_BODY_BYTES } from "../worker/http.js";
+import { packNumber, packPath } from "../worker/listing-files.js";
+import { SEARCH_INDEX_PATH, encodeSearchIndex } from "../worker/search-index.js";
+import { buildPack } from "../scripts/listing-packs.mjs";
 
 const entry = (slug, extra = {}) => ({
   slug,
@@ -74,26 +77,25 @@ const fullCards = {
   },
 };
 
-async function loadJson(path) {
-  if (path === "/registry/directory.json") return summary;
-  const slug = /^\/registry\/cards\/([a-z0-9-]+)\.json$/.exec(path)?.[1];
-  return (slug && fullCards[slug]) || null;
-}
-
+const index = encodeSearchIndex(summary);
 let counter = 0;
-const ctx = { loadJson, newId: () => `id-${++counter}` };
+const ctx = {
+  loadIndex: async () => index,
+  loadEntry: async (slug) => fullCards[slug] ?? null,
+  newId: () => `id-${++counter}`,
+};
 
 const userMessage = (parts, extra = {}) => ({ message: { messageId: "m-1", role: "ROLE_USER", parts, ...extra } });
 
 test("reachability comes from the recorded discovery check, not synthetic health", async () => {
   // curated-desk has online health but was never crawled, so it is neither reachable nor unreachable.
-  const byStatus = (args) => searchCards(summary, args).results.map((r) => r.slug).sort();
+  const byStatus = (args) => searchCards(index, args).results.map((r) => r.slug).sort();
   assert.deepEqual(byStatus({ reachable: true }), ["ledger-bot", "trip-planner", "weather-oracle"]);
   assert.deepEqual(byStatus({ reachable: false }), ["storm-tracker"]);
-  const curated = searchCards(summary, { terms: ["curated"] }).results[0];
+  const curated = searchCards(index, { terms: ["curated"] }).results[0];
   assert.equal(curated.reachable, null);
   assert.equal(curated.discovery, "not_checked");
-  const checked = searchCards(summary, { terms: ["storm"] }).results[0];
+  const checked = searchCards(index, { terms: ["storm"] }).results[0];
   assert.equal(checked.reachable, false);
   assert.equal(checked.discovery, "unreachable");
 
@@ -123,24 +125,24 @@ test("text searches turn words into filters and terms", () => {
 });
 
 test("search requires every term, applies filters and pages results", () => {
-  const all = searchCards(summary, { terms: ["weather"] });
+  const all = searchCards(index, { terms: ["weather"] });
   assert.deepEqual(all.results.map((r) => r.slug), ["weather-oracle", "storm-tracker", "ledger-bot"]);
   assert.equal(all.results[0].pageUrl, "https://a2acards.com/cards/weather-oracle/");
 
-  const strict = searchCards(summary, { terms: ["weather"], v1Valid: true, reachable: true });
+  const strict = searchCards(index, { terms: ["weather"], v1Valid: true, reachable: true });
   assert.deepEqual(strict.results.map((r) => r.slug), ["weather-oracle", "ledger-bot"]);
 
-  assert.equal(searchCards(summary, { terms: ["weather", "forecast"] }).total, 1);
-  assert.equal(searchCards(summary, { binding: "HTTP+JSON" }).results[0].slug, "trip-planner");
-  assert.equal(searchCards(summary, { tags: ["booking"] }).total, 1);
+  assert.equal(searchCards(index, { terms: ["weather", "forecast"] }).total, 1);
+  assert.equal(searchCards(index, { binding: "HTTP+JSON" }).results[0].slug, "trip-planner");
+  assert.equal(searchCards(index, { tags: ["booking"] }).total, 1);
 
-  const page = searchCards(summary, { limit: 2 });
+  const page = searchCards(index, { limit: 2 });
   assert.equal(page.results.length, 2);
   assert.equal(page.nextOffset, 2);
-  const last = searchCards(summary, { limit: 2, offset: 2 });
+  const last = searchCards(index, { limit: 2, offset: 2 });
   assert.equal(last.results.length, 2);
   assert.equal(last.nextOffset, 4);
-  assert.equal(searchCards(summary, { limit: 500 }).limit, 50);
+  assert.equal(searchCards(index, { limit: 500 }).limit, 50);
 });
 
 test("requests are routed to the right skill", () => {
@@ -158,10 +160,10 @@ test("requests are routed to the right skill", () => {
   assert.throws(() => readParts([{ url: "https://x.example/card.json" }]), (error) => error.code === -32005);
 });
 
-test("slugs resolve from directory pages and discovery URLs", () => {
-  assert.equal(resolveSlug(summary, { cardUrl: "https://a2acards.com/cards/trip-planner/" }), "trip-planner");
-  assert.equal(resolveSlug(summary, { cardUrl: "https://www.weather-oracle.example/.well-known/agent-card.json" }), "weather-oracle");
-  assert.equal(resolveSlug(summary, { slug: "missing-agent" }), null);
+test("slugs resolve from directory pages and discovery URLs", async () => {
+  assert.equal(await resolveSlug({ cardUrl: "https://a2acards.com/cards/trip-planner/" }, ctx.loadIndex), "trip-planner");
+  assert.equal(await resolveSlug({ cardUrl: "https://www.weather-oracle.example/.well-known/agent-card.json" }, ctx.loadIndex), "weather-oracle");
+  assert.equal(await resolveSlug({ cardUrl: "https://weather-oracle.example/other.json" }, ctx.loadIndex), null);
 });
 
 test("SendMessage answers with an agent Message holding text and data parts", async () => {
@@ -211,8 +213,12 @@ test("SendMessage honours acceptedOutputModes and rejects bad input", async () =
 const env = {
   ASSETS: {
     async fetch(request) {
-      const value = await loadJson(new URL(request.url).pathname);
-      return value ? Response.json(value) : new Response("not found", { status: 404 });
+      const { pathname } = new URL(request.url);
+      if (pathname === SEARCH_INDEX_PATH) return new Response(index);
+      if (pathname === "/registry/directory.json") return Response.json(summary);
+      const listed = Object.values(fullCards).filter(({ slug }) => pathname === packPath(packNumber(slug)));
+      if (listed.length) return new Response(buildPack(listed.map((entry) => ({ slug: entry.slug, json: JSON.stringify(entry) }))));
+      return new Response("not found", { status: 404 });
     },
   },
 };
