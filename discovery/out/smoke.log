@@ -1,19 +1,19 @@
-directory 2190586 bytes total 3364 {"v1":3203,"v03":155,"online":3358}
-sampled listings 35 bad page 0x4149 200 false; page agentsvc-io 200 false; page arborists 200 false; page chrysalis-node-001 200 false; page esa-vendors 200 false; page french4pr 200 false; page itinagents 200 false; page master-ai-labs-store 200 false; page mriprices 200 false; page privateelevators 200 false; page routeverdict 200 false; page sitecheck-health-travel-tool-finder 200 false; page sleepstudies 200 false; page the-context-window 200 false; page commons 200 false; page cozy-hook 200 false; page est-no-ir-bot 200 false; page exspeedite-freight-tms-reference-agent 200 false; page gifted 200 false; page zornado-swap 200 false
+directory 2190603 bytes total 3364 {"v1":3203,"v03":155,"err":6,"online":3358}
+sampled listings 35 bad none
 /registry/cards/no-such-x.json 404
 /cards/no-such-x.md 404
 /badges/no-such-x.svg 404
 /cards/no-such-x/ 404
 / 200 24495 
 /directory/ 200 39125 
-/registry/summary.json 200 4933790 
-/registry/index.json 200 23027743 
-/sitemap.xml 200 391960 urls 3434
-/llms.txt 200 14019 
-/llms-full.txt 200 1084944 
+/registry/summary.json 200 4933807 
+/registry/index.json 200 23027760 
+/sitemap.xml 200 391305 urls 3428
+/llms.txt 200 14211 
+/llms-full.txt 200 1085136 
 /categories/coding-dev/ 200 210429 
 /categories/coding-dev.md 200 302910 
-/stats/ 200 52668 
+/stats/ 200 53142 Cards with v1.0 schema errors 6 of 3,364 indexed cards Mixed
 /validator/rules/ 200 41470 
 weather 200 discover-agent-cards 22
 hotel 200 discover-agent-cards 68
@@ -25,4 +25,4 @@ music 200 discover-agent-cards 115
 stats 200 registry-stats 3364
 v1:false travel 200 discover-agent-cards 9
 crypto wallet 200 discover-agent-cards 12
-a2a {"200":40} median 25 max 448
+a2a {"200":40} median 44 max 262
