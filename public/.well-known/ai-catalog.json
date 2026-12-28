@@ -1,0 +1,18 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "a2acards.com",
+    "identifier": "a2acards.com",
+    "documentationUrl": "https://a2acards.com/guides/call-the-a2acards-agent/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:a2acards.com:registry:a2a",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://a2acards.com/.well-known/agent-card.json",
+      "displayName": "A2A Cards Registry",
+      "description": "Search, fetch and validate public A2A Agent Cards.",
+      "tags": ["a2a", "registry", "search", "validation"]
+    }
+  ]
+}

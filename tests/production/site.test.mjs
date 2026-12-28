@@ -151,6 +151,13 @@ test("production assets migrate the app studio and keep the registry discoverabl
     assert.equal((await request(route)).status, 200, route);
   }
 
+  const aiCatalog = await request("/.well-known/ai-catalog.json");
+  assert.equal(aiCatalog.status, 200);
+  assert.match(aiCatalog.headers.get("content-type") ?? "", /^application\/ai-catalog\+json\b/);
+  assert.equal(aiCatalog.headers.get("access-control-allow-origin"), "*");
+  const [catalogEntry] = (await aiCatalog.json()).entries;
+  assert.equal((await request(new URL(catalogEntry.url).pathname)).status, 200, "the listed Agent Card is served");
+
   // The studio page moved to apps.a2acards.com; old URLs redirect there.
   for (const [route, target] of [
     ["/studio", "https://apps.a2acards.com/studio/"],
