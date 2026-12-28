@@ -8,7 +8,13 @@ permissions:
 jobs:
   measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [home, directory, card, cardBig, category, guide, guides, article, news, validator, submit, stats, lighthouse]
+    env:
+      ONLY: ${{ matrix.page }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,4 +25,5 @@ jobs:
         run: |
           mkdir -p results/$GITHUB_RUN_NUMBER && cp -r "$RUNNER_TEMP"/out/. results/$GITHUB_RUN_NUMBER/
           git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -f results && git commit -qm "perf results $GITHUB_RUN_NUMBER" && git push
+          git add -f results && git commit -qm "perf results $GITHUB_RUN_NUMBER $ONLY"
+          for i in $(seq 1 15); do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 6 + 1)); done
