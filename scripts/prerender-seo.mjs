@@ -32,7 +32,7 @@ import {
   renderNewsJson,
   renderRssFeed,
 } from "./news.mjs";
-import { badgeListings, renderBadgePage } from "./badge-page.mjs";
+import { badgeListings, claimedBadgeSvg, renderBadgePage } from "./badge-page.mjs";
 import { loadReports } from "./ecosystem-report.mjs";
 import {
   renderLlmsReportsSection,
@@ -1077,6 +1077,7 @@ function main() {
         <li><a href="https://github.com/stliu/a2acards#submit-a-pr" class="underline">Submit a pull request</a></li>
         <li><a href="/submit/agent.json" class="underline">Agent submission contract (JSON)</a></li>
         <li><a href="/guides/publish-a2a-agent-card/" class="underline">How to publish an Agent Card</a></li>
+        <li><a href="/guides/claim-your-listing/" class="underline">Claim or take down your listing</a></li>
       </ul>
     </div>`),
   });
@@ -1132,13 +1133,20 @@ function main() {
 
   writePage("badge", renderStaticShell({
     title: "Agent Card Badge for Your README or Site | a2acards.com",
-    description: "Get badge code for an A2A agent listed on a2acards.com: a plain listed badge, or a status badge that follows the daily crawl.",
+    description: "Get badge code for an A2A agent listed on a2acards.com: a plain listed badge, a status badge that follows the daily crawl, or a claimed badge.",
     canonicalUrl: `${SITE_ORIGIN}/badge/`,
     cssHref,
     bodyHtml: renderPageLayout(fullIndex.total, "submit", `${renderBadgePage(SITE_ORIGIN)}
     ${COPY_BUTTON_SCRIPT}`),
   }));
   fs.writeFileSync(path.join(distDir, "badge", "listings.json"), JSON.stringify(badgeListings(summaryIndex.entries)) + "\n", "utf8");
+  const claimedBadgeDir = path.join(distDir, "badge", "claimed");
+  fs.rmSync(claimedBadgeDir, { recursive: true, force: true });
+  fs.mkdirSync(claimedBadgeDir, { recursive: true });
+  for (const entry of fullIndex.entries) {
+    if (entry.trust.publisherClaim.status !== "claimed") continue;
+    fs.writeFileSync(path.join(claimedBadgeDir, `${entry.slug}.svg`), claimedBadgeSvg(), "utf8");
+  }
   sitemapUrls.push(`${SITE_ORIGIN}/badge/`);
 
   writePage("guides", renderGuidesHub(fullIndex.total, cssHref));

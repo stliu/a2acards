@@ -162,6 +162,13 @@ export function SubmitView() {
           </a>
         </div>
         <p className="mt-4 max-w-2xl text-[13px] leading-relaxed text-[#4F5866]">
+          Already listed? You can{" "}
+          <a href="/guides/claim-your-listing/" className="font-medium text-[#0A7C59] underline underline-offset-2">
+            claim your listing
+          </a>{" "}
+          from your own Agent Card to set its category and link, or to take it down.
+        </p>
+        <p className="mt-4 max-w-2xl text-[13px] leading-relaxed text-[#4F5866]">
           Once your card is listed, you can add its listing badge to your README. It shows whether the discovery URL responded at the latest crawl and, for an A2A card, its schema state. Replace{" "}
           <code>your-slug</code> with the slug from your listing URL.
         </p>

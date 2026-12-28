@@ -43,6 +43,14 @@ export function AgentCardTile({ item }: AgentCardTileProps) {
                 </span>
               )}
               <span className="font-mono text-[11px] text-[#6B7482]">v{item.version}</span>
+              {item.trust?.publisherClaim?.status === "claimed" && (
+                <span
+                  title={`The publisher claimed this listing from the Agent Card on ${item.trust.publisherClaim.host}`}
+                  className="inline-flex h-5 items-center rounded border border-[#BFDBFE] bg-[#EFF6FF] px-1.5 font-mono text-[11px] font-medium text-[#1D4ED8]"
+                >
+                  Claimed
+                </span>
+              )}
             </div>
             <h3 className="mt-2 truncate text-[15px] font-semibold text-[#111418] group-hover:text-[#0A7C59]">
               {item.name}

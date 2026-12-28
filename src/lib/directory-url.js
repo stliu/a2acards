@@ -1,4 +1,4 @@
-export const FLAG_PARAMS = ["v1", "reachable", "streaming", "push", "signed"];
+export const FLAG_PARAMS = ["v1", "reachable", "streaming", "push", "signed", "claimed"];
 
 /** Keep a page number inside 1..totalPages. */
 export function clampPage(page, totalPages) {

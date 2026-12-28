@@ -1,4 +1,4 @@
-export type DirectoryFlag = "v1" | "reachable" | "streaming" | "push" | "signed";
+export type DirectoryFlag = "v1" | "reachable" | "streaming" | "push" | "signed" | "claimed";
 
 export interface DirectoryFilters<Category extends string = string> {
   q: string;
@@ -9,6 +9,7 @@ export interface DirectoryFilters<Category extends string = string> {
   streaming: boolean;
   push: boolean;
   signed: boolean;
+  claimed: boolean;
   page: number;
 }
 

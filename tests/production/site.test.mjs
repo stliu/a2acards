@@ -64,6 +64,10 @@ test("production assets migrate the app studio and keep the registry discoverabl
   const crawled = summary.entries.find((entry) => entry.source === "crawled");
   assert.ok(crawled, "at least one crawled listing");
   assert.match(await (await request(`/cards/${crawled.slug}/`)).text(), /<section id="uptime"/);
+  const unclaimed = summary.entries.find(
+    (entry) => entry.source === "crawled" && entry.trust.publisherClaim.status !== "claimed"
+  );
+  assert.ok(unclaimed, "at least one unclaimed listing");
   assert.doesNotMatch(await (await request("/cards/a2acards-registry/")).text(), /id="uptime"/);
 
   for (const route of ["/validator/rules/", "/validator/rules/interfaces-required/"]) {
@@ -102,6 +106,15 @@ test("production assets migrate the app studio and keep the registry discoverabl
   const listedBadge = await request("/badge/listed.svg");
   assert.equal(listedBadge.status, 200);
   assert.match(listedBadge.headers.get("content-type") ?? "", /^image\/svg\+xml\b/);
+  const claimedBadge = await request("/badge/claimed/a2acards-registry.svg");
+  assert.equal(claimedBadge.status, 200, "this site's own listing is claimed");
+  assert.match(claimedBadge.headers.get("content-type") ?? "", /^image\/svg\+xml\b/);
+  assert.equal((await request(`/badge/claimed/${unclaimed.slug}.svg`)).status, 404);
+  assert.match(await (await request("/cards/a2acards-registry/")).text(), /Claimed by publisher/);
+  assert.match(await (await request(`/cards/${unclaimed.slug}/`)).text(), /<section id="claim"/);
+  const claimUri = await request("/extensions/listing/v1");
+  assert.equal(claimUri.status, 302);
+  assert.equal(new URL(claimUri.headers.get("location"), origin).pathname, "/guides/claim-your-listing/");
   const badgeIndex = await (await request("/badge/listings.json")).json();
   assert.ok(badgeIndex.some(([slug]) => slug === "a2acards-registry"));
 
