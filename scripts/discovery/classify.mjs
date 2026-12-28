@@ -109,7 +109,7 @@ export function classify({ probes, listed, isSkipped }) {
   const results = ordered.map((probe) => {
     const { url, card } = probe;
     if (isSkipped(url) || (probe.finalUrl && isSkipped(probe.finalUrl))) return { url, action: "leave", reason: "decided before" };
-    if (!card) return { url, action: "leave", reason: probe.readable ? "not an Agent Card" : `unreachable: ${probe.problem ?? "no answer"}` };
+    if (!card) return { url, action: "leave", reason: probe.readable ? "not an Agent Card" : `unreachable: ${String(probe.problem ?? "no answer").replace(/\s+/g, " ").trim().slice(0, 120)}` };
 
     const finalUrl = probe.finalUrl ?? url;
     const base = { url, finalUrl, name: safeDisplayText(card.name).slice(0, 120), state: probe.state };
