@@ -53,6 +53,23 @@ test("v1.0 JSON-RPC cards get a SendMessage request with the A2A-Version header"
   assert.match(snippet(result, "python").code, /messageId": str\(uuid\.uuid4\(\)\)/);
 });
 
+test("1.1 interfaces get the same request with their own A2A-Version", () => {
+  const iface = (protocolBinding, protocolVersion) => ({ url: "https://agent.example/a2a", protocolBinding, protocolVersion });
+  for (const binding of ["JSONRPC", "HTTP+JSON"]) {
+    const code = (version) =>
+      snippet(buildConnectSnippets({ card: { supportedInterfaces: [iface(binding, version)] }, cardUrl }), "curl").code;
+    assert.match(code("1.1"), /'A2A-Version: 1\.1'/);
+    assert.equal(code("1.1").replace("A2A-Version: 1.1", "A2A-Version: 1.0"), code("1.0"));
+    // The header carries Major.Minor only.
+    assert.equal(code("1.1.0"), code("1.1"));
+  }
+  // The card's order still decides between versions.
+  assert.equal(pickHttpInterface({ supportedInterfaces: [iface("JSONRPC", "1.1"), iface("JSONRPC", "1.0")] }).family, "1.1");
+  assert.equal(pickHttpInterface({ supportedInterfaces: [iface("JSONRPC", "1.0"), iface("JSONRPC", "1.1")] }).family, "1.0");
+  const tenant = pickHttpInterface({ supportedInterfaces: [{ ...iface("JSONRPC", "1.1"), tenant: "acme" }] });
+  assert.equal(tenant.tenant, "acme");
+});
+
 test("each curl run sends a fresh message ID", () => {
   const card = {
     supportedInterfaces: [{ url: "https://rpc.example/a2a", protocolBinding: "JSONRPC", protocolVersion: "1.0" }],
@@ -83,7 +100,7 @@ test("incomplete or unsupported declarations are skipped, not filled with defaul
   assert.equal(pickHttpInterface({ supportedInterfaces: [{ url: "https://a.example/", protocolBinding: "JSONRPC" }] }), null);
   assert.equal(pickHttpInterface({ supportedInterfaces: [{ url: "https://a.example/", protocolVersion: "1.0" }] }), null);
   assert.equal(
-    pickHttpInterface({ supportedInterfaces: [{ url: "https://a.example/", protocolBinding: "JSONRPC", protocolVersion: "1.1" }] }),
+    pickHttpInterface({ supportedInterfaces: [{ url: "https://a.example/", protocolBinding: "JSONRPC", protocolVersion: "1.2" }] }),
     null,
   );
   // A legacy card with no preferredTransport doesn't say which binding its url speaks.
