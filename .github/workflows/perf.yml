@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        page: [console]
+        page: [home, directory, card, guide, guides, news, article, stats, category, lighthouse]
     env:
       ONLY: ${{ matrix.page }}
     steps:
