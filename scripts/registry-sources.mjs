@@ -70,6 +70,27 @@ export function validateSeed(seed, label) {
   }
 }
 
+/**
+ * Discovery URLs whose claim we ignore, or that we keep out of the directory.
+ * Listings stay in the crawl data, so removing a line brings them back.
+ */
+export function loadModeration(registryDir) {
+  const label = "registry/moderation.json";
+  const filePath = path.join(registryDir, "moderation.json");
+  if (!fs.existsSync(filePath)) return { ignoreClaims: [], hidden: [] };
+  const config = readJson(filePath, label);
+  if (config === null || typeof config !== "object" || Array.isArray(config)) {
+    throw new Error(`${label}: expected an object`);
+  }
+  for (const key of Object.keys(config)) {
+    if (key !== "ignoreClaims" && key !== "hidden") throw new Error(`${label}: unknown field ${JSON.stringify(key)}`);
+    if (!Array.isArray(config[key]) || !config[key].every((url) => isSafePublicHttpsUrl(url))) {
+      throw new Error(`${label}: ${key} must be a list of public HTTPS discovery URLs`);
+    }
+  }
+  return { ignoreClaims: config.ignoreClaims ?? [], hidden: config.hidden ?? [] };
+}
+
 export function loadRegistrySources(registryDir) {
   const config = readJson(path.join(registryDir, "sources.json"), "registry/sources.json");
   if (config === null || typeof config !== "object" || Array.isArray(config)) {

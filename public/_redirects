@@ -4,3 +4,4 @@
 /studio https://apps.a2acards.com/studio/ 301
 /studio/* https://apps.a2acards.com/studio/:splat 301
 /studio.md https://apps.a2acards.com/studio.md 301
+/extensions/listing/v1 /guides/claim-your-listing/ 302

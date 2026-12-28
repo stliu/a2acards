@@ -15,6 +15,7 @@ import {
 import { extractInterfaces } from "../lib/a2a-schema";
 import type { RegistryEntry, RegistrySummaryItem } from "../lib/a2a-schema";
 import { buildConnectSnippets, connectNotice } from "../lib/connect-snippets.js";
+import { CLAIM_GUIDE_PATH } from "../lib/listing-claim.js";
 import { buildListingTrust, safeHttpUrl } from "../lib/listing-trust.js";
 import { formatUptimePercent } from "../lib/uptime.js";
 import { bindingBadgeClass } from "../lib/ui-helpers";
@@ -205,7 +206,7 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
               <a
                 href={repoUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="nofollow ugc noreferrer"
                 title="Open repository"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E2E6EC] text-[#4F5866] hover:border-[#98A2B3] hover:text-[#111418]"
               >
@@ -382,6 +383,16 @@ export function CardInspector({ summary, onClose, onOpenInValidator }: CardInspe
                       <div>
                         <dt>Endpoint ownership</dt>
                         <dd className="font-medium text-[#111418]">Not verified</dd>
+                      </div>
+                      <div className="col-span-2">
+                        <dt>Publisher claim</dt>
+                        <dd className="font-medium text-[#111418]">
+                          {trust.publisherClaim?.status === "claimed"
+                            ? <>Claimed from <code className="break-all" dir="ltr">{trust.publisherClaim.host}</code></>
+                            : "Not claimed"}
+                          {" · "}
+                          <a href={CLAIM_GUIDE_PATH} className="text-[#0A7C59] hover:underline">About claims</a>
+                        </dd>
                       </div>
                       <div className="col-span-2">
                         <dt>Endpoint hosts</dt>

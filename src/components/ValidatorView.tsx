@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import { AlertCircle, AlertTriangle, CheckCircle2, Globe, Loader2 } from "lucide-react";
 import { validateAgentCard } from "../lib/a2a-schema";
 import type { AgentCard } from "../lib/a2a-schema";
+import { CLAIM_GUIDE_PATH, readListingClaim } from "../lib/listing-claim.js";
+import type { ListingClaim } from "../lib/listing-claim.js";
 import { bindingBadgeClass, VALIDATOR_PRESETS } from "../lib/ui-helpers";
 import { validatorRulePath } from "../lib/validator-rules.js";
 
@@ -14,6 +16,8 @@ export function ValidatorView({ initialJson }: ValidatorViewProps) {
   const [fetchUrl, setFetchUrl] = useState<string>("https://a2acards.com/.well-known/agent-card.json");
   const [fetching, setFetching] = useState<boolean>(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
+  // The JSON as fetched and where from, so a claim can be checked against that URL until the text is edited.
+  const [fetched, setFetched] = useState<{ json: string; url: string } | null>(null);
 
   const analysis = useMemo(() => {
     try {
@@ -49,7 +53,9 @@ export function ValidatorView({ initialJson }: ValidatorViewProps) {
         throw new Error(`HTTP ${response.status} ${response.statusText}`);
       }
       const data = await response.json();
-      setRawJson(JSON.stringify(data, null, 2));
+      const json = JSON.stringify(data, null, 2);
+      setRawJson(json);
+      setFetched({ json, url: response.url || parsedUrl.toString() });
     } catch (error) {
       setFetchError(
         error instanceof Error
@@ -60,6 +66,11 @@ export function ValidatorView({ initialJson }: ValidatorViewProps) {
       setFetching(false);
     }
   }
+
+  const claim = useMemo(
+    () => readListingClaim(analysis.parsed, fetched?.json === rawJson ? fetched.url : undefined),
+    [analysis.parsed, fetched, rawJson],
+  );
 
   const validCard =
     analysis.result?.valid && analysis.parsed && typeof analysis.parsed === "object"
@@ -189,6 +200,8 @@ export function ValidatorView({ initialJson }: ValidatorViewProps) {
                 </span>
               </div>
 
+              {claim.status !== "none" && <ClaimPanel claim={claim} />}
+
               {(analysis.result.errors.length > 0 || analysis.result.warnings.length > 0) && (
                 <div className="divide-y divide-[#E2E6EC] rounded-lg border border-[#E2E6EC] bg-white">
                   {analysis.result.errors.map((issue, idx) => (
@@ -271,6 +284,44 @@ export function ValidatorView({ initialJson }: ValidatorViewProps) {
           ) : null}
         </div>
       </div>
+    </div>
+  );
+}
+
+const claimTitles: Record<ListingClaim["status"], string> = {
+  none: "",
+  invalid: "Listing claim is not valid",
+  mismatch: "Listing claim is for another URL",
+  unmatched: "Listing claim is well formed",
+  claimed: "Listing claim matches this URL",
+};
+
+function ClaimPanel({ claim }: { claim: ListingClaim }) {
+  const ok = claim.status === "claimed" || claim.status === "unmatched";
+  const settings = [
+    claim.category && `category ${claim.category}`,
+    claim.repoUrl && `link ${claim.repoUrl}`,
+    claim.hidden && "hidden from the directory",
+  ].filter(Boolean);
+  return (
+    <div
+      className={`space-y-1.5 rounded-lg border p-4 text-[13px] ${
+        ok ? "border-[#BFDBFE] bg-[#EFF6FF]" : "border-[#FECACA] bg-[#FEF2F2]"
+      }`}
+    >
+      <div className={`font-semibold ${ok ? "text-[#1E40AF]" : "text-[#991B1B]"}`}>{claimTitles[claim.status]}</div>
+      {claim.status === "unmatched" && (
+        <p className="break-words text-[#4F5866]">
+          It works once this card is live at <code className="break-all">{claim.cardUrl}</code>.
+        </p>
+      )}
+      {settings.length > 0 && <p className="break-words text-[#4F5866]">Sets: {settings.join(", ")}.</p>}
+      {claim.problems.map((problem) => (
+        <p key={problem} className="break-words text-[#92400E]">{problem}</p>
+      ))}
+      <a href={CLAIM_GUIDE_PATH} className="inline-flex text-[12px] font-medium text-[#0A7C59] hover:underline">
+        About listing claims
+      </a>
     </div>
   );
 }

@@ -1,0 +1,84 @@
+<article class="mx-auto max-w-3xl space-y-8">
+  <header class="space-y-3 border-b border-[#E2E6EC] pb-6">
+    <h1 class="text-3xl font-semibold leading-tight text-[#111418] sm:text-4xl">Claim your agent's listing on a2acards.com</h1>
+    <p class="text-base leading-relaxed text-[#4F5866]">If your agent is in our directory, you can claim its listing by adding one object to your own Agent Card. You can then set its category and link, or take it down. There is no account to create and nothing to send us.</p>
+  </header>
+
+<section class="space-y-3" aria-labelledby="add-the-block">
+<h2 id="add-the-block" class="text-xl font-semibold text-[#111418]">Add the claim to your Agent Card</h2>
+<ol class="list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li>Open your listing in the <a class="font-medium text-[#176345] underline underline-offset-2" href="/directory/">directory</a> and copy the block under "Is this your agent?". It already has your card's URL in it.</li>
+<li>Add it to the <code>capabilities.extensions</code> array in your Agent Card. Create the array if you do not have one, and keep any extensions that are already there.</li>
+<li>Publish the card at the same URL as before.</li>
+</ol>
+<pre class="overflow-x-auto rounded-lg bg-[#122a21] p-4 text-xs leading-relaxed text-[#e2f2e7]"><code class="language-json">"capabilities": {
+  "streaming": true,
+  "extensions": [
+    {
+      "uri": "https://a2acards.com/extensions/listing/v1",
+      "description": "Claims this agent's listing on a2acards.com",
+      "required": false,
+      "params": {
+        "cardUrl": "https://agent.example.com/.well-known/agent-card.json",
+        "category": "Coding &amp; Dev",
+        "repoUrl": "https://agent.example.com/docs"
+      }
+    }
+  ]
+}</code></pre>
+<p class="text-sm leading-relaxed text-[#4F5866]">We crawl each card once a day, so the claim shows up on your listing after the next successful crawl. Keep <code>required</code> set to <code>false</code>, so clients that do not know this extension still call your agent as usual.</p>
+<p class="text-sm leading-relaxed text-[#4F5866]">Not listed yet? Add the block first, then <a class="font-medium text-[#176345] underline underline-offset-2" href="/submit/">submit your card</a>. It will be claimed from the start. Use the exact URL that you submit as <code>cardUrl</code>.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="fields">
+<h2 id="fields" class="text-xl font-semibold text-[#111418]">What you can set</h2>
+<div class="overflow-x-auto rounded-lg border border-[#E2E6EC]"><table class="w-full border-collapse text-left text-sm">
+<thead><tr><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">Field in <code>params</code></th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">Required</th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">What it does</th></tr></thead>
+<tbody>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>cardUrl</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Yes</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">The public HTTPS URL of this Agent Card. It must match the discovery URL on your listing.</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>category</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">No</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">One of Coding &amp; Dev, Data &amp; Research, Finance &amp; Ops, Travel &amp; Commerce, Enterprise, or Creative &amp; Media.</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>repoUrl</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">No</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">A public HTTPS link to your code or docs, shown on the listing.</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>hidden</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">No</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Set it to <code>true</code> to take the listing down.</td></tr>
+</tbody>
+</table></div>
+<p class="text-sm leading-relaxed text-[#4F5866]">A value we cannot use is ignored, and the rest of the claim still counts. The name, description, skills and endpoints always come from the card itself, so edit the card to change those.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="check">
+<h2 id="check" class="text-xl font-semibold text-[#111418]">Check it before you wait for the crawl</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">Open the <a class="font-medium text-[#176345] underline underline-offset-2" href="/validator/">Agent Card validator</a> and fetch your card's URL. It tells you if the claim matches that URL and lists any value we would ignore. If your server does not allow browser requests from other sites, paste the JSON instead. The validator then checks everything except the URL match.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="take-down">
+<h2 id="take-down" class="text-xl font-semibold text-[#111418]">Take a listing down, or bring it back</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">Set <code>"hidden": true</code> and leave the rest of the claim in place. After the next crawl, the listing is gone from the directory, the registry JSON and search on this site. We keep fetching the card once a day so that we notice when you change your mind. Set it to <code>false</code>, or remove the field, to bring the listing back at the same address.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="meaning">
+<h2 id="meaning" class="text-xl font-semibold text-[#111418]">What a claim shows, and what it does not</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">A claimed listing says "Claimed by publisher" and names the host the card came from. That means one thing: whoever made the claim can change the Agent Card at that URL.</p>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li>It does not confirm a company name, a person or a brand. Check that the host is the one you expect.</li>
+<li>It does not cover the agent's endpoints, which can be on another host. Listings still say "Endpoint ownership: Not verified".</li>
+<li>It is not a security review or an endorsement, and claimed listings are not ranked higher.</li>
+</ul>
+<p class="text-sm leading-relaxed text-[#4F5866]">If someone copies your card to another site, the copied claim does not work there, because its <code>cardUrl</code> still points to you.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="end">
+<h2 id="end" class="text-xl font-semibold text-[#111418]">End or move a claim</h2>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li><strong>End it:</strong> remove the block. After the next successful crawl the listing is unclaimed and goes back to its earlier category and link.</li>
+<li><strong>Hand over the domain:</strong> nothing to do here. The claim follows whoever publishes the card.</li>
+<li><strong>Card is unreachable:</strong> the claim stays while the listing shows the failed fetch. Listings that keep failing are removed after about two weeks of daily crawls.</li>
+<li><strong>Move to a new URL:</strong> a claim covers one URL. Use the <a class="font-medium text-[#176345] underline underline-offset-2" href="https://github.com/stliu/a2acards/issues/new?template=submit-agent-card.yml">submission form</a> with your current listing's address, and update <code>cardUrl</code>.</li>
+<li><strong>Signed cards:</strong> the block changes the card, so <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/sign-a2a-agent-card/">sign it again</a>.</li>
+</ul>
+<p class="text-sm leading-relaxed text-[#4F5866]">We can ignore a claim or remove a listing that misleads people. To report one, use "Report this listing" on its page.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="cannot-edit">
+<h2 id="cannot-edit" class="text-xl font-semibold text-[#111418]">If you cannot edit your card</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">Some platforms generate the Agent Card and do not let you add extensions. In that case, <a class="font-medium text-[#176345] underline underline-offset-2" href="https://github.com/stliu/a2acards/issues">open an issue</a> and tell us which platform it is. For how extensions work in A2A, see the <a class="font-medium text-[#176345] underline underline-offset-2" href="https://a2a-protocol.org/latest/topics/extensions/">protocol documentation</a>.</p>
+</section>
+</article>

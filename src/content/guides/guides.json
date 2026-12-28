@@ -87,6 +87,16 @@
       "dateModified": "2026-12-08"
     },
     {
+      "slug": "claim-your-listing",
+      "section": "agent-cards",
+      "title": "Claim your agent's listing on a2acards.com",
+      "navTitle": "Claim your listing",
+      "description": "Add one extension to your A2A Agent Card to claim its a2acards.com listing, set the category and link, or take it down. No account needed.",
+      "keywords": ["claim A2A agent listing", "A2A extension", "A2A agent directory", "Agent Card"],
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28"
+    },
+    {
       "slug": "ai-catalog",
       "section": "agent-cards",
       "title": "AI Catalog: list your A2A agents in /.well-known/ai-catalog.json",

@@ -42,6 +42,8 @@ export interface ListingTrust {
     checkedAt?: string;
   };
   a2aSchema: "valid" | "invalid" | "not_applicable";
+  /** The publisher added our claim extension to the crawled card. Covers the card, not the endpoints. */
+  publisherClaim?: { status: "claimed" | "not_claimed"; host?: string };
   endpointOwnership: "not_verified";
   endpointHosts: string[];
   reportUrl: string;
