@@ -10,7 +10,7 @@ We take nothing but URLs from a directory, and we never call the agents. Names a
 2. **Run it.** Start the workflow [Find new Agent Cards](../../.github/workflows/discover.yml) with the task `discover`:
 
    ```bash
-   gh api -X POST repos/stliu/a2acards/actions/workflows/discover.yml/dispatches -f ref=main -F 'inputs[task]=discover'
+   gh api -X POST repos/stliu/a2acards/actions/workflows/discover.yml/dispatches -f ref=main -f 'inputs[task]=discover'
    ```
 
 3. **Get the result** from the branch `discovery-output`. Each run replaces it. Never merge it.
@@ -28,7 +28,7 @@ We take nothing but URLs from a directory, and we never call the agents. Names a
    | `leave.json` | Cards left out for a technical reason, with the `reason` |
 
 4. **Read the summary first.** A directory under "Not read this time" refused, failed or changed its format. If it changed, fix its entry in `directories.mjs`.
-5. **Judge `review.json`.** Open the publisher's page if the card is not enough. Put the URLs you want to add into a JSON list, `["https://…"]`. Put the others into `skip.json` (`urls`, or `hosts` when every card of a host stays out), so that they don't come back. Leave out spam, agents that have closed, adult content, sample and preview deployments, and copies. A card in the v0.3 format or with schema errors is fine: the site labels it.
+5. **Judge `review.json`.** Open the publisher's page if the card is not enough. Put the URLs you want to add into a JSON list, `["https://…"]`. Put the others into `skip.json` (`urls`, or `hosts` when every card of a host stays out), so that they don't come back. Leave out spam, agents that have closed, adult content, sample and preview deployments, and copies. Two cards with the same endpoint are one agent, so the second one stays out. A card in the v0.3 format or with schema errors is fine: the site labels it.
 6. **Check the room.** The site can hold 20,000 files, about one per listing plus 700. The production test fails above that. `registry/crawled/cards/` has 32 files and the crawl fails when one passes 20 MB: raise `SHARD_COUNT` in `scripts/crawl-store.mjs` before that.
 7. **Add a batch** on a new branch from `main`, at most about 1,200 URLs, and open a pull request:
 
@@ -46,7 +46,7 @@ We take nothing but URLs from a directory, and we never call the agents. Names a
 9. **Check the live site** when the crawl's deploy job is done. The expected total is `total` in `registry/crawled/crawl.json` plus the cards in `registry/cards/`:
 
    ```bash
-   gh api -X POST repos/stliu/a2acards/actions/workflows/discover.yml/dispatches -f ref=main -F 'inputs[task]=check-live' -F 'inputs[expected_total]=6981'
+   gh api -X POST repos/stliu/a2acards/actions/workflows/discover.yml/dispatches -f ref=main -f 'inputs[task]=check-live' -f 'inputs[expected_total]=7020'
    ```
 
    If something broke, revert the pull request. For the next batch, go back to step 7 with the same file.
