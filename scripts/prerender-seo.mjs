@@ -10,7 +10,8 @@ import { cardFacts, cardJsonLd, cardMeta, cardSummarySentences } from "./card-se
 import { renderUptimeSection } from "./uptime-html.mjs";
 import { INDEXNOW_KEY, SITE_ORIGIN, writeSeoIndex } from "./seo-index.mjs";
 import { SITE_FOOTER_LINKS, SITE_NAV } from "../src/lib/site-nav.js";
-import { GOOGLE_FONTS_URL } from "../src/lib/site-fonts.js";
+import { INTER_LATIN_URL } from "../src/lib/site-fonts.js";
+import { createPageStyles, inlineStyles } from "./inline-css.mjs";
 import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 import { renderHome } from "./render-home.mjs";
 import { renderStatsContent } from "./stats-report.mjs";
@@ -60,7 +61,7 @@ const guideCatalog = JSON.parse(fs.readFileSync(path.join(guidesDir, "guides.jso
 const guides = guideCatalog.guides;
 const guideSections = guideCatalog.sections;
 
-/** The local Vite stylesheet in the built entry HTML (not the web-font link). */
+/** The Vite stylesheet in the built entry HTML. */
 function findCssHref(indexHtml) {
   for (const [tag] of indexHtml.matchAll(/<link\b[^>]*>/g)) {
     if (!/\brel="stylesheet"/.test(tag)) continue;
@@ -78,9 +79,7 @@ function bindingChipHtml(binding) {
   return `<span title="${esc(binding)}" class="inline-block max-w-[240px] truncate rounded border px-1.5 py-0.5 font-mono text-[11px] font-medium leading-4 ${cls}">${esc(binding)}</span>`;
 }
 
-const FONT_LINKS = `<link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="${esc(GOOGLE_FONTS_URL)}" />`;
+const FONT_LINKS = `<link rel="preload" href="${INTER_LATIN_URL}" as="font" type="font/woff2" crossorigin />`;
 
 function listStatusBadgesHtml(entry) {
   const valid = entry.v1Valid && !entry.mcpUrl;
@@ -658,7 +657,7 @@ export function renderCardPage(entry, related, totalCards, cssHref) {
           <section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
             <h2 class="text-[14px] font-semibold text-[#111418]">README Badge</h2>
             <div>
-              <img src="/badges/${encodeURIComponent(entry.slug)}.svg" alt="${esc(card.name)} ${cardLabel} badge" height="20" />
+              <img src="/badges/${encodeURIComponent(entry.slug)}.svg" alt="${esc(card.name)} ${cardLabel} badge" height="20" loading="lazy" />
             </div>
             <p class="text-[12px] text-[#4F5866]">The badge shows what the latest crawl found: Unreachable if the discovery URL did not respond, MCP only for an MCP-only listing, and otherwise the card's A2A schema state (v1.0 Valid, Partial v1.0, or v0.3 Legacy). It links back to this page. Markdown:</p>
             <pre class="overflow-x-auto rounded border border-[#E2E6EC] bg-[#F7F8FA] p-2.5 font-mono text-[11px] text-[#111418]">${esc(badgeMd)}</pre>
@@ -1021,10 +1020,16 @@ function renderDirectoryContent(summaryIndex) {
   </div>`;
 }
 
+// Set in main(): puts the site styles into a finished page.
+let withStyles = (html) => html;
+
+function writeHtml(file, html) {
+  fs.writeFileSync(path.join(distDir, file), withStyles(html), "utf8");
+}
+
 function writePage(routePath, html) {
-  const outDir = path.join(distDir, routePath);
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
+  fs.mkdirSync(path.join(distDir, routePath), { recursive: true });
+  writeHtml(path.join(routePath, "index.html"), html);
 }
 
 function writeRouteSpaHtml(baseIndexHtml, routePath, { title, description, canonicalUrl, bodyHtml }) {
@@ -1061,11 +1066,16 @@ function main() {
   const summaryIndex = JSON.parse(fs.readFileSync(path.join(generatedDir, "registry-summary.json"), "utf8"));
   const indexPath = path.join(distDir, "index.html");
   const indexHtml = fs.readFileSync(indexPath, "utf8");
-  // A standalone prerender rerun uses the SPA entry saved by the previous run.
-  const baseIndexHtml = indexHtml.includes('<div id="root"></div>')
-    ? indexHtml
-    : fs.readFileSync(path.join(distDir, "directory", "index.html"), "utf8");
+  // The homepage replaces the Vite entry page, so keep a copy for a standalone prerender rerun.
+  const entryPath = path.join(generatedDir, "vite-entry.html");
+  if (indexHtml.includes('<div id="root"></div>')) fs.writeFileSync(entryPath, indexHtml, "utf8");
+  const baseIndexHtml = fs.readFileSync(entryPath, "utf8");
   const cssHref = findCssHref(baseIndexHtml);
+  if (!cssHref) throw new Error("Cannot find the stylesheet in the Vite entry page.");
+  const siteCss = fs.readFileSync(path.join(distDir, cssHref), "utf8");
+  const pageStyles = createPageStyles(siteCss);
+  // The React pages render more than their first HTML shows, so they get every rule.
+  withStyles = (html) => inlineStyles(html, cssHref, html.includes('<div id="root">') ? siteCss : pageStyles(html));
   const sitemapUrls = ["/", "/directory/", "/validator/", "/stats/", "/submit/"].map((route) => SITE_ORIGIN + route);
   const spaLayout = (route, content) => renderPageLayout(
     fullIndex.total,
@@ -1117,8 +1127,8 @@ function main() {
   const homeTemplate = fs.readFileSync(path.join(rootDir, "src", "content", "home.html"), "utf8");
   const homeHtml = renderHome(homeTemplate, { ...summaryIndex, articles, guides });
   const bingVerification = baseIndexHtml.match(/<meta name="msvalidate\.01"[^>]+>/)?.[0] ?? "";
-  fs.writeFileSync(
-    indexPath,
+  writeHtml(
+    "index.html",
     renderStaticShell({
       title: "A2A Cards: A2A Agent Card Directory and Validator | a2acards.com",
       description: homeDescription,
@@ -1153,8 +1163,7 @@ function main() {
     <link rel="alternate" type="application/json" href="/submit/agent.json" title="Agent Card submission contract" />
     <script type="module">${homeRedirectScript()}</script>`,
       bodyHtml: renderPageLayout(fullIndex.total, "home", `<main class="w-full flex-1">${homeHtml}</main>`),
-    }),
-    "utf8"
+    })
   );
 
   writePage("stats", renderStatsPage(fullIndex, cssHref));
@@ -1301,7 +1310,7 @@ function main() {
     sitemapUrls.push(canonicalUrl);
   }
 
-  fs.writeFileSync(path.join(distDir, "404.html"), renderStaticShell({
+  writeHtml("404.html", renderStaticShell({
     title: "Page not found | a2acards.com",
     description: "Find public Agent Cards in the A2A directory.",
     cssHref,
@@ -1314,7 +1323,7 @@ function main() {
         <a href="/" class="underline">Go to homepage</a>
       </div>
     </main>`),
-  }), "utf8");
+  }));
 
   const byCat = new Map();
   for (const entry of fullIndex.entries) {
