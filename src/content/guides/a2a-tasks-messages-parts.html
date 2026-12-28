@@ -58,6 +58,7 @@
 <li><strong>Streaming</strong>: call <code>SendStreamingMessage</code>, or <code>SubscribeToTask</code> for an existing task. The stream starts with the task, then sends status and artifact update events, and closes when the task reaches a terminal state. Requires <code>capabilities.streaming</code>.</li>
 <li><strong>Push notifications</strong>: register a webhook with a push notification config. The agent POSTs updates to your URL, which suits long-running work and disconnected clients. Requires <code>capabilities.pushNotifications</code>.</li>
 </ol>
+<p class="text-sm leading-relaxed text-[#4F5866]">This guide describes the released version, 1.0. The next one is still a draft and adds two-way streaming and an ordered task timeline: see <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-v1-1/">A2A 1.1 (release candidate)</a>.</p>
 <p class="text-sm leading-relaxed text-[#4F5866]">By default <code>SendMessage</code> waits until the task finishes or is interrupted (input or auth required). Set <code>configuration.returnImmediately</code> to <code>true</code> to get the task back right away and follow it with one of the methods above.</p>
 </section>
 

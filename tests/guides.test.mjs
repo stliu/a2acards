@@ -19,6 +19,10 @@ test("guide catalog entries are complete and unique", () => {
     assert.match(guide.dateModified, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(guide.dateModified >= guide.datePublished, `${guide.slug} was modified before it was published`);
     assert.ok(fs.existsSync(path.join(guidesDir, `${guide.slug}.html`)), `${guide.slug}.html is missing`);
+    if (guide.checkedAgainst) {
+      assert.ok(guide.checkedAgainst.label, `${guide.slug} checkedAgainst needs a label`);
+      assert.match(guide.checkedAgainst.url, /^https:\/\//, `${guide.slug} checkedAgainst needs an https URL`);
+    }
   }
 });
 

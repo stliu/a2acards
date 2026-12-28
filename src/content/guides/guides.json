@@ -114,7 +114,7 @@
       "description": "How A2A messages become tasks, the eight task states, parts and artifacts, and how polling, streaming and push notifications report progress.",
       "keywords": ["A2A task states", "A2A message", "A2A artifact"],
       "datePublished": "2026-12-14",
-      "dateModified": "2026-12-14"
+      "dateModified": "2026-12-28"
     },
     {
       "slug": "a2a-protocol-bindings",
@@ -145,6 +145,20 @@
       "keywords": ["A2A error codes", "TaskNotFoundError", "A2A JSON-RPC error", "A2A troubleshooting"],
       "datePublished": "2026-12-23",
       "dateModified": "2026-12-23"
+    },
+    {
+      "slug": "a2a-v1-1",
+      "section": "protocol",
+      "title": "A2A 1.1 release candidate: what changes from A2A 1.0",
+      "navTitle": "A2A 1.1 (release candidate)",
+      "description": "What the A2A 1.1 draft adds: SendLiveMessage two-way streaming, task generations and timeline, client artifacts and userArtifacts in the Agent Card.",
+      "keywords": ["A2A 1.1", "SendLiveMessage", "userArtifacts", "A2A bidirectional streaming", "A2A task timeline"],
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "checkedAgainst": {
+        "label": "A2A 1.1 draft specification (not final)",
+        "url": "https://github.com/a2aproject/A2A/blob/dev-1.1/docs/specification.md"
+      }
     },
     {
       "slug": "a2a-card-resolver",
