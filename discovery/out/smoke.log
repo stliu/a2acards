@@ -1,0 +1,33 @@
+weather 200 22 846ms
+translate 200 5 65ms
+hotel 200 68 50ms
+crypto wallet 200 12 24ms
+legal 200 45 37ms
+restaurant 200 34 26ms
+security audit 200 37 31ms
+flight 200 55 40ms
+music 200 115 49ms
+invoice 200 34 53ms
+registry 200 86 25ms
+events chicago 200 1 41ms
+seo 200 83 25ms
+jobs 200 62 35ms
+health 200 66 29ms
+xyzzynothing 200 0 24ms
+status {"200":48} median 24 max 846
+/ 200 24495 bytes 207ms br
+/directory/ 200 39125 bytes 158ms br
+/registry/directory.json 200 2190586 bytes 92ms br
+directory total 3364 3364
+sampled card pages 40 bad none
+/registry/summary.json 200 4933790 bytes 300ms br
+/registry/index.json 200 23027743 bytes 2588ms br
+/sitemap.xml 200 391960 bytes 340ms br
+sitemap urls 3434
+/llms.txt 200 14019 bytes 162ms br
+/llms-full.txt 200 1084944 bytes 347ms br
+/categories/coding-dev/ 200 210429 bytes 422ms br
+/categories/coding-dev/page/3/ 200 221964 bytes 203ms br
+/badge/ 200 25677 bytes 170ms br
+/stats/ 200 52668 bytes 169ms br
+/.well-known/agent-card.json 200 4465 bytes 75ms br
