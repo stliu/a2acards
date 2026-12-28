@@ -7,7 +7,7 @@ import { gzipSync } from "node:zlib";
 import { unstable_startWorker } from "wrangler";
 
 // The styles are in the page itself (scripts/inline-css.mjs), with nothing to wait for.
-const siteStyles = /<style>[^<]*--site-ink:[^<]*<\/style>/;
+const siteStyles = /<style>(?:(?!<\/style>)[\s\S])*--site-ink:/;
 
 test("production assets migrate the app studio and keep the registry discoverable", { timeout: 120_000 }, async (t) => {
   // The build already ran the prerender once. A second run against the same
