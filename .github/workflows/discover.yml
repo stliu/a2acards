@@ -1,0 +1,67 @@
+name: Find new Agent Cards
+
+# Started by hand only. scripts/discovery/README.md says how to use it.
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: discover looks in other directories, check-live checks a2acards.com
+        type: choice
+        options: [discover, check-live]
+        default: discover
+      expected_total:
+        description: check-live only, the number of listings the site should have
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discover-${{ inputs.task }}
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: inputs.task == 'discover'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write # only for the discovery-output branch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Look in the other directories
+        run: node scripts/discovery/run.mjs "$RUNNER_TEMP/discovery"
+      - name: Show the summary
+        run: cat "$RUNNER_TEMP/discovery/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      # One commit without history: every run replaces the last result.
+      - name: Publish the result on the discovery-output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/discovery"
+          printf 'Result of run %s at commit %s. Never merge this branch.\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > README.md
+          git init -q -b discovery-output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Discovery result of run $GITHUB_RUN_ID"
+          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
+            push -q --force "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" discovery-output
+
+  check-live:
+    if: inputs.task == 'check-live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the live site
+        env:
+          EXPECTED_TOTAL: ${{ inputs.expected_total }}
+        run: node scripts/discovery/check-live.mjs "$EXPECTED_TOTAL"
