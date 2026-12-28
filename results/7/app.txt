@@ -1,0 +1,27 @@
+directory before index: {"url":"/directory/","h1":"A2A Agent Card Directory","tiles":24,"first":"A2A Cards Registry","count":"7020 / 7020 cards","pages":"Page 1 of 293"}
+typed before index: {"url":"/directory/?q=weather","h1":"A2A Agent Card Directory","tiles":0,"count":"... / 7020 cards","status":"Loading Agent Cards..."}
+after index: {"url":"/directory/?q=weather","h1":"A2A Agent Card Directory","tiles":24,"first":"BOTERNITY","count":"53 / 7020 cards","pages":"Page 1 of 3"}
+same h1 node: true
+reset: {"url":"/directory/","h1":"A2A Agent Card Directory","tiles":24,"first":"A2A Cards Registry","count":"7020 / 7020 cards","pages":"Page 1 of 293"}
+next: {"url":"/directory/?page=2","h1":"A2A Agent Card Directory","tiles":24,"first":"4pay.online Agentic Commerce","count":"7020 / 7020 cards","pages":"Page 2 of 293"}
+category: {"url":"/directory/?category=Coding+%26+Dev","h1":"A2A Agent Card Directory","tiles":24,"first":"A2A Cards Registry","count":"2391 / 7020 cards","pages":"Page 1 of 100"}
+to validator: {"url":"/validator/","h1":"A2A v1.0 Agent Card Validator","tiles":0}
+errors: []
+directory plain: {"url":"/directory/","h1":"A2A Agent Card Directory","tiles":24,"first":"A2A Cards Registry","count":"7020 / 7020 cards","pages":"Page 1 of 293"}
+errors: []
+shared link: {"url":"/directory/?q=weather&v1=1","h1":"A2A Agent Card Directory","tiles":20,"first":"BOTERNITY","count":"20 / 7020 cards"}
+errors: []
+page 3: {"url":"/directory/?page=3","h1":"A2A Agent Card Directory","tiles":24,"first":"a2a-router Bridge Agent","count":"7020 / 7020 cards","pages":"Page 3 of 293"}
+errors: []
+card link: {"url":"/directory/?card=a2acards-registry","h1":"A2A Agent Card Directory","tiles":24,"first":"A2A Cards Registry","count":"7020 / 7020 cards","pages":"Page 1 of 293"}
+dialog: "A2A v1.0 ValidCoding & Devv0.2.0A2A Cards Registrya2acards.com · PermalinkOvervi"
+utm: {"url":"/directory/","h1":"A2A Agent Card Directory","tiles":24,"first":"A2A Cards Registry","count":"7020 / 7020 cards","pages":"Page 1 of 293"}
+errors: []
+validator errors: []
+preset: "detected: 1.0"
+validator to directory: {"url":"/directory/","h1":"A2A Agent Card Directory","tiles":24,"first":"A2A Cards Registry","count":"7020 / 7020 cards","pages":"Page 1 of 293"}
+submit errors: []
+submit date: ["\"updatedAt\": \"2026-12-28\"","2026-12-28"]
+no script /directory/: 7734
+no script /validator/: 474
+no script /submit/: 2716
