@@ -1,3 +1,5 @@
+import type { MouseEvent } from "react";
+import { isPlainClick } from "../lib/plain-click";
 import { SITE_NAV } from "../lib/site-nav.js";
 
 export type AppTab = "home" | "directory" | "validator" | "submit";
@@ -23,22 +25,18 @@ export function Header({ activeTab, onSelectTab, totalCards }: HeaderProps) {
             const isActive = activeTab === item.key;
             const count =
               item.key === "directory" ? <span className="site-nav-count">{totalCards}</span> : null;
-            if (APP_TABS.has(item.key)) {
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={() => onSelectTab(item.key as AppTab)}
-                >
-                  {item.label}
-                  {count}
-                </button>
-              );
-            }
+            // Real links, so they work before the script has loaded. The app then switches in place.
+            const switchTab = APP_TABS.has(item.key)
+              ? (event: MouseEvent) => {
+                  if (!isPlainClick(event)) return;
+                  event.preventDefault();
+                  onSelectTab(item.key as AppTab);
+                }
+              : undefined;
             return (
-              <a key={item.key} href={item.href} aria-current={isActive ? "page" : undefined}>
+              <a key={item.key} href={item.href} aria-current={isActive ? "page" : undefined} onClick={switchTab}>
                 {item.label}
+                {count}
               </a>
             );
           })}

@@ -135,7 +135,7 @@ export function ValidatorView({ initialJson }: ValidatorViewProps) {
               agent-card.json
             </label>
             <span className="font-mono text-[11px] text-[#6B7482]">
-              {new TextEncoder().encode(rawJson).length.toLocaleString()} bytes
+              {new TextEncoder().encode(rawJson).length.toLocaleString("en-US")} bytes
             </span>
           </div>
           <textarea

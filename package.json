@@ -14,7 +14,7 @@
     "export:studio": "node scripts/export-studio.mjs",
     "notify:indexnow": "node scripts/notify-indexnow.mjs",
     "dev": "npm run build:registry -- --listing-files && vite",
-    "build": "npm run build:registry && tsc --noEmit && vite build && npm run prerender",
+    "build": "npm run build:registry && tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx && npm run prerender",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
     "test:production": "node --test tests/production/*.test.mjs",

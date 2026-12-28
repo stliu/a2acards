@@ -58,6 +58,8 @@ function fingerprintPage(html, url) {
   const content = [...metadata, main]
     .join("\n")
     .replace(/<!-- seo:volatile -->[\s\S]*?<!-- \/seo:volatile -->/g, "")
+    // The latest response time in a directory tile (src/components/AgentCardTile.tsx).
+    .replace(/ · \d+ ms(?=<)/g, "")
     .replace(/\sclass=(?:"[^"]*"|'[^']*')/g, "")
     .replace(/(\b(?:src|href)=["']\/assets\/[^"']+?)-[A-Za-z0-9_-]{8}(\.[^"']+["'])/g, "$1$2");
   return createHash("sha256").update(content).digest("hex");

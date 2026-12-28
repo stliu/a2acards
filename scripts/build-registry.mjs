@@ -227,7 +227,13 @@ const write = (dir, name, value) => fs.writeFileSync(path.join(dir, name), JSON.
 write(generatedDir, "registry-summary.json", summaryIndex);
 write(generatedDir, "registry-full.json", fullIndex);
 // The app bundle gets the totals only. It loads the listings from /registry/directory.json.
-write(generatedDir, "registry-meta.json", { total: summaryIndex.total, v1Compliant, legacyV03, schemaErrors });
+write(generatedDir, "registry-meta.json", {
+  total: summaryIndex.total,
+  v1Compliant,
+  legacyV03,
+  schemaErrors,
+  byCategory,
+});
 write(publicRegistryDir, "summary.json", summaryIndex);
 write(publicRegistryDir, "directory.json", { ...summaryIndex, entries: summaryEntries.map(directoryItem) });
 

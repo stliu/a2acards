@@ -2,7 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { BadgeCheck, Bell, CheckCircle2, ChevronLeft, ChevronRight, Globe, Radio, Search, Signature, X } from "lucide-react";
 import { CORE_PROTOCOL_BINDINGS, REGISTRY_CATEGORIES } from "./lib/a2a-schema";
 import type { RegistryCategory, RegistrySummaryItem } from "./lib/a2a-schema";
-import { loadRegistry } from "./lib/registry";
+import { loadRegistry, whenIdle } from "./lib/registry";
 import type { Registry } from "./lib/registry";
 import { schemaKind } from "./lib/schema-label.js";
 import type { SchemaKind } from "./lib/schema-label.js";
@@ -14,7 +14,7 @@ import type { AppTab } from "./components/Header";
 import { SubmitView } from "./components/SubmitView";
 import { ValidatorView } from "./components/ValidatorView";
 import { VALIDATOR_PRESETS } from "./lib/ui-helpers";
-import { clampPage, readDirectoryFilters, writeDirectoryFilters } from "./lib/directory-url.js";
+import { clampPage, FLAG_PARAMS, readDirectoryFilters, writeDirectoryFilters } from "./lib/directory-url.js";
 import type { DirectoryFilters } from "./lib/directory-url.js";
 import homeHtml from "./generated/home.html?raw";
 
@@ -31,9 +31,22 @@ const TAB_PATHS: Record<AppTab, string> = {
   submit: "/submit/",
 };
 
-function readInitialState(): { tab: AppTab; cardSlug: string | null; filters: DirectoryFilters<RegistryCategory> } {
-  const pathname = window.location.pathname.replace(/\/+$/, "");
-  const params = new URLSearchParams(window.location.search);
+interface PageLocation {
+  pathname: string;
+  search: string;
+}
+
+const VIEW_PARAMS = ["tab", "card", "q", "category", "binding", "page", ...FLAG_PARAMS];
+
+/** Whether the query asks for something other than the plain page, such as a search. */
+export function hasViewParams(search: string): boolean {
+  const params = new URLSearchParams(search);
+  return VIEW_PARAMS.some((name) => params.has(name));
+}
+
+function readInitialState(location: PageLocation): { tab: AppTab; cardSlug: string | null; filters: DirectoryFilters<RegistryCategory> } {
+  const pathname = location.pathname.replace(/\/+$/, "");
+  const params = new URLSearchParams(location.search);
   const rawTab = params.get("tab");
   const cardSlug = params.get("card") ?? pathname.match(/^\/cards\/([a-z0-9-]+)$/)?.[1] ?? null;
   let tab: AppTab = "directory";
@@ -52,8 +65,8 @@ function readInitialState(): { tab: AppTab; cardSlug: string | null; filters: Di
   };
 }
 
-export function App({ initialRegistry }: { initialRegistry: Registry }) {
-  const initial = useMemo(() => readInitialState(), []);
+export function App({ initialRegistry, location }: { initialRegistry: Registry; location: PageLocation }) {
+  const [initial] = useState(() => readInitialState(location));
   const [registry, setRegistry] = useState(initialRegistry);
   const [loadFailed, setLoadFailed] = useState(false);
   const [activeTab, setActiveTab] = useState<AppTab>(initial.tab);
@@ -76,18 +89,37 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
     return registry.entries.find((e) => e.slug === initial.cardSlug) ?? null;
   });
 
-  const indexLoaded = registry.entries.length > 0;
+  const hasActiveFilters =
+    searchQuery.trim().length > 0 ||
+    selectedCategory !== "All" ||
+    selectedBinding !== null ||
+    schemaFilter !== null ||
+    onlyReachable ||
+    onlyStreaming ||
+    onlyPush ||
+    onlySigned ||
+    onlyClaimed;
+
+  // The page comes with its first listings. The full index is large, so it loads once the page is
+  // up, or right away when a filter, a search or another page needs it.
+  const indexLoaded = registry.complete;
+  const showsFirstPage = !hasActiveFilters && page === 1 && registry.entries.length > 0;
   useEffect(() => {
     if (activeTab !== "directory" || indexLoaded) return;
     let current = true;
-    setLoadFailed(false);
-    loadRegistry().then(
-      (loaded) => { if (current) setRegistry(loaded); },
-      () => { if (current) setLoadFailed(true); }
-    );
-    return () => { current = false; };
-  }, [activeTab, indexLoaded]);
-
+    const load = () => {
+      setLoadFailed(false);
+      loadRegistry().then(
+        (loaded) => { if (current) setRegistry(loaded); },
+        () => { if (current) setLoadFailed(true); }
+      );
+    };
+    const cancel = showsFirstPage ? whenIdle(load) : (load(), undefined);
+    return () => {
+      current = false;
+      cancel?.();
+    };
+  }, [activeTab, indexLoaded, showsFirstPage]);
 
   // Go back to the first page when the filters change, but keep a page number
   // that came in with a shared link.
@@ -110,14 +142,14 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    counts.set("All", registry.entries.length);
-    for (const entry of registry.entries) {
-      counts.set(entry.category, (counts.get(entry.category) ?? 0) + 1);
-    }
+    counts.set("All", registry.total);
+    for (const [category, count] of Object.entries(registry.byCategory)) counts.set(category, count);
     return counts;
   }, [registry]);
 
   const filteredEntries = useMemo(() => {
+    // Until the full index is here, only the unfiltered first page can be shown.
+    if (!indexLoaded && !showsFirstPage) return [];
     const q = deferredSearch.trim().toLowerCase();
     return registry.entries.filter((item) => {
       if (selectedCategory !== "All" && item.category !== selectedCategory) return false;
@@ -144,9 +176,10 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
 
       return haystack.includes(q);
     });
-  }, [registry, deferredSearch, selectedCategory, selectedBinding, schemaFilter, onlyReachable, onlyStreaming, onlyPush, onlySigned, onlyClaimed]);
+  }, [registry, indexLoaded, showsFirstPage, deferredSearch, selectedCategory, selectedBinding, schemaFilter, onlyReachable, onlyStreaming, onlyPush, onlySigned, onlyClaimed]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredEntries.length / PAGE_SIZE));
+  const matchCount = !indexLoaded && !hasActiveFilters ? registry.total : filteredEntries.length;
+  const totalPages = Math.max(1, Math.ceil(matchCount / PAGE_SIZE));
   const safePage = clampPage(page, totalPages);
   const pageEntries = useMemo(() => {
     const start = (safePage - 1) * PAGE_SIZE;
@@ -194,17 +227,6 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
     onlyClaimed,
     safePage,
   ]);
-
-  const hasActiveFilters =
-    searchQuery.trim().length > 0 ||
-    selectedCategory !== "All" ||
-    selectedBinding !== null ||
-    schemaFilter !== null ||
-    onlyReachable ||
-    onlyStreaming ||
-    onlyPush ||
-    onlySigned ||
-    onlyClaimed;
 
   function resetFilters() {
     setSearchQuery("");
@@ -443,7 +465,7 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
 
                 <div className="flex items-center gap-2 text-[12px] text-[#6B7482]">
                   <span className="font-mono">
-                    {filteredEntries.length} / {registry.total} cards
+                    {indexLoaded || showsFirstPage ? matchCount : "..."} / {registry.total} cards
                   </span>
                   {hasActiveFilters && (
                     <button

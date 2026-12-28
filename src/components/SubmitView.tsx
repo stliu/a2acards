@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, Download, ExternalLink, GitPullRequest } from "lucide-react";
 import { REGISTRY_CATEGORIES, validateRegistryEntry } from "../lib/a2a-schema";
 import type { RegistryCategory } from "../lib/a2a-schema";
@@ -27,7 +27,9 @@ export function SubmitView() {
   const [skillTags, setSkillTags] = useState("automation, a2a, workflow");
   const [copied, setCopied] = useState(false);
 
-  const today = new Date().toISOString().slice(0, 10);
+  // The page is rendered at build time, so the reader's date can only be set in the browser.
+  const [today, setToday] = useState("2026-01-01");
+  useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
 
   const generated = useMemo(() => {
     const cleanSlug = slug
