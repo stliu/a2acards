@@ -4,6 +4,8 @@ import { CORE_PROTOCOL_BINDINGS, REGISTRY_CATEGORIES } from "./lib/a2a-schema";
 import type { RegistryCategory, RegistrySummaryItem } from "./lib/a2a-schema";
 import { loadRegistry } from "./lib/registry";
 import type { Registry } from "./lib/registry";
+import { schemaKind } from "./lib/schema-label.js";
+import type { SchemaKind } from "./lib/schema-label.js";
 import { AgentCardTile } from "./components/AgentCardTile";
 import { CardInspector } from "./components/CardInspector";
 import { Header } from "./components/Header";
@@ -17,6 +19,11 @@ import type { DirectoryFilters } from "./lib/directory-url.js";
 import homeHtml from "./generated/home.html?raw";
 
 const PAGE_SIZE = 24;
+const SCHEMA_FILTERS: ReadonlyArray<{ kind: SchemaKind; label: string; title: string }> = [
+  { kind: "valid", label: "v1.0 Valid", title: "The card passes the A2A v1.0 schema" },
+  { kind: "legacy", label: "v0.3", title: "The card uses the older A2A v0.3 format" },
+  { kind: "errors", label: "Card errors", title: "The card has A2A v1.0 schema errors" },
+];
 const TAB_PATHS: Record<AppTab, string> = {
   home: "/",
   directory: "/directory/",
@@ -54,7 +61,9 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
   const deferredSearch = useDeferredValue(searchQuery);
   const [selectedCategory, setSelectedCategory] = useState<"All" | RegistryCategory>(initial.filters.category);
   const [selectedBinding, setSelectedBinding] = useState<string | null>(initial.filters.binding);
-  const [onlyV1Valid, setOnlyV1Valid] = useState(initial.filters.v1);
+  const [schemaFilter, setSchemaFilter] = useState<SchemaKind | null>(
+    initial.filters.v1 ? "valid" : initial.filters.v03 ? "legacy" : initial.filters.errors ? "errors" : null
+  );
   const [onlyReachable, setOnlyReachable] = useState(initial.filters.reachable);
   const [onlyStreaming, setOnlyStreaming] = useState(initial.filters.streaming);
   const [onlyPush, setOnlyPush] = useState(initial.filters.push);
@@ -86,7 +95,7 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
     deferredSearch.trim(),
     selectedCategory,
     selectedBinding,
-    onlyV1Valid,
+    schemaFilter,
     onlyReachable,
     onlyStreaming,
     onlyPush,
@@ -113,7 +122,7 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
     return registry.entries.filter((item) => {
       if (selectedCategory !== "All" && item.category !== selectedCategory) return false;
       if (selectedBinding && !item.bindings.includes(selectedBinding)) return false;
-      if (onlyV1Valid && !item.v1Valid) return false;
+      if (schemaFilter && schemaKind(item) !== schemaFilter) return false;
       if (onlyReachable && item.trust?.discovery.status !== "reachable") return false;
       if (onlyStreaming && !item.streaming) return false;
       if (onlyPush && !item.pushNotifications) return false;
@@ -135,7 +144,7 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
 
       return haystack.includes(q);
     });
-  }, [registry, deferredSearch, selectedCategory, selectedBinding, onlyV1Valid, onlyReachable, onlyStreaming, onlyPush, onlySigned, onlyClaimed]);
+  }, [registry, deferredSearch, selectedCategory, selectedBinding, schemaFilter, onlyReachable, onlyStreaming, onlyPush, onlySigned, onlyClaimed]);
 
   const totalPages = Math.max(1, Math.ceil(filteredEntries.length / PAGE_SIZE));
   const safePage = clampPage(page, totalPages);
@@ -152,7 +161,9 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
         q: deferredSearch,
         category: selectedCategory,
         binding: selectedBinding,
-        v1: onlyV1Valid,
+        v1: schemaFilter === "valid",
+        v03: schemaFilter === "legacy",
+        errors: schemaFilter === "errors",
         reachable: onlyReachable,
         streaming: onlyStreaming,
         push: onlyPush,
@@ -175,7 +186,7 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
     deferredSearch,
     selectedCategory,
     selectedBinding,
-    onlyV1Valid,
+    schemaFilter,
     onlyReachable,
     onlyStreaming,
     onlyPush,
@@ -188,7 +199,7 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
     searchQuery.trim().length > 0 ||
     selectedCategory !== "All" ||
     selectedBinding !== null ||
-    onlyV1Valid ||
+    schemaFilter !== null ||
     onlyReachable ||
     onlyStreaming ||
     onlyPush ||
@@ -199,7 +210,7 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
     setSearchQuery("");
     setSelectedCategory("All");
     setSelectedBinding(null);
-    setOnlyV1Valid(false);
+    setSchemaFilter(null);
     setOnlyReachable(false);
     setOnlyStreaming(false);
     setOnlyPush(false);
@@ -245,6 +256,10 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
                   endpoints ·{" "}
                   <span className="font-mono text-[13px] text-[#0A7C59]">
                     {registry.v1Compliant} v1.0 valid
+                  </span>
+                  {" · "}
+                  <span className="font-mono text-[13px]">
+                    {registry.legacyV03} v0.3 · {registry.schemaErrors} with card errors
                   </span>
                   {" · "}
                   <a href="/stats/" className="text-[#0A7C59] hover:underline">
@@ -311,18 +326,28 @@ export function App({ initialRegistry }: { initialRegistry: Registry }) {
 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setOnlyV1Valid((v) => !v)}
-                    className={`inline-flex h-7 items-center gap-1 rounded border px-2 text-[12px] font-medium transition-colors ${
-                      onlyV1Valid
-                        ? "border-[#0A7C59] bg-[#ECFDF5] text-[#047857]"
-                        : "border-[#E2E6EC] bg-white text-[#4F5866] hover:border-[#98A2B3]"
-                    }`}
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    <span>v1.0 Valid</span>
-                  </button>
+                  {SCHEMA_FILTERS.map(({ kind, label, title }) => {
+                    const active = schemaFilter === kind;
+                    return (
+                      <button
+                        key={kind}
+                        type="button"
+                        aria-pressed={active}
+                        title={title}
+                        onClick={() => setSchemaFilter(active ? null : kind)}
+                        className={`inline-flex h-7 items-center gap-1 rounded border px-2 text-[12px] font-medium transition-colors ${
+                          active
+                            ? kind === "valid"
+                              ? "border-[#0A7C59] bg-[#ECFDF5] text-[#047857]"
+                              : "border-[#B45309] bg-[#FFFBEB] text-[#B45309]"
+                            : "border-[#E2E6EC] bg-white text-[#4F5866] hover:border-[#98A2B3]"
+                        }`}
+                      >
+                        {kind === "valid" && <CheckCircle2 className="h-3.5 w-3.5" />}
+                        <span>{label}</span>
+                      </button>
+                    );
+                  })}
 
                   <button
                     type="button"

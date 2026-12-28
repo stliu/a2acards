@@ -9,6 +9,7 @@ import { loadModeration } from "./registry-sources.mjs";
 import { renderBadgeSvg } from "./badge-svg.mjs";
 import { directoryItem, fitIndex, INDEX_MAX_BYTES, listingJson } from "./registry-files.mjs";
 import { summarizeDeclaredBindings, summarizeDiscovery } from "./stats-report.mjs";
+import { schemaKind } from "../src/lib/schema-label.js";
 import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
@@ -89,6 +90,7 @@ let online = 0;
 let v1Compliant = 0;
 let legacyV03 = 0;
 let mixed = 0;
+let schemaErrors = 0;
 let streamingCount = 0;
 let pushCount = 0;
 let signedCount = 0;
@@ -116,6 +118,7 @@ const summaryEntries = entries.map((entry) => {
   if (entry.v1Valid) v1Compliant++;
   if (entry.specVersion === "0.3-legacy") legacyV03++;
   if (entry.specVersion === "mixed") mixed++;
+  if (schemaKind(entry) === "errors") schemaErrors++;
   if (streaming) streamingCount++;
   if (pushNotifications) pushCount++;
   if (signed) signedCount++;
@@ -186,6 +189,7 @@ const stats = {
   v1Compliant,
   legacyV03,
   mixed,
+  schemaErrors,
   streamingCount,
   pushCount,
   signedCount,
@@ -222,7 +226,7 @@ const write = (dir, name, value) => fs.writeFileSync(path.join(dir, name), JSON.
 write(generatedDir, "registry-summary.json", summaryIndex);
 write(generatedDir, "registry-full.json", fullIndex);
 // The app bundle gets the totals only. It loads the listings from /registry/directory.json.
-write(generatedDir, "registry-meta.json", { total: summaryIndex.total, v1Compliant: stats.v1Compliant });
+write(generatedDir, "registry-meta.json", { total: summaryIndex.total, v1Compliant, legacyV03, schemaErrors });
 write(publicRegistryDir, "summary.json", summaryIndex);
 write(publicRegistryDir, "directory.json", { ...summaryIndex, entries: summaryEntries.map(directoryItem) });
 
@@ -233,5 +237,5 @@ if (publicIndex.cardsOmitted) {
 write(publicRegistryDir, "index.json", publicIndex);
 
 console.log(
-  `Built registry (${entries.length} cards, ${v1Compliant} v1.0 valid, ${legacyV03} v0.3 legacy).`
+  `Built registry (${entries.length} cards, ${v1Compliant} v1.0 valid, ${legacyV03} v0.3 legacy, ${schemaErrors} with schema errors).`
 );

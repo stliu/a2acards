@@ -2,11 +2,12 @@
 //
 // It answers one A2A v1.0 SendMessage request with one Message. The agent is
 // stateless: it never creates tasks, so task methods answer TaskNotFound.
-// Registry data comes from the static files the build already publishes
-// (/registry/directory.json and /registry/cards/{slug}.json), loaded through the
-// `loadJson` function the caller passes in.
+// Registry data comes from files the build publishes: the search index
+// (search-index.js) and the packed listings (listing-files.js). The caller passes in
+// `loadIndex()` and `loadEntry(slug)`.
 
 import { REGISTRY_CATEGORIES, validateAgentCard } from "../src/lib/a2a-validator.js";
+import { discoveryStatus, findEntry, readIndexHead, searchIndex } from "./search-index.js";
 
 export const SITE_ORIGIN = "https://a2acards.com";
 export const SUPPORTED_VERSION = "1.0";
@@ -359,51 +360,14 @@ function matchBinding(value) {
   return binding;
 }
 
-/**
- * The result of the last discovery check, from `trust.discovery.status`:
- * "reachable", "unreachable" or "not_checked". Curated listings carry a
- * synthetic `health` record but were never crawled, so health is not used.
- */
-function discoveryStatus(entry) {
-  const status = entry.trust?.discovery?.status;
-  return status === "reachable" || status === "unreachable" ? status : "not_checked";
-}
-
 /** true or false from a discovery check, null when the card was not checked. */
 function reachableFlag(entry) {
   const status = discoveryStatus(entry);
   return status === "not_checked" ? null : status === "reachable";
 }
 
-const DISCOVERY_RANK = { reachable: 2, not_checked: 1, unreachable: 0 };
-
 function cardPageUrl(slug) {
   return `${SITE_ORIGIN}/cards/${encodeURIComponent(slug)}/`;
-}
-
-function scoreEntry(entry, searchTerms) {
-  if (!searchTerms?.length) return 1;
-  // Most entries match nothing. One combined text rules them out before the per-field scoring.
-  const text = `${entry.name || ""}\n${entry.slug || ""}\n${(entry.tags || []).join(" ")}\n${entry.organization || ""}\n${entry.category || ""}\n${entry.description || ""}`.toLowerCase();
-  if (!searchTerms.every((term) => text.includes(term))) return 0;
-  const fields = [
-    [String(entry.name || "").toLowerCase(), 5],
-    [String(entry.slug || ""), 4],
-    [(entry.tags || []).join(" ").toLowerCase(), 3],
-    [String(entry.organization || "").toLowerCase(), 2],
-    [String(entry.category || "").toLowerCase(), 2],
-    [String(entry.description || "").toLowerCase(), 1],
-  ];
-  let score = 0;
-  for (const term of searchTerms) {
-    let best = 0;
-    for (const [field, weight] of fields) {
-      if (field.includes(term)) best = Math.max(best, weight);
-    }
-    if (best === 0) return 0;
-    score += best;
-  }
-  return score;
 }
 
 function summarize(entry) {
@@ -426,29 +390,11 @@ function summarize(entry) {
   };
 }
 
-/** Searches the summary index. Every search term must match some field. */
-export function searchCards(summary, args) {
+/** Searches the index. Every search term must match some field. */
+export function searchCards(index, args) {
   const limit = Math.min(Math.max(args.limit ?? DEFAULT_LIMIT, 1), MAX_LIMIT);
   const offset = Math.max(args.offset ?? 0, 0);
-  const matches = [];
-  for (const entry of summary.entries || []) {
-    if (args.category && entry.category !== args.category) continue;
-    if (args.binding && !(entry.bindings || []).includes(args.binding)) continue;
-    if (args.v1Valid !== undefined && Boolean(entry.v1Valid) !== args.v1Valid) continue;
-    if (args.reachable !== undefined && discoveryStatus(entry) !== (args.reachable ? "reachable" : "unreachable")) continue;
-    if (args.streaming !== undefined && Boolean(entry.streaming) !== args.streaming) continue;
-    if (args.tags && !args.tags.every((tag) => (entry.tags || []).some((own) => own.toLowerCase() === tag))) continue;
-    const score = scoreEntry(entry, args.terms);
-    if (score > 0) matches.push({ entry, score });
-  }
-  matches.sort(
-    (a, b) =>
-      b.score - a.score ||
-      Number(Boolean(b.entry.v1Valid)) - Number(Boolean(a.entry.v1Valid)) ||
-      DISCOVERY_RANK[discoveryStatus(b.entry)] - DISCOVERY_RANK[discoveryStatus(a.entry)] ||
-      String(a.entry.name).localeCompare(String(b.entry.name)),
-  );
-  const page = matches.slice(offset, offset + limit).map(({ entry }) => summarize(entry));
+  const { total, page } = searchIndex(index, args, { offset, limit });
   const filters = {};
   for (const key of ["terms", "category", "binding", "tags", "v1Valid", "reachable", "streaming"]) {
     if (args[key] !== undefined) filters[key] = args[key];
@@ -456,11 +402,11 @@ export function searchCards(summary, args) {
   return {
     skill: "discover-agent-cards",
     filters,
-    total: matches.length,
+    total,
     offset,
     limit,
-    ...(offset + limit < matches.length ? { nextOffset: offset + limit } : {}),
-    results: page,
+    ...(offset + limit < total ? { nextOffset: offset + limit } : {}),
+    results: page.map(summarize),
   };
 }
 
@@ -473,19 +419,19 @@ function canonicalCardUrl(raw) {
   }
 }
 
-/** Resolves a slug, a directory page URL or a discovery URL to a slug in the index. */
-export function resolveSlug(summary, { slug, cardUrl }) {
-  const entries = summary.entries || [];
+/** The slug that a slug, a directory page URL or a discovery URL stands for, or null. It may not be listed. */
+export async function resolveSlug({ slug, cardUrl }, loadIndex) {
   if (typeof slug === "string" && slug.trim()) {
     const wanted = slug.trim().toLowerCase();
-    return entries.some((entry) => entry.slug === wanted) ? wanted : null;
+    return SLUG_RE.test(wanted) ? wanted : null;
   }
   if (typeof cardUrl !== "string") return null;
   const canonical = canonicalCardUrl(cardUrl.trim());
   if (!canonical) return null;
   const page = /^a2acards\.com\/(?:cards|registry\/cards)\/([a-z0-9-]+?)(?:\.json|\.md)?$/.exec(canonical);
-  if (page && entries.some((entry) => entry.slug === page[1])) return page[1];
-  return entries.find((entry) => canonicalCardUrl(entry.cardUrl) === canonical)?.slug ?? null;
+  if (page) return page[1];
+  const host = canonical.slice(0, canonical.indexOf("/") < 0 ? undefined : canonical.indexOf("/"));
+  return findEntry(await loadIndex(), host, (entry) => canonicalCardUrl(entry.cardUrl) === canonical)?.slug ?? null;
 }
 
 function describeCard(entry) {
@@ -527,18 +473,19 @@ export function validateCard(card) {
   };
 }
 
-function statsResult(summary) {
-  const stats = summary.stats || {};
+function statsResult(index) {
+  const { generatedAt, stats } = readIndexHead(index);
   return {
     skill: "registry-stats",
-    generatedAt: summary.generatedAt,
-    total: stats.total ?? (summary.entries || []).length,
+    generatedAt,
+    total: stats.total,
     reachable: stats.discovery?.reachable,
     unreachable: stats.discovery?.unreachable,
     discoveryChecked: stats.discovery?.sampleSize,
     ...(stats.discovery?.lastCheckedAt ? { discoveryCheckedAt: stats.discovery.lastCheckedAt } : {}),
     v1Valid: stats.v1Compliant,
     legacyV03: stats.legacyV03,
+    schemaErrors: stats.schemaErrors,
     streaming: stats.streamingCount,
     signed: stats.signedCount,
     byBinding: stats.byBinding || {},
@@ -566,7 +513,7 @@ export function resultText(result) {
       const shown = result.results
         .map((item, index) => {
           const flags = [
-            item.v1Valid ? "A2A v1.0 valid" : `schema ${item.specVersion || "not v1.0"}`,
+            item.v1Valid ? "A2A v1.0 valid" : item.specVersion === "0.3-legacy" ? "A2A v0.3 card" : "card has A2A v1.0 schema errors",
             discoveryLabel(item.discovery),
             item.bindings.length ? item.bindings.join(", ") : null,
           ].filter(Boolean).join("; ");
@@ -596,24 +543,22 @@ export function resultText(result) {
 }
 
 /**
- * Runs one skill. `loadJson(path)` returns the parsed JSON of a site file,
- * or null when it doesn't exist.
+ * Runs one skill. `loadIndex()` returns the text of the search index, and
+ * `loadEntry(slug)` the registry entry of a listing or null.
  */
-export async function runSkill(route, loadJson) {
-  const summary = await loadJson("/registry/directory.json");
-  if (!summary) throw new A2AError("internal", "The registry index is unavailable.");
+export async function runSkill(route, { loadIndex, loadEntry }) {
   switch (route.skill) {
     case "discover-agent-cards":
-      return searchCards(summary, route.args);
+      return searchCards(await loadIndex(), route.args);
     case "registry-stats":
-      return statsResult(summary);
+      return statsResult(await loadIndex());
     case "validate-agent-card":
       return validateCard(route.args.card);
     case "get-agent-card": {
-      const slug = resolveSlug(summary, route.args);
-      const entry = slug ? await loadJson(`/registry/cards/${slug}.json`) : null;
+      const slug = await resolveSlug(route.args, loadIndex);
+      const entry = slug ? await loadEntry(slug) : null;
       if (entry) return describeCard(entry);
-      if (route.fallbackToSearch) return searchCards(summary, parseSearchText(route.args.slug.replace(/-/g, " ")));
+      if (route.fallbackToSearch) return searchCards(await loadIndex(), parseSearchText(route.args.slug.replace(/-/g, " ")));
       const ref = route.args.slug || route.args.cardUrl || "";
       return {
         skill: "get-agent-card",
@@ -630,11 +575,11 @@ export async function runSkill(route, loadJson) {
  * Handles a SendMessage request and returns a SendMessageResponse
  * (`{ message }`). `newId` makes message and context ids.
  */
-export async function handleSendMessage(params, { loadJson, newId }) {
+export async function handleSendMessage(params, { loadIndex, loadEntry, newId }) {
   const { message, configuration } = readSendMessageRequest(params);
   const modes = outputModes(configuration);
   const route = routeRequest(readParts(message.parts));
-  const result = await runSkill(route, loadJson);
+  const result = await runSkill(route, { loadIndex, loadEntry });
   const parts = [];
   if (modes.text) parts.push({ text: resultText(result), mediaType: "text/plain" });
   if (modes.data) parts.push({ data: result, mediaType: "application/json" });

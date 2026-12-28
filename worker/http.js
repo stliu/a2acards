@@ -9,7 +9,8 @@ import {
   emptyTaskList,
   handleSendMessage,
 } from "./a2a-agent.js";
-import { matchListingFile, readListingEntry } from "./listing-files.js";
+import { readListingEntry } from "./listing-files.js";
+import { SEARCH_INDEX_PATH } from "./search-index.js";
 
 export const MAX_BODY_BYTES = 64 * 1024;
 export const A2A_BASE_PATH = "/a2a/v1";
@@ -35,23 +36,16 @@ function json(body, status = 200, contentType = "application/json", extra = {}) 
   });
 }
 
-let cachedDirectory = null;
+let cachedIndex = null;
 
-/** Reads a JSON file of the deployed site. */
-function assetLoader(env) {
-  return async (path) => {
-    const listing = matchListingFile(path);
-    if (listing) return readListingEntry(env, SITE_ORIGIN, listing.slug);
-    if (path === "/registry/directory.json" && cachedDirectory && Date.now() - cachedDirectory.at < INDEX_TTL_MS) {
-      return cachedDirectory.value;
-    }
-    const response = await env.ASSETS.fetch(new Request(new URL(path, SITE_ORIGIN)));
-    if (response.status === 404) return null;
-    if (!response.ok) throw new A2AError("internal", "The registry data is unavailable.");
-    const value = await response.json();
-    if (path === "/registry/directory.json") cachedDirectory = { at: Date.now(), value };
-    return value;
-  };
+/** The text of the search index, kept for a few minutes. */
+async function loadIndex(env) {
+  if (cachedIndex && Date.now() - cachedIndex.at < INDEX_TTL_MS) return cachedIndex.text;
+  const response = await env.ASSETS.fetch(new Request(new URL(SEARCH_INDEX_PATH, SITE_ORIGIN)));
+  if (!response.ok) throw new A2AError("internal", "The registry index is unavailable.");
+  const text = await response.text();
+  cachedIndex = { at: Date.now(), text };
+  return text;
 }
 
 /** Reads the request body as JSON, enforcing the size limit. */
@@ -89,7 +83,11 @@ function requestedVersion(request, url) {
 }
 
 function context(env) {
-  return { loadJson: assetLoader(env), newId: () => crypto.randomUUID() };
+  return {
+    loadIndex: () => loadIndex(env),
+    loadEntry: (slug) => readListingEntry(env, SITE_ORIGIN, slug),
+    newId: () => crypto.randomUUID(),
+  };
 }
 
 // ---------------------------------------------------------------- JSON-RPC
