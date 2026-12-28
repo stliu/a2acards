@@ -1,0 +1,7 @@
+/ h1 kept: static
+/directory/ h1 kept: true
+/validator/ h1 kept: true
+/submit/ h1 kept: true
+/cards/01010101-ai/ h1 kept: static
+/guides/ h1 kept: static
+/stats/ h1 kept: static
