@@ -1,6 +1,7 @@
 out=$1; mkdir -p $out
 export BASE=https://a2acards.com
 curl -s --compressed $BASE/registry/directory.json -o dir.json -w "directory.json %{size_download} ttfb %{time_starttransfer} total %{time_total}\n" | cat
+[ "$ONLY" = fm ] && { node fm.mjs $out; exit; }
 case "$ONLY" in m*) bash "$GITHUB_WORKSPACE/perf/miss.sh" $out; exit;; esac
 mkdir -p $out/html
 [ "$ONLY" = home ] && for p in / /directory/ /guides/what-is-a2a/ /validator/ /cards/01010101-ai/ /categories/coding-dev/; do
