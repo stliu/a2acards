@@ -17,12 +17,14 @@ export function shellQuote(value) {
   return `'${String(value).replace(/'/g, `'\\''`)}'`;
 }
 
-const V1_VERSION_RE = /^1\.0(\.\d+)?$/;
+// SendMessage takes the same basic request in 1.0 and the 1.1 draft. Only the version header differs.
+const V1_VERSION_RE = /^(1\.[01])(\.\d+)?$/;
 const LEGACY_VERSION_RE = /^0\.3(\.\d+)?$/;
 const SUPPORTED_BINDINGS = new Set(["JSONRPC", "HTTP+JSON"]);
 
 function versionFamily(version) {
-  if (V1_VERSION_RE.test(version)) return "1.0";
+  const v1 = V1_VERSION_RE.exec(version);
+  if (v1) return v1[1];
   if (LEGACY_VERSION_RE.test(version)) return "0.3";
   return null;
 }
@@ -73,7 +75,7 @@ export function declaredInterfaces(card) {
 
 /**
  * The first declared interface that the generator implements: JSON-RPC or
- * HTTP+JSON, A2A 1.0 or 0.3, an http(s) service URL, and no tenant on
+ * HTTP+JSON, A2A 1.1, 1.0 or 0.3, an http(s) service URL, and no tenant on
  * HTTP+JSON (the tenant's path mapping there isn't generated).
  */
 export function pickHttpInterface(card) {
@@ -85,7 +87,7 @@ export function pickHttpInterface(card) {
     const href = safeHttpUrl(iface.url);
     if (!href) continue;
     if (isStaticDocument(new URL(href))) continue;
-    if (iface.tenant && (iface.protocolBinding !== "JSONRPC" || family !== "1.0")) continue;
+    if (iface.tenant && (iface.protocolBinding !== "JSONRPC" || family === "0.3")) continue;
     return { ...iface, url: href, family };
   }
   return null;
@@ -263,11 +265,11 @@ export function buildConnectSnippets({ card, cardUrl, mcpUrl }) {
 
   const { path, body } = sendMessageRequest(iface);
   const endpoint = endpointUrl(iface.url, path);
-  const v1 = iface.family === "1.0";
-  // The v1.0 HTTP+JSON binding recommends the A2A media type.
+  const v1 = iface.family !== "0.3";
+  // The v1.x HTTP+JSON binding recommends the A2A media type.
   const contentType = v1 && iface.protocolBinding === "HTTP+JSON" ? "application/a2a+json" : "application/json";
   const headers = [["Content-Type", contentType]];
-  if (v1) headers.push(["A2A-Version", "1.0"]);
+  if (v1) headers.push(["A2A-Version", iface.family]);
   for (const header of auth.headers) headers.push([header.name, header.value]);
   const method = v1
     ? iface.protocolBinding === "JSONRPC" ? "SendMessage" : "POST /message:send"
@@ -335,7 +337,7 @@ export function connectNotice({ iface, auth, reason }) {
     case "mcp":
       return "MCP-only listing. Use an MCP client with the endpoint above.";
     case "no_interface":
-      return "The card declares no complete JSON-RPC or HTTP+JSON interface for A2A 1.0 or 0.3 that these examples support, so only the discovery request is shown.";
+      return "The card declares no complete JSON-RPC or HTTP+JSON interface for A2A 1.1, 1.0 or 0.3 that these examples support, so only the discovery request is shown.";
     case "auth_unsupported":
       return "The card requires authentication that these examples can't set up, so only the discovery request is shown. Configure the credentials its security requirements name.";
     case "credentials_need_https":

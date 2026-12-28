@@ -16,7 +16,7 @@ export interface PickedInterface extends DeclaredInterface {
   url: string;
   protocolBinding: string;
   protocolVersion: string;
-  family: "1.0" | "0.3";
+  family: "1.1" | "1.0" | "0.3";
 }
 
 export interface AuthHeader {
