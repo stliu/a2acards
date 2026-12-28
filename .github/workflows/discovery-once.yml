@@ -15,3 +15,5 @@ jobs:
         with: { node-version: 22 }
       - run: node discovery/smoke.mjs
       - run: bash discovery/save.sh smoke
+      - uses: actions/upload-artifact@v4
+        with: { name: smoke, path: discovery/out/smoke.log, retention-days: 1 }
