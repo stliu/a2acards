@@ -12,3 +12,4 @@ const terms = ["weather", "hotel", "legal", "a2acards registry v1", "ai", "music
 for (let i = 0; i < 40; i++) { const t0 = Date.now(); const [r, b] = await get("/a2a/v1", { method: "POST", headers: { "Content-Type": "application/json", "A2A-Version": "1.0" }, body: JSON.stringify({ jsonrpc: "2.0", id: i, method: "SendMessage", params: { message: { messageId: crypto.randomUUID(), role: "ROLE_USER", parts: [{ text: terms[i % terms.length] }] } } }) }); t2.push(Date.now() - t0); st[r.status] = (st[r.status] || 0) + 1; if (i < 10) { let x; try { const q = JSON.parse(b).result.message.parts.find((p) => p.data).data; x = q.skill + " " + q.total; } catch { x = b.toString().slice(0, 100); } say(terms[i], r.status, x); } await new Promise((x) => setTimeout(x, 300)); }
 t2.sort((a, b) => a - b); say("a2a", JSON.stringify(st), "median", t2[20], "max", t2[39]);
 fs.writeFileSync(new URL("./out/smoke.log", import.meta.url), log.join("\n") + "\n");
+// rerun 1798488286
