@@ -1,33 +1,32 @@
-weather 200 22 846ms
-translate 200 5 65ms
-hotel 200 68 50ms
-crypto wallet 200 12 24ms
-legal 200 45 37ms
-restaurant 200 34 26ms
-security audit 200 37 31ms
-flight 200 55 40ms
-music 200 115 49ms
-invoice 200 34 53ms
-registry 200 86 25ms
-events chicago 200 1 41ms
-seo 200 83 25ms
-jobs 200 62 35ms
-health 200 66 29ms
-xyzzynothing 200 0 24ms
-status {"200":48} median 24 max 846
-/ 200 24495 bytes 207ms br
-/directory/ 200 39125 bytes 158ms br
-/registry/directory.json 200 2190586 bytes 92ms br
-directory total 3364 3364
-sampled card pages 40 bad none
-/registry/summary.json 200 4933790 bytes 300ms br
-/registry/index.json 200 23027743 bytes 2588ms br
-/sitemap.xml 200 391960 bytes 340ms br
-sitemap urls 3434
-/llms.txt 200 14019 bytes 162ms br
-/llms-full.txt 200 1084944 bytes 347ms br
-/categories/coding-dev/ 200 210429 bytes 422ms br
-/categories/coding-dev/page/3/ 200 221964 bytes 203ms br
-/badge/ 200 25677 bytes 170ms br
-/stats/ 200 52668 bytes 169ms br
-/.well-known/agent-card.json 200 4465 bytes 75ms br
+identical 121 of 123 median ms 57 max 446 bad /registry/cards/a2acards-registry.json 200 5790; /cards/a2acards-registry.md 200 3128
+/registry/cards/a2acards-registry.json 200 | application/json; charset=utf-8 | public, max-age=600 | * | nosniff | W/"8cef8c333e41c14ea2ec" | br
+  304: 304 HEAD: 200
+/cards/a2acards-registry.md 200 | text/markdown; charset=utf-8 | public, max-age=3600 | * | nosniff | W/"283450be3add372c02fa" | br
+  304: 304 HEAD: 200
+/badges/a2acards-registry.svg 200 | image/svg+xml; charset=utf-8 | public, max-age=3600 | * | nosniff | W/"bbbbe286c92dde8c6182" | br
+  304: 304 HEAD: 200
+/registry/cards/no-such-x.json 404
+/cards/no-such-x.md 404
+/badges/no-such-x.svg 404
+/cards/no-such-x/ 404
+/ 200 24495 
+/directory/ 200 39125 
+/cards/a2acards-registry/ 200 48975 
+/registry/directory.json 200 2190586 total 3364
+/registry/summary.json 200 4933790 
+/registry/index.json 200 23027743 
+/sitemap.xml 200 391960 urls 3434
+/llms.txt 200 14019 
+/llms-full.txt 200 1084944 
+/categories/coding-dev/ 200 210429 
+/categories/coding-dev.md 200 302910 
+/guides/what-is-a2a.md 200 4837 
+/badge/listed.svg 200 575 
+/stats/ 200 52668 
+weather 200 discover-agent-cards 22
+hotel 200 discover-agent-cards 68
+legal 200 discover-agent-cards 45
+a2acards registry v1 200 discover-agent-cards 1
+music 200 discover-agent-cards 115
+inspect a2acards-registry 200 discover-agent-cards 0
+a2a {"200":24} median 61 max 110
