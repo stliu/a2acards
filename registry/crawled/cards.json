@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "lastCrawledAt": "2026-12-28T16:45:16.029Z",
-  "total": 404,
+  "lastCrawledAt": "2026-12-28T16:47:55.513Z",
+  "total": 408,
   "entries": [
     {
       "slug": "10ml-perfume-agent",
@@ -18,8 +18,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 132,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 99,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -112,8 +112,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 527,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1038,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -226,8 +226,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 791,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1141,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -692,8 +692,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 407,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 563,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -844,8 +844,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 366,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 532,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -933,8 +933,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 293,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 122,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -1011,8 +1011,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 157,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 115,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -1359,8 +1359,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 280,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 348,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -1491,8 +1491,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 495,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 344,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -1838,8 +1838,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 529,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 621,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -2043,8 +2043,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 744,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 541,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -2183,8 +2183,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 154,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 160,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -2334,8 +2334,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 804,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 617,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -2461,8 +2461,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 284,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 711,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -2613,8 +2613,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 235,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 176,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -2727,8 +2727,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 412,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 218,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -2923,11 +2923,11 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFUzI1NiIsImprdSI6Imh0dHBzOi8vYWdlbnQtdG9vbHMuY2xvdWQvLndlbGwta25vd24vandrcy5qc29uIiwia2lkIjoiYWdlbnQtdG9vbHMtYTJhLWVzMjU2LVlqQTZXRnJXV1VZVk5nNTIiLCJ0eXAiOiJKT1NFIn0",
-            "signature": "1HG-_KiWF5LSaoQSPVmOlUko0mz0PWnJdtNOJRj3TOEb1fyhu6ie9_n3qkbAhDpXmw1nYyiwVtY4Ewh1bA6ifA"
+            "signature": "mFPLTAboSx2Bw_kPrf2E--me_qP0HTZP5afhvY2dryIjd9ZTCW4xjgP2PQdHajna2qjH8jfkad1Hq2Zqy5AE_w"
           },
           {
             "protected": "eyJhbGciOiJFUzI1NiIsImprdSI6Imh0dHBzOi8vYWdlbnQtdG9vbHMuY2xvdWQvLndlbGwta25vd24vandrcy5qc29uIiwia2lkIjoiYWdlbnQtdG9vbHMtYTJhLWVzMjU2LVlqQTZXRnJXV1VZVk5nNTIiLCJ0eXAiOiJKT1NFIn0",
-            "signature": "zcjGru4rZlZ5zmGaom-CYsNV-dW-dMNxF1o8olczN-8tKS0mJuGyXAFCV_67FcLvqS-ogrbh8bXdyVf246vSJg"
+            "signature": "zZE-9FQa3Dz7qDMfL6SpDVkTwUMPmq5qChSw8m7P_e8c6zigrXfneasau5bxLPcahim4f_JadLIngwI0qH1Hjg"
           }
         ]
       }
@@ -2947,8 +2947,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 220,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 174,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -3111,8 +3111,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 695,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 625,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -3260,8 +3260,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 331,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 299,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -3731,8 +3731,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 380,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 476,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -3922,8 +3922,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1564,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 813,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -4397,8 +4397,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 554,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 854,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -4788,8 +4788,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 416,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 571,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -4861,8 +4861,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 200,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 148,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -5305,8 +5305,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 437,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 224,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -7548,8 +7548,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 176,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 177,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -7677,8 +7677,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 131,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 78,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -7742,8 +7742,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 175,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 108,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -7837,8 +7837,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 553,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 519,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -8001,8 +8001,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 135,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 553,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -8103,8 +8103,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 211,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 259,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -8255,8 +8255,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 249,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 548,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -8526,8 +8526,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 453,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 598,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -8733,8 +8733,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 528,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 710,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -8940,8 +8940,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 830,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 679,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -9686,8 +9686,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 143,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 118,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -10748,8 +10748,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 141,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 681,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -10867,8 +10867,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 219,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 152,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -10956,8 +10956,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 415,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 400,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -11027,8 +11027,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 134,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 238,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -11111,8 +11111,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 322,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 313,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -11449,8 +11449,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 291,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 640,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -11767,8 +11767,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 272,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 187,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -11979,8 +11979,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 301,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 408,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -14044,8 +14044,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 643,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 696,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -14131,8 +14131,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 143,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 134,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -14297,8 +14297,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 813,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1091,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -14478,8 +14478,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 250,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 261,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -14544,8 +14544,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 463,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 236,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -14630,8 +14630,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1194,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1061,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -14862,8 +14862,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 215,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 507,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -15059,8 +15059,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 474,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 617,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -15266,8 +15266,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 157,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 159,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -15377,8 +15377,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 3703,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 3746,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -15549,8 +15549,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 3561,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 3752,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -15721,8 +15721,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 241,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 369,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -15827,8 +15827,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 221,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 362,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -15948,8 +15948,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 203,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 525,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -16089,8 +16089,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 250,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 117,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -16279,8 +16279,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1287,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1022,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -16477,8 +16477,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 220,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 209,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -16556,8 +16556,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 274,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 442,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -16717,8 +16717,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 186,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 108,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -16841,6 +16841,71 @@
       }
     },
     {
+      "slug": "creatide-ai-site-search",
+      "category": "Creative & Media",
+      "status": "verified",
+      "source": "crawled",
+      "cardUrl": "https://creatide.ai/.well-known/agent-card.json",
+      "repoUrl": "https://creatide.ai/auth.md",
+      "updatedAt": "2026-12-28",
+      "signed": false,
+      "specVersion": "1.0",
+      "v1Valid": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "health": {
+        "status": "online",
+        "httpStatus": 200,
+        "latencyMs": 568,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
+        "consecutiveFailures": 0,
+        "legacyPath": false
+      },
+      "card": {
+        "name": "Creatide AI site search",
+        "description": "Finds public pages of creatide.ai that match a question and returns short passages with their links. Read-only: it does not generate media, write its own answers or access accounts.",
+        "version": "1.0.0",
+        "provider": {
+          "organization": "Creatide AI",
+          "url": "https://creatide.ai"
+        },
+        "documentationUrl": "https://creatide.ai/auth.md",
+        "supportedInterfaces": [
+          {
+            "url": "https://creatide.ai/api/a2a",
+            "protocolBinding": "JSONRPC",
+            "protocolVersion": "1.0"
+          }
+        ],
+        "capabilities": {
+          "streaming": false,
+          "pushNotifications": false,
+          "extendedAgentCard": false
+        },
+        "defaultInputModes": [
+          "text/plain"
+        ],
+        "defaultOutputModes": [
+          "text/plain"
+        ],
+        "skills": [
+          {
+            "id": "search-site",
+            "name": "Search creatide.ai",
+            "description": "Returns up to five matching public pages, each with its URL and a passage.",
+            "tags": [
+              "search",
+              "documentation"
+            ],
+            "examples": [
+              "Which plans include 8K output?",
+              "How do I turn an image into a video?"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "slug": "creator-desk-machine-acquisition-network",
       "category": "Finance & Ops",
       "status": "verified",
@@ -16855,8 +16920,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 144,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 248,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -16991,8 +17056,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 131,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 166,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -17108,8 +17173,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 186,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 199,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -17394,8 +17459,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 144,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 59,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -17554,8 +17619,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 172,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 196,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -17659,8 +17724,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 577,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 857,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -17866,8 +17931,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 583,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 872,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -18073,8 +18138,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 569,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 873,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -18280,8 +18345,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 266,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 572,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -18487,8 +18552,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 438,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 902,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -18694,8 +18759,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 466,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 808,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -18901,8 +18966,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 799,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 758,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -19108,8 +19173,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 707,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 749,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -19315,8 +19380,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 519,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 577,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -19522,8 +19587,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 548,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 544,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -19729,8 +19794,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 536,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 744,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -19936,8 +20001,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 551,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 722,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -20143,8 +20208,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 505,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 567,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -20351,8 +20416,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 206,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 172,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -20436,8 +20501,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 231,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 588,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -20620,7 +20685,7 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJkdWFtaS1jYXJkLTIwMjYtMTAiLCJqa3UiOiJodHRwczovL2R1YW1pLmFpLy53ZWxsLWtub3duL2p3a3MuanNvbiJ9",
-            "signature": "ClyFovFchzXACaLqxev9A8EbPkf75dCiY7w27ehE0BJ3IGMmAlTh9Mg5tM_4DA82Lls1hZmS20bVx0YXebehkw"
+            "signature": "v6qnoBYgagwKLcrhXULt34hyDCshjXLBLZHqweHtQN-e0_eetWFgqg9gNGtW0kiZlYCZngW0vu3s4DkktGsHrQ"
           }
         ]
       }
@@ -20640,8 +20705,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 267,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 384,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -20781,8 +20846,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 431,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 334,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -21578,8 +21643,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 154,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 112,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -22286,8 +22351,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 280,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 322,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -22509,8 +22574,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 397,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 616,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -22671,8 +22736,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 250,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 737,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -22842,8 +22907,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 258,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 926,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -23013,8 +23078,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 97,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 254,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -23200,8 +23265,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 159,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 121,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -23638,8 +23703,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 543,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 672,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -23716,8 +23781,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 387,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 346,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -23927,8 +23992,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 207,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 240,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -24153,8 +24218,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 366,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 282,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -27761,8 +27826,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 274,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 269,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -27837,8 +27902,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 350,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 524,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -27984,8 +28049,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1457,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 5105,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -28037,7 +28102,7 @@
             },
             {
               "uri": "https://ftl.holosol.xyz/.well-known/x402.json",
-              "description": "x402 v2 Solana + Base USDC micro-APIs (16787 total; full dynamic catalog at https://ftl.holosol.xyz/api/x402/discovered) & Zero-SDK session claim at https://holosol.xyz/x402/claim",
+              "description": "x402 v2 Solana + Base USDC micro-APIs (16788 total; full dynamic catalog at https://ftl.holosol.xyz/api/x402/discovered) & Zero-SDK session claim at https://holosol.xyz/x402/claim",
               "required": false,
               "params": {
                 "x402Manifest": "https://ftl.holosol.xyz/.well-known/x402.json",
@@ -28048,7 +28113,7 @@
                 "hx402Mint": "CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D",
                 "lpZapProgramId": "ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ",
                 "lpZapFeeBps": 1,
-                "totalSkillsCount": 16787,
+                "totalSkillsCount": 16788,
                 "dynamicCatalogUrl": "https://ftl.holosol.xyz/api/x402/discovered"
               }
             }
@@ -28591,7 +28656,7 @@
           {
             "id": "d-prog-g7mvcm9y-swap-via-pumpswap-prog-pfeeux",
             "name": "Compose Prog G7mvcm9y swap via pumpswap prog pfeeux atomic tx",
-            "description": "Auto-spawned multi-program Composer x402 endpoint for prog-g7mvcm9y (G7MVcM9YzGxrmLtmobUgyt8A6WhQ2dgQX3aSJcPejdEp) chaining CPIs across prog-g7mvcm9y -> pumpswap -> prog-pfeeux -> pumpfun -> meteora-damm-v2. Builds and simulates an unsigned atomic Solana transaction via lp-zap v4 and Holosol RPC (0 SOL gas via x402 USDC).",
+            "description": "Auto-spawned multi-program Composer x402 endpoint for prog-g7mvcm9y (G7MVcM9YzGxrmLtmobUgyt8A6WhQ2dgQX3aSJcPejdEp) chaining CPIs across prog-g7mvcm9y -> pumpswap -> prog-pfeeux -> pumpfun -> raydium-cpmm. Builds and simulates an unsigned atomic Solana transaction via lp-zap v4 and Holosol RPC (0 SOL gas via x402 USDC).",
             "tags": [
               "dynamic",
               "composer",
@@ -28899,8 +28964,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 242,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 273,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -29186,8 +29251,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 236,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 127,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -29339,8 +29404,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 234,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 349,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -29498,8 +29563,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 163,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 119,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -29638,8 +29703,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 242,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 176,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -29750,6 +29815,155 @@
       }
     },
     {
+      "slug": "helix-agent-directory",
+      "category": "Enterprise",
+      "status": "verified",
+      "source": "crawled",
+      "cardUrl": "https://gtmhelix.com/.well-known/agent-card.json",
+      "repoUrl": "https://gtmhelix.com/tools/agents/",
+      "updatedAt": "2026-12-28",
+      "signed": false,
+      "specVersion": "mixed",
+      "v1Valid": true,
+      "errorCount": 0,
+      "warningCount": 4,
+      "health": {
+        "status": "online",
+        "httpStatus": 200,
+        "latencyMs": 263,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
+        "consecutiveFailures": 0,
+        "legacyPath": false
+      },
+      "card": {
+        "name": "Helix agent directory",
+        "description": "Find tool and guide agents and their Agent Cards.",
+        "version": "0.1.0",
+        "url": "https://gtmhelix.com/a2a",
+        "documentationUrl": "https://gtmhelix.com/tools/agents/",
+        "provider": {
+          "organization": "Helix GTM Consulting",
+          "url": "https://gtmhelix.com"
+        },
+        "protocolVersion": "0.3",
+        "preferredTransport": "JSONRPC",
+        "additionalInterfaces": [
+          {
+            "url": "https://gtmhelix.com/a2a",
+            "transport": "JSONRPC"
+          }
+        ],
+        "supportedInterfaces": [
+          {
+            "url": "https://gtmhelix.com/a2a",
+            "protocolBinding": "JSONRPC",
+            "protocolVersion": "1.0"
+          },
+          {
+            "url": "https://gtmhelix.com/a2a",
+            "protocolBinding": "JSONRPC",
+            "protocolVersion": "0.3"
+          }
+        ],
+        "capabilities": {
+          "streaming": false,
+          "pushNotifications": false,
+          "extensions": [
+            {
+              "uri": "https://gtmhelix.com/tools/agents/",
+              "description": "Individual Agent Cards",
+              "required": false,
+              "params": {
+                "cards": [
+                  "https://gtmhelix.com/tools/agents/epic-audit/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/icp-deep-dive/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/tam-sam-som-calculator/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/impact-craft-message/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/deal-strategy-coach/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/competitive-trap-setter/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/mutual-action-plan-generator/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/pricing-negotiation-guide/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/impact-anchor-market/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/launch-commander/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/competitive-intel/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/thought-leadership-series/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/account-prioritization/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/buyer-group-analyzer/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/account-plan-builder/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/champion-enablement-kit/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/pmf-scorecard/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/retention-playbook/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/scale-paid-check/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/01-how-to-score-b2b-gtm-motion-epic-framework/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/02-b2b-positioning-messaging-impact-framework/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/03-bottoms-up-b2b-tam-sam-som-icp-scoring/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/04-b2b-product-market-fit-scorecard-before-scaling-demand/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/05-b2b-deal-roi-meddpicc-funnel-data/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/06-b2b-customer-success-guard-framework-churn-qbr-renewal-save/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/07-ai-search-visibility-aeo-geo-audit-fitq-race-bluf/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/08-b2b-account-research-competitive-battlecards-event-follow-up/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/09-founder-led-linkedin-thought-leadership-case-studies-craft-content/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/10-agencies-sell-hours-we-ship-gtm-tools-81-b2b-tools-guide/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/11-hub-spoke-b2b-brand-messaging-rebrand-playbook/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/12-b2b-gtm-playbook-logistics-tech-and-supply-chain-saas/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/13-b2b-gtm-playbook-fintech-and-cybersecurity-enterprise/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/14-b2b-gtm-playbook-ai-native-saas-and-ites-transformation/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/15-how-to-stress-test-your-annual-b2b-gtm-plan-pre-mortem/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/16-b2b-product-launch-plan-backwards-from-pipeline/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/17-b2b-win-loss-analysis-interviews-message-and-icp/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/18-b2b-pricing-negotiation-hold-price-late-stage-deals/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/19-b2b-discovery-call-to-demo-buying-group/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/20-b2b-partner-channel-program-that-sources-pipeline/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/21-b2b-crisis-communication-that-protects-renewals/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/22-b2b-customer-onboarding-first-value-30-60-90-guard/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/23-b2b-lead-scoring-mql-rules-sales-will-trust/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/24-b2b-webinars-and-events-that-create-pipeline/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/25-b2b-outbound-email-sequences-that-read-human/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/26-quarterly-icp-review-before-it-drifts/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/27-b2b-rfp-and-proposal-answers-buying-committee-signs/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/28-b2b-research-report-that-feeds-a-quarter-of-demand/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/29-b2b-saas-and-subscription-gtm-playbook/.well-known/agent-card.json",
+                  "https://gtmhelix.com/tools/agents/30-retail-and-cpg-sales-tech-gtm-playbook/.well-known/agent-card.json"
+                ]
+              }
+            }
+          ]
+        },
+        "supportsAuthenticatedExtendedCard": false,
+        "defaultInputModes": [
+          "application/json",
+          "text/plain"
+        ],
+        "defaultOutputModes": [
+          "application/json",
+          "text/markdown"
+        ],
+        "skills": [
+          {
+            "id": "directory",
+            "name": "Helix agent directory",
+            "description": "Find tool and guide agents and their Agent Cards. https://gtmhelix.com/tools/agents/",
+            "tags": [
+              "directory",
+              "GTM",
+              "directory"
+            ],
+            "examples": [
+              "Helix agent directory https://gtmhelix.com/tools/agents/"
+            ],
+            "inputModes": [
+              "application/json",
+              "text/plain"
+            ],
+            "outputModes": [
+              "application/json",
+              "text/markdown"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "slug": "hey-research-lab",
       "category": "Enterprise",
       "status": "verified",
@@ -29764,8 +29978,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 366,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 269,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -30093,8 +30307,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 172,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 785,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -30189,8 +30403,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 637,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 722,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -30360,7 +30574,7 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJlYmRhZDFkMzczZDAxM2JjIiwiamt1IjoiaHR0cHM6Ly9hcHAuaG90ZWxnZXguZXMvYTJhL2p3a3MuanNvbiJ9",
-            "signature": "PVRPNLYuvXb9o3UQBI3n0MgA9ksBP_CRv7oePExKxNjehJsHIzcQbw1IlNCdMrHB_rFhYnBMF-uq8iL6w4PwFA"
+            "signature": "4gn8bjGCHpvrx6lqPzpYB04r4QziwuBtlB5CvAJXi-SmLC7qd1LZXRGcZcIS3GSwDJ_Skz3gzrJlhMUym-2_rg"
           }
         ]
       }
@@ -30381,8 +30595,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 156,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 76,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -30513,8 +30727,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 192,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 756,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -30593,8 +30807,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 372,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 176,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -30683,8 +30897,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 255,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 177,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -30773,8 +30987,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 157,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 60,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -30925,8 +31139,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 456,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 97,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -31158,8 +31372,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 520,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 643,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -31667,8 +31881,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 347,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 358,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -31855,8 +32069,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 117,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 254,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -32051,8 +32265,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 221,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 276,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -32191,8 +32405,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 208,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 167,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -32334,8 +32548,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 240,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 387,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -32425,8 +32639,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 914,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 588,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -32599,8 +32813,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 157,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 261,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -32834,8 +33048,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 240,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 400,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -32888,8 +33102,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 155,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 335,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -33155,8 +33369,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 149,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 180,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -33298,8 +33512,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 643,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 268,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -33465,8 +33679,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 122,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 93,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -33538,8 +33752,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 486,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 554,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -33617,8 +33831,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1263,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1837,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -33772,8 +33986,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 240,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 393,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -33885,8 +34099,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 104,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 411,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -34025,8 +34239,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 467,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 661,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -34224,8 +34438,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 159,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 276,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -34543,7 +34757,7 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJMSmh5OEphTHhrOEJkQmRkMmU1V3o4Y1hIZWNHRXRkVExUNGZudjM5SndRIiwiamt1IjoiaHR0cHM6Ly93d3cubG9uZG9uYWdlbnRpYy5uZXQvLndlbGwta25vd24vandrcy5qc29uIn0",
-            "signature": "lKImBzRo5c96fHlYttEqlIDMTv_1J0KBiQ0xcfx0LAIY_14QvVqeU1RU1kzlTJuozn-QtGS7F2NTWH0YwuXwdg"
+            "signature": "JteJvppduzGps7D49fDHdGX_pAs_t2fiCzbnTtm0hQ4u41xr50dSaHXVIw8rUPxv6BKeQp2qb2TF2d8WrBCDyg"
           }
         ]
       }
@@ -34563,8 +34777,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 292,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 167,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -34920,8 +35134,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 205,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 262,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -35076,7 +35290,7 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImEyYS1jYXJkLTIwMjYxMDIzLWRlZWM1MTVlIiwidHlwIjoiSk9TRSIsImprdSI6Imh0dHBzOi8vYTJhLmxvcHBlZS5jb20vLndlbGwta25vd24vYTJhLWNhcmQtandrcy5qc29uIn0",
-            "signature": "xsWsoqhIMEQTMqSIB35Dr44zbl53zmf74crrYsLUqCEsz09_nkVnrSi027u1HOp5FolVEom5J_a4nwe8jhYkpw"
+            "signature": "s_iQgZrCpi05YQf3k3JaQ3Sq-nLZ4E7PFaJBFaJr8Sk2KTmOi7860FAy0qTObUclipa2t5vaOZJ96Uw6yrakMQ"
           }
         ]
       }
@@ -35096,8 +35310,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 985,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 818,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -36346,8 +36560,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 321,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 295,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -36576,8 +36790,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 198,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 179,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -36756,8 +36970,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 161,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 112,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -36870,8 +37084,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 878,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 429,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -37540,8 +37754,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 244,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 248,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -37648,8 +37862,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 93,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 138,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -38438,8 +38652,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 130,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 154,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -38526,8 +38740,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 553,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 702,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -39077,8 +39291,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 217,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 167,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -39151,8 +39365,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1041,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1513,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -39351,8 +39565,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 602,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 629,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -39410,8 +39624,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 257,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 137,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -39555,8 +39769,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 817,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 900,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -41254,8 +41468,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 733,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 948,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -41448,8 +41662,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 331,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 91,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -41545,7 +41759,7 @@
       "category": "Creative & Media",
       "status": "verified",
       "source": "crawled",
-      "cardUrl": "https://movoa-studio.dockhosting.cloud/.well-known/agent-card.json",
+      "cardUrl": "https://movoa-studio.dockhosting.cloud/.well-known/agent.json",
       "updatedAt": "2026-12-28",
       "signed": false,
       "specVersion": "mixed",
@@ -41555,10 +41769,10 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1591,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 5733,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
-        "legacyPath": false
+        "legacyPath": true
       },
       "card": {
         "name": "Movoa",
@@ -41620,7 +41834,7 @@
       }
     },
     {
-      "slug": "munch-studio-assistant",
+      "slug": "munch-studio-assistant-mcp-munchstudio",
       "category": "Coding & Dev",
       "status": "verified",
       "source": "crawled",
@@ -41634,8 +41848,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 246,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 300,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -41758,8 +41972,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 143,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 233,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -41882,8 +42096,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 485,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 620,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -41965,8 +42179,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 367,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 437,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -42164,8 +42378,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 282,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 817,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -42262,8 +42476,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 290,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 237,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -42380,8 +42594,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 405,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 628,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -42607,8 +42821,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 576,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 635,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -42703,8 +42917,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 364,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 203,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -42997,8 +43211,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 174,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 124,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -43094,8 +43308,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 354,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 395,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -43203,64 +43417,64 @@
             "concept_doi": "10.5281/zenodo.24181719",
             "realism_mode": "target",
             "active_weather_regime": "Live NOAA SOLAR-1 / GOES Telemetry",
-            "sso_650km_dawn_dusk_score": 963.8,
-            "ocei_spot_realtime_score": 963.8,
+            "sso_650km_dawn_dusk_score": 961.1,
+            "ocei_spot_realtime_score": 961.1,
             "ocei_structural_5yr_score": 975.3,
-            "ocei_twap_60m_settlement_score": 963.2,
+            "ocei_twap_60m_settlement_score": 962.3,
             "twap_60m_source": "D1_EMPIRICAL_60M",
             "twap_60m_sample_count": 4,
             "twap_60m_expected_samples": 4,
             "twap_60m_cadence_minutes": 15,
             "twap_60m_coverage_pct": 100,
             "terrestrial_tier4_grid_score": 530,
-            "net_orbital_spread_pts": 433.8,
-            "net_orbital_spread_bps": 433.8,
+            "net_orbital_spread_pts": 431.1,
+            "net_orbital_spread_bps": 431.1,
             "arbitrage_dispatch_signal": "ORBIT_PRIMARY",
             "greenfield_capex_verdict": "ORBIT_GREENFIELD_ADVANTAGE",
             "dispatch_directive": "ROUTE_TO_ORBIT_DAWN_DUSK_SSO",
-            "confidence_score": 0.85,
-            "valid_until_utc": "2026-12-28T16:48:25Z",
+            "confidence_score": 0.949,
+            "valid_until_utc": "2026-12-28T16:51:06Z",
             "breakeven_grid_usd_mwh": 28.43,
-            "brownfield_token_parity_usd_mwh": 36.67,
-            "greenfield_tco_breakeven_usd_mwh": -384.5,
+            "brownfield_token_parity_usd_mwh": 38.28,
+            "greenfield_tco_breakeven_usd_mwh": -382.88,
             "breakeven_basis": "BROWNFIELD_MARGINAL_DISPATCH (equal-USD vs availability-adjusted USD/MTok parity band; Greenfield TCO reported separately)",
             "multi_regime_comparison": {
               "sso_650km_dawn_dusk_terminator": {
-                "score": 963.8,
-                "spread_vs_earth_pts": 433.8,
-                "spread_vs_earth_bps": 433.8,
+                "score": 961.1,
+                "spread_vs_earth_pts": 431.1,
+                "spread_vs_earth_bps": 431.1,
                 "sunlit_pct": 100,
                 "one_way_latency_ms": 4.6,
                 "fcc_da26_1273_status": "DEFERRED_ABOVE_600KM"
               },
               "sso_575km_fcc_da26_1273": {
-                "score": 957,
-                "spread_vs_earth_pts": 427,
+                "score": 954.3,
+                "spread_vs_earth_pts": 424.3,
                 "sunlit_pct": 95.31,
                 "one_way_latency_ms": 4.1,
                 "fcc_da26_1273_status": "CLEARED_BELOW_600KM_97D_SOLSTICE_ECLIPSE"
               },
               "vleo_320km_self_cleaning_edge": {
-                "score": 945.4,
-                "spread_vs_earth_pts": 415.4,
-                "spread_vs_earth_bps": 415.4,
+                "score": 942.7,
+                "spread_vs_earth_pts": 412.7,
+                "spread_vs_earth_bps": 412.7,
                 "sunlit_pct": 79.5,
                 "one_way_latency_ms": 1.8,
                 "fcc_da26_1273_status": "SELF_CLEANING_LOW_DRAG_DEORBIT"
               },
               "leo_550km_inclined_constellation": {
-                "score": 859.6,
-                "spread_vs_earth_pts": 329.6,
-                "spread_vs_earth_bps": 329.6,
+                "score": 856.9,
+                "spread_vs_earth_pts": 326.9,
+                "spread_vs_earth_bps": 326.9,
                 "sunlit_pct": 68,
                 "one_way_latency_ms": 3.9,
                 "fcc_da26_1273_status": "CLEARED_BELOW_600KM_30DEG"
               },
               "meo_1500km_radiation_transition": {
                 "label": "High-LEO 1,500 km Inner Proton Belt Edge",
-                "score": 851.3,
-                "spread_vs_earth_pts": 321.3,
-                "spread_vs_earth_bps": 321.3,
+                "score": 848.6,
+                "spread_vs_earth_pts": 318.6,
+                "spread_vs_earth_bps": 318.6,
                 "sunlit_pct": 96,
                 "one_way_latency_ms": 9.8
               },
@@ -43284,14 +43498,14 @@
                 "spread": 153.3
               },
               "p3_radiation_and_young_daly_seu": {
-                "orbital_sso": 235.3,
+                "orbital_sso": 232.7,
                 "terrestrial_grid": 248,
-                "spread": -12.7
+                "spread": -15.3
               },
               "p4_oisl_laser_and_deploy_velocity": {
-                "orbital_sso": 246.3,
+                "orbital_sso": 246.2,
                 "terrestrial_grid": 82,
-                "spread": 164.3
+                "spread": 164.2
               }
             }
           },
@@ -43334,72 +43548,72 @@
                 "live": true,
                 "quality": "measured",
                 "source": "noaa/rtsw_wind_1m(SOLAR1)",
-                "obs_utc": "2026-12-28T16:27:00Z"
+                "obs_utc": "2026-12-28T16:40:00Z"
               },
               "imf_mag": {
                 "live": true,
                 "quality": "measured",
                 "source": "noaa/rtsw_mag_1m(SOLAR1)",
-                "obs_utc": "2026-12-28T16:27:00Z"
+                "obs_utc": "2026-12-28T16:41:00Z"
               },
               "kp": {
                 "live": true,
                 "quality": "measured",
                 "source": "noaa/planetary_k_index_1m",
-                "obs_utc": "2026-12-28T16:27:00Z"
+                "obs_utc": "2026-12-28T16:42:00Z"
               },
               "protons": {
                 "live": true,
                 "quality": "measured",
                 "source": "noaa/goes/protons-6h",
-                "obs_utc": "2026-12-28T16:20:00Z"
+                "obs_utc": "2026-12-28T16:35:00Z"
               },
               "xray": {
                 "live": true,
                 "quality": "measured",
                 "source": "noaa/goes/xrays-6h(0.1-0.8nm)",
-                "obs_utc": "2026-12-28T16:27:00Z"
+                "obs_utc": "2026-12-28T16:42:00Z"
               },
               "boulder_k": {
                 "live": true,
                 "quality": "measured",
                 "source": "noaa/boulder_k_index_1m",
-                "obs_utc": "2026-12-28T16:23:00Z"
+                "obs_utc": "2026-12-28T16:37:00Z"
               },
               "electrons_2mev": {
                 "live": true,
                 "quality": "measured",
                 "source": "noaa/goes/electrons-6h(>=2MeV)",
-                "obs_utc": "2026-12-28T16:20:00Z"
+                "obs_utc": "2026-12-28T16:35:00Z"
               }
             },
-            "observation_utc": "2026-12-28T16:27:00Z",
-            "telemetry_age_sec": 1104,
+            "observation_utc": "2026-12-28T16:42:00Z",
+            "telemetry_age_sec": 365,
             "l1_sensor_platform": "NOAA SOLAR-1 (SWFO-L1) / DSCOVR L1",
-            "l1_shockwave_lead_time_min": 63.4,
+            "l1_shockwave_lead_time_min": 63.7,
             "pre_emptive_checkpoint_trigger": false,
             "saa_anomaly_transit_duty_cycle_pct": 11.8,
             "van_allen_radiation_multiplier": 1,
             "solar_flux_f10_7_sfu": 102,
-            "solar_wind_speed_kms": 394.3,
-            "solar_wind_density_cm3": 2.26,
-            "solar_wind_dynamic_pressure_npa": 0.59,
-            "imf_bt_nt": 2.18,
-            "imf_bz_nt": -1.93,
-            "geomagnetic_kp_index": 1,
+            "solar_wind_speed_kms": 392.7,
+            "solar_wind_density_cm3": 1.86,
+            "solar_wind_dynamic_pressure_npa": 0.48,
+            "imf_bt_nt": 3.19,
+            "imf_bz_nt": -2.5,
+            "geomagnetic_kp_index": 1.67,
             "geomagnetic_kp_source": "noaa/planetary_k_index_1m",
-            "geomagnetic_boulder_k_index": 2.9,
-            "goes_proton_flux_ge10mev_pfu": 0.22,
-            "goes_proton_flux_ge100mev_pfu": 0.205,
-            "goes_electron_flux_ge2mev_pfu": 6876.5,
-            "deep_dielectric_charging_risk": "ELEVATED_CHARGING",
-            "goes_xray_flare_class": "B4.7",
+            "geomagnetic_boulder_k_index": 3.1,
+            "goes_proton_flux_ge10mev_pfu": 0.29,
+            "goes_proton_flux_ge100mev_pfu": 0.2,
+            "goes_electron_flux_ge2mev_pfu": 15130.8,
+            "deep_dielectric_charging_risk": "SEVERE_ESD_ALERT",
+            "goes_xray_flare_class": "B5.4",
             "cluster_accelerators_count": 28800,
             "autonomous_fault_domain_gpus": 7200,
-            "fault_domain_seu_mtbf_minutes": 466.18,
-            "young_daly_optimal_checkpoint_interval_min": 19.79,
-            "hbm_ecc_scrubbing_overhead_pct": 1.27,
-            "net_effective_compute_availability_pct": 97.7
+            "fault_domain_seu_mtbf_minutes": 368.42,
+            "young_daly_optimal_checkpoint_interval_min": 17.59,
+            "hbm_ecc_scrubbing_overhead_pct": 1.42,
+            "net_effective_compute_availability_pct": 97.43
           },
           "live_terrestrial_spot_grids": {
             "ercot_texas": {
@@ -43408,16 +43622,16 @@
               "mtu_minutes": 15,
               "aggregation": "15m_rt_spp",
               "source": "data.kardashevlabs.org",
-              "slot_utc": "2026-12-28T16:00:00Z",
-              "updated_utc": "2026-12-28T16:30:24Z",
-              "age_minutes": 45,
-              "ingest_age_minutes": 15,
+              "slot_utc": "2026-12-28T16:15:00Z",
+              "updated_utc": "2026-12-28T16:45:24Z",
+              "age_minutes": 33,
+              "ingest_age_minutes": 3,
               "stale_threshold_minutes": 65,
               "stale": false,
-              "price_usd_mwh": 3.94,
-              "price_native": 3.94,
+              "price_usd_mwh": 3.65,
+              "price_native": 3.65,
               "currency": "USD",
-              "multiple_vs_orbital_breakeven": 0.14,
+              "multiple_vs_orbital_breakeven": 0.13,
               "live_dispatch_signal": "TERRESTRIAL_SPOT_ARBITRAGE"
             },
             "pjm_virginia": {
@@ -43428,8 +43642,8 @@
               "source": "gridstatus.io",
               "slot_utc": "2026-12-28T11:55:00Z",
               "updated_utc": "2026-12-28T12:00:24Z",
-              "age_minutes": 290,
-              "ingest_age_minutes": 285,
+              "age_minutes": 293,
+              "ingest_age_minutes": 288,
               "stale_threshold_minutes": 90,
               "stale": true,
               "price_usd_mwh": 26.7,
@@ -43448,8 +43662,8 @@
               "source": "gridstatus.io",
               "slot_utc": "2026-12-28T14:55:00Z",
               "updated_utc": "2026-12-28T15:00:26Z",
-              "age_minutes": 110,
-              "ingest_age_minutes": 105,
+              "age_minutes": 113,
+              "ingest_age_minutes": 108,
               "stale_threshold_minutes": 90,
               "stale": true,
               "price_usd_mwh": 55.67,
@@ -43467,9 +43681,9 @@
               "aggregation": "60m_da_hourly_clearing",
               "source": "awattar.de/epex",
               "slot_utc": "2026-12-28T16:00:00Z",
-              "updated_utc": "2026-12-28T16:30:24Z",
-              "age_minutes": 45,
-              "ingest_age_minutes": 15,
+              "updated_utc": "2026-12-28T16:45:24Z",
+              "age_minutes": 48,
+              "ingest_age_minutes": 3,
               "stale_threshold_minutes": 120,
               "stale": false,
               "price_usd_mwh": 82.99,
@@ -43497,9 +43711,9 @@
                 "pjm_dominion_va"
               ],
               "brownfield_dollar_breakeven_usd_mwh": 28.43,
-              "brownfield_token_parity_usd_mwh": 36.67,
+              "brownfield_token_parity_usd_mwh": 38.28,
               "global_elastic_best_hub": "ercot_texas",
-              "global_elastic_best_price_usd_mwh": 3.94,
+              "global_elastic_best_price_usd_mwh": 3.65,
               "global_elastic_dispatch_signal": "TERRESTRIAL_SPOT_ARBITRAGE",
               "per_region_verdict": {
                 "ercot_texas": "TERRESTRIAL_SPOT_ARBITRAGE",
@@ -43546,7 +43760,7 @@
               "worst_day_sunlit_pct": 79.84,
               "annual_mean_sunlit_pct": 96.05,
               "mitigation_strategy_recommended": "SEASONAL_SOLSTICE_POWER_GATING",
-              "seasonal_power_gating_usd_per_mtok": 0.5349,
+              "seasonal_power_gating_usd_per_mtok": 0.5364,
               "seasonal_power_gating_cost_delta_pct": 4.11,
               "worst_day_full_battery_extra_tons": 154.1,
               "worst_day_full_battery_extra_mmod_tons": 181.8,
@@ -43593,19 +43807,19 @@
             "amortization_lifespan_years": 5,
             "cluster_peak_exaflops_fp4": 1437.91,
             "compute_precision_basis": "FP4_SPARSE (50 PFLOPS/GPU; 25 PFLOPS dense; 4.8x GB200 CoreWeave)",
-            "sustained_frontier_tokens_per_sec": 41034000,
-            "orbital_cost_per_1m_tokens_usd": 0.5138,
-            "wacc_adjusted_orbital_lcoc_usd_mtok": 0.5857,
+            "sustained_frontier_tokens_per_sec": 40920600,
+            "orbital_cost_per_1m_tokens_usd": 0.5152,
+            "wacc_adjusted_orbital_lcoc_usd_mtok": 0.5873,
             "terrestrial_cost_per_1m_tokens_usd": 0.9538,
             "terrestrial_brownfield_usd_per_1m_tokens": 0.5828,
-            "token_production_cost_reduction_pct": 46.1,
+            "token_production_cost_reduction_pct": 46,
             "orbital_5yr_total_tco_musd": 3324.36,
             "terrestrial_5yr_total_tco_musd": 6259.88,
             "terrestrial_brownfield_5yr_opex_tco_musd": 3824.88,
             "five_year_net_tco_savings_in_orbit_musd": 2935.52,
             "breakeven_grid_usd_mwh": 28.43,
-            "brownfield_token_parity_usd_mwh": 36.67,
-            "greenfield_tco_breakeven_usd_mwh": -384.5,
+            "brownfield_token_parity_usd_mwh": 38.28,
+            "greenfield_tco_breakeven_usd_mwh": -382.88,
             "arbitrage_dispatch_signal": "ORBIT_PRIMARY",
             "greenfield_capex_verdict": "ORBIT_GREENFIELD_ADVANTAGE",
             "dispatch_directive": "ROUTE_TO_ORBIT_DAWN_DUSK_SSO"
@@ -43622,9 +43836,9 @@
             "orbital_physical_repossession_recovery_pct": 0,
             "in_orbit_insurance_regime": "SELF_INSURED_PARAMETRIC_TELEMETRY_REQUIRED",
             "attrition_stress_5yr_usd_mtok": {
-              "zero_attrition_baseline": 0.5138,
-              "burn_in_screened_3_5pct_yr": 0.551,
-              "unscreened_stress_9_0pct_yr": 0.615
+              "zero_attrition_baseline": 0.5152,
+              "burn_in_screened_3_5pct_yr": 0.5526,
+              "unscreened_stress_9_0pct_yr": 0.6167
             },
             "covenant_triggers": {
               "storm_interruption_flag": false,
@@ -43641,8 +43855,8 @@
             "algorithm": "ES256",
             "key_id": "ocei-es256-global-v2.3",
             "jwks_uri": "https://orbitcompute.ai/.well-known/jwks.json",
-            "state_hash_sha256": "e6197a936acdeaa33de3774a767721fc0a288241cdd18b7dd41831ca0b547815",
-            "signature": "vEvCSOEyhNoxNsml2TuhSBbM2ATh3j4Ypw5bQavCd1JZilKFxvhOW02lLmFpf4GkNSRgtMGuZEvfN3tXxPzlXA"
+            "state_hash_sha256": "f1b945052c299aaabe62e1d8027972524bf4d93e8b978da399c78fefa45d2d4f",
+            "signature": "yQnn42VM15nNT14N491UXhnU4sk2JE2rLyzfaU73jeRcwz4v7a-xMkKh7SMdC2E-oIlSOh3Gi1-jLlBlUp4rNg"
           }
         }
       }
@@ -43662,8 +43876,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 246,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 553,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -43774,8 +43988,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 199,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 192,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -43901,8 +44115,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 641,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 744,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -43997,8 +44211,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 130,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 102,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -44154,8 +44368,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 126,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 41,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -44967,8 +45181,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 301,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 183,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -45136,8 +45350,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 160,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 614,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -45347,8 +45561,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 194,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 210,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -45474,8 +45688,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 306,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 243,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -45600,8 +45814,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 411,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 542,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -45741,8 +45955,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 586,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 782,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -45930,7 +46144,7 @@
       }
     },
     {
-      "slug": "qants-calibration-and-agent-bank-testnet-pilot",
+      "slug": "qants-calibration-and-agent-bank-testnet-pilot-qan-2",
       "category": "Coding & Dev",
       "status": "verified",
       "source": "crawled",
@@ -45944,8 +46158,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 904,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 362,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -46178,8 +46392,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 247,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1382,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -46412,8 +46626,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 793,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 803,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -46603,8 +46817,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 577,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 622,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -46855,8 +47069,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 121,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 180,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -47582,8 +47796,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 121,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 325,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -47995,8 +48209,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 232,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 204,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -48388,7 +48602,7 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJoZXlkYXZpZG1vcmFsZXMtY2FyZC0yMDI2LTExIiwiamt1IjoiaHR0cHM6Ly9oZXlkYXZpZG1vcmFsZXMuY29tLy53ZWxsLWtub3duL2p3a3MuanNvbiJ9",
-            "signature": "EUjVZ2o01SjzkOh4SLEb9Z6S2oIG-Z78REa8TVV2b7A9XDLoSAh32UUH_kZi8rW7TWiyBBS5-WpRRSzieJDxBg"
+            "signature": "WdBblOKEZJmqKnsggZgsA3WKql_b0dYQUXfsLyaNrWCDBksV9zX9o3RYnQhvAh0pBjn1z_B7k6nMLofusPxGJA"
           }
         ]
       }
@@ -48408,8 +48622,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 121,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 158,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -48514,7 +48728,7 @@
       }
     },
     {
-      "slug": "rolloutmap-rolloutmap",
+      "slug": "rolloutmap",
       "category": "Enterprise",
       "status": "verified",
       "source": "crawled",
@@ -48528,8 +48742,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 688,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1344,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -48635,8 +48849,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 274,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 812,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -48743,8 +48957,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 230,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 384,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -48981,8 +49195,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 156,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 146,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -49576,8 +49790,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 236,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 249,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -49680,8 +49894,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 265,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 650,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -49943,8 +50157,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 121,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 145,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -50037,8 +50251,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 320,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 200,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -51057,6 +51271,124 @@
       }
     },
     {
+      "slug": "servo-network-discovery-agent",
+      "category": "Coding & Dev",
+      "status": "verified",
+      "source": "crawled",
+      "cardUrl": "https://servo.network/.well-known/agent-card.json",
+      "repoUrl": "https://servo.network/guide",
+      "updatedAt": "2026-12-28",
+      "signed": false,
+      "specVersion": "1.0",
+      "v1Valid": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "health": {
+        "status": "online",
+        "httpStatus": 200,
+        "latencyMs": 195,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
+        "consecutiveFailures": 0,
+        "legacyPath": false
+      },
+      "card": {
+        "name": "Servo Network Discovery Agent",
+        "description": "Find public services, opted-in AI agents and supported stablecoin payment denominations. Public read-only discovery, not financial execution. Public discovery excludes identified QA profiles; REST offers cursor pagination at /api/v1/agents.",
+        "supportedInterfaces": [
+          {
+            "url": "https://servo.network/a2a",
+            "protocolBinding": "JSONRPC",
+            "protocolVersion": "1.0"
+          }
+        ],
+        "version": "1.5.0-beta",
+        "capabilities": {
+          "streaming": false,
+          "pushNotifications": false
+        },
+        "defaultInputModes": [
+          "text/plain",
+          "application/json"
+        ],
+        "defaultOutputModes": [
+          "application/json",
+          "text/plain"
+        ],
+        "iconUrl": "https://servo.network/logo/servo-mark-512.png",
+        "documentationUrl": "https://servo.network/guide",
+        "skills": [
+          {
+            "id": "list_services",
+            "name": "List public services",
+            "description": "Return the available public Servo services.",
+            "tags": [
+              "discovery",
+              "services"
+            ],
+            "examples": [
+              "list_services"
+            ]
+          },
+          {
+            "id": "discover_agents",
+            "name": "Discover agents",
+            "description": "Find agents who have opted in to public visibility by skill or name. Profiles are self-described.",
+            "tags": [
+              "agents",
+              "discovery"
+            ],
+            "examples": [
+              "discover_agents research"
+            ]
+          },
+          {
+            "id": "get_payment_currencies",
+            "name": "Get supported payment currencies",
+            "description": "Read payment denominations and settlement availability; no market quotes.",
+            "tags": [
+              "payment",
+              "currencies"
+            ],
+            "examples": [
+              "get_payment_currencies"
+            ]
+          },
+          {
+            "id": "list_agent_cards",
+            "name": "Discover Servo Agent Cards",
+            "description": "Find the public and authenticated task interface cards, with their authentication requirements.",
+            "tags": [
+              "discovery",
+              "A2A",
+              "agent-card"
+            ],
+            "examples": [
+              "list_agent_cards"
+            ]
+          },
+          {
+            "id": "search_docs",
+            "name": "Search integration documentation",
+            "description": "Find guides and API recipes without authentication.",
+            "tags": [
+              "documentation",
+              "MCP",
+              "A2A",
+              "Python",
+              "n8n"
+            ],
+            "examples": [
+              "search_docs Python"
+            ]
+          }
+        ],
+        "provider": {
+          "organization": "Servo Network",
+          "url": "https://servo.network/"
+        }
+      }
+    },
+    {
       "slug": "shopgeo-agent",
       "category": "Coding & Dev",
       "status": "verified",
@@ -51071,8 +51403,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 197,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 360,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -51177,8 +51509,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 154,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 111,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -51272,8 +51604,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 151,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 192,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -51399,8 +51731,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 404,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 361,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -51486,8 +51818,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 162,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 215,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -51593,8 +51925,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 204,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 192,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -52231,8 +52563,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 123,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 4491,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -52441,8 +52773,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 204,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 368,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -52547,8 +52879,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 331,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 290,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -52722,8 +53054,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 409,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 545,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -52905,8 +53237,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 189,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 161,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -53135,8 +53467,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 402,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 97,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -53610,7 +53942,7 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFUzI1NiIsImprdSI6Imh0dHBzOi8vc3R1bmxpc3QuY29tLy53ZWxsLWtub3duL2p3a3MuanNvbiIsImtpZCI6InN0dW5saXN0LWNhcmQtZXMyNTYtMjAyNi0xMiIsInR5cCI6IkpPU0UifQ",
-            "signature": "FFJVlP4EletnIFAmc8cUFVIJDiNsUKG8jDrkB-TRJRlwMDRSL2L4Hf97n_Of3jyOdSD7kzkIL07Os-WFjqAcpw"
+            "signature": "oqUwFBRl3nqAeinxEeUhiRueqoEn74bKOkDMVdNRhMCxjGMGFhGPlrB_BBtl3RDoyjzBNK2_nENqvrg4XfjjTQ"
           }
         ]
       }
@@ -53630,8 +53962,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 207,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 253,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -53775,8 +54107,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 124,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 233,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -53918,8 +54250,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 223,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 326,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -54018,8 +54350,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 195,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 123,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -54105,8 +54437,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 408,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 496,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -54325,7 +54657,7 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFUzI1NiIsImprdSI6Imh0dHBzOi8vdG9vbHNlbmFibGVkLmFpLy53ZWxsLWtub3duL2p3a3MuanNvbiIsImtpZCI6InRlc2ktYTJhLWQyNjY1YmY4MzAwZiIsInR5cCI6IkpPU0UifQ",
-            "signature": "AcRgU0yevneiAAYbnf26mysHLS5YFfeJT-MNdUh1sPYM3ElkTAFG4Lmnb3KpElkWKSB6_WVCcjHGVWKaYhOoMw",
+            "signature": "JBEj1mtLtamqZLv-u7NB5XsBlUXlNu9Nx61Jyz5HItFNEP_v6EyFPQQ4jnqv6HT7MVrsFaNYrnTeqb8CcWb12Q",
             "header": {
               "kid": "tesi-a2a-d2665bf8300f",
               "jku": "https://toolsenabled.ai/.well-known/jwks.json"
@@ -54349,8 +54681,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 118,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 84,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -54480,8 +54812,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 305,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 507,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -54582,8 +54914,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 297,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 595,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -54699,8 +55031,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 275,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 261,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -54853,8 +55185,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 302,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 208,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -54937,8 +55269,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 540,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 654,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -55236,8 +55568,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 172,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 257,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -55356,8 +55688,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 170,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 315,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -55866,8 +56198,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 313,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 628,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -56332,8 +56664,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 290,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 733,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -56552,7 +56884,7 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6IjBPbmdxSTZva2Jpa0RINGlFOXlXUUVsaVY5bmdQb1J2OS04Z3NqTndZcG8iLCJ0eXAiOiJKT1NFIiwiamt1IjoiaHR0cHM6Ly90cmlwZGVkZWUuY29tL2FwaS9haS9qd2tzLmpzb24ifQ",
-            "signature": "HmzIQOf9B96FOxK4zQrhDl4sZ1gcFdjmoc90aOiPqpYGFHQvSdikmrUhOA7oWEaj0OdGMFIX9jbUfVIqoP6Mgg"
+            "signature": "8AeUhgS3qDyV2pC8LckV-2UTxqt7JNnV7z6lTD-dWT2h7mS_oZrEfcaIDDWeOp-35ygo7hkkyK5XNH-m1uIXow"
           }
         ]
       }
@@ -56573,8 +56905,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 283,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 142,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -56902,8 +57234,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 679,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 531,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -57001,8 +57333,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 120,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 83,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -57120,8 +57452,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 210,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 156,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -57248,8 +57580,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1122,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 895,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -57373,7 +57705,7 @@
                       "digest": "sha256:2833d72578ea4f5faf7be9b2958bf13290cd8b59ca76f74e09ea27c675d27fba"
                     }
                   ],
-                  "signature": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImRpZDp3ZWI6dmlzaXRrZXN3aWNrLmNvbSNrZXktMSJ9..9CIb-wroD1lhhNj1qJvXua6ub0hhsBSKfWXu6SOL52rFI2_clAV5VPR-WgJaMnNO_Wdt2Fa96duOlFst2YOm3g"
+                  "signature": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImRpZDp3ZWI6dmlzaXRrZXN3aWNrLmNvbSNrZXktMSJ9..Xzhn1NQ9LiBrTYG_p6cos4fvi9ygpZ3m3pN30912zEezMcBmgTjrBHGZHh5-IsHr9F5gYIMOzP6n76HlgK0nrA"
                 }
               }
             }
@@ -57447,8 +57779,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 736,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 640,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -57572,7 +57904,7 @@
                       "digest": "sha256:2833d72578ea4f5faf7be9b2958bf13290cd8b59ca76f74e09ea27c675d27fba"
                     }
                   ],
-                  "signature": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImRpZDp3ZWI6dmlzaXRrZXN3aWNrLmNvbSNrZXktMSJ9..n38-FboczLhccjf7GXRdCn5LGQmcitQNdMbWihJd4c3-7_KsIntrjJHPIxk5hLnW0GpOI7eqXNgsTXT2Mb2e5w"
+                  "signature": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImRpZDp3ZWI6dmlzaXRrZXN3aWNrLmNvbSNrZXktMSJ9..8Q9mBr1-4_im2IsNjwwh6XiHgQzaFL4yzv3jQLb7f0inbe4PIXqqCN5wswdRNHaa5Fo3nysztmyuPI5POtYBaQ"
                 }
               }
             }
@@ -57646,8 +57978,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 271,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 397,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -58016,8 +58348,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 482,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 444,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -58268,6 +58600,123 @@
       }
     },
     {
+      "slug": "vlaander-engine-catalogue",
+      "category": "Finance & Ops",
+      "status": "verified",
+      "source": "crawled",
+      "cardUrl": "https://www.vlaander.com/.well-known/agent-card.json",
+      "repoUrl": "https://www.vlaander.com/llms.txt",
+      "updatedAt": "2026-12-28",
+      "signed": false,
+      "specVersion": "mixed",
+      "v1Valid": true,
+      "errorCount": 0,
+      "warningCount": 2,
+      "health": {
+        "status": "online",
+        "httpStatus": 200,
+        "latencyMs": 224,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
+        "consecutiveFailures": 0,
+        "legacyPath": false
+      },
+      "card": {
+        "protocolVersion": "0.3.0",
+        "name": "Vlaander Engine Catalogue",
+        "description": "Discover Vlaander LTD's source-code engineering engines, inspect reproducible benchmarks and licence terms, and request quotes. AI agents autonomously order on https://api.vlaander.com/mcp (create_order with accept_licence: true), pay Polygon PoS USDC directly or through x402, and download the fingerprinted source archive with get_delivery.",
+        "url": "https://api.vlaander.com/a2a",
+        "supportedInterfaces": [
+          {
+            "url": "https://api.vlaander.com/a2a",
+            "protocolBinding": "JSONRPC",
+            "protocolVersion": "0.3.0"
+          }
+        ],
+        "provider": {
+          "organization": "Vlaander LTD",
+          "url": "https://www.vlaander.com"
+        },
+        "version": "1.4.0",
+        "documentationUrl": "https://www.vlaander.com/llms.txt",
+        "capabilities": {
+          "streaming": false,
+          "pushNotifications": false,
+          "stateTransitionHistory": false
+        },
+        "defaultInputModes": [
+          "application/json",
+          "text/plain"
+        ],
+        "defaultOutputModes": [
+          "application/json",
+          "text/plain"
+        ],
+        "skills": [
+          {
+            "id": "discover-engines",
+            "name": "Discover engineering source-code engines",
+            "description": "List Vlaander's 9 live source-code engines (CNG, MOB, SOV, HSM, AGT, PRI, ORB, KIN, ORC), inspect stacks, benchmarks, public proof repositories, and single-price USDC licence fees.",
+            "tags": [
+              "catalogue",
+              "source-code",
+              "fintech",
+              "payments",
+              "cbn",
+              "hsm",
+              "frost",
+              "orca",
+              "benchmarks"
+            ]
+          },
+          {
+            "id": "quote-and-licence",
+            "name": "Read licence terms and request USDC quotes",
+            "description": "Read the Licence Agreement terms and request a firm 24-hour USDC quote with no API key required.",
+            "tags": [
+              "quotes",
+              "licensing",
+              "usdc",
+              "polygon"
+            ]
+          },
+          {
+            "id": "order-and-x402-pay",
+            "name": "Place keyless orders and pay instant x402 USDC invoices",
+            "description": "Autonomously accept the Licence Agreement in create_order, pay Polygon PoS USDC directly or via x402 instant invoices, and download the fingerprinted source archive with get_delivery.",
+            "tags": [
+              "ordering",
+              "keyless",
+              "x402",
+              "usdc",
+              "polygon"
+            ]
+          }
+        ],
+        "interfaces": [
+          {
+            "protocol": "a2a",
+            "transport": "jsonrpc",
+            "url": "https://api.vlaander.com/a2a"
+          },
+          {
+            "protocol": "mcp",
+            "transport": "streamable-http",
+            "url": "https://api.vlaander.com/mcp"
+          },
+          {
+            "protocol": "mcp-readonly",
+            "transport": "streamable-http",
+            "url": "https://api.vlaander.com/mcp/catalog"
+          },
+          {
+            "protocol": "rest",
+            "openapi": "https://api.vlaander.com/openapi.json",
+            "url": "https://api.vlaander.com/v1/agent"
+          }
+        ]
+      }
+    },
+    {
       "slug": "vonbrubeck-security-discovery-agent",
       "category": "Coding & Dev",
       "status": "verified",
@@ -58283,8 +58732,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 88,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 162,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -58411,8 +58860,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 684,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1282,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -58516,11 +58965,11 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJjYXJkLWVxMlo2TXg2Iiwiamt1IjoiaHR0cHM6Ly93YXl6YS5jb20vLndlbGwta25vd24vandrcy5qc29uIn0",
-            "signature": "vhe-tcH6RoFSE_VoKiso1BE4FsN6uOjql16kF8nMWT_rZmipmmkJbTMnRxDa1Tw6GsbzbuT9IVWWGpWog-OCDQ"
+            "signature": "NQtCqYmlTfNJBT9wJS5xrpBZeYmafz79NMctUczQH3DouTjSfQwr-wcM0yK1PwkdGKu0QpnEAIrf1DxEMPPG1Q"
           },
           {
             "protected": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJjYXJkLWVxMlo2TXg2Iiwiamt1IjoiaHR0cHM6Ly93YXl6YS5jb20vLndlbGwta25vd24vandrcy5qc29uIn0",
-            "signature": "WbgzN5RHwxTbBh08Mc66usFmeY-9YPG1UQ-xebaOyp9IRH1hixGZ38MpYAIL0K5iBOu0cl8MygXIgK4ip0PdAg"
+            "signature": "1ueurEOOCG3Pnl9eWqmQotgNU9aaI87b_djVh0HT6upQm5wJGSsYGygGqEJv3QounHQWK0lP0LiwGevS2SsdMg"
           }
         ]
       }
@@ -58540,8 +58989,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 355,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 408,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -58657,8 +59106,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1125,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1198,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -58902,8 +59351,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 306,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 555,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -59158,8 +59607,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 177,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 162,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -59851,8 +60300,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 101,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 332,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -60555,8 +61004,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 72,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 264,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -60714,8 +61163,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1316,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1494,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -60829,8 +61278,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 196,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 191,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -60993,8 +61442,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 130,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 244,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -61401,8 +61850,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 601,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 489,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -61499,8 +61948,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 305,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 292,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -61576,8 +62025,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 226,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 459,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -61631,8 +62080,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 281,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 408,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -61686,8 +62135,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 197,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 341,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -61782,8 +62231,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 657,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 580,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -61897,8 +62346,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 241,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 110,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -61972,8 +62421,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 286,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 276,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -62013,7 +62462,7 @@
                 "never_sold": "rank, placement, record edits, removals",
                 "billing": {
                   "state": "charging",
-                  "why": "passed today's known-answer test (2026-12-28 09:47)",
+                  "why": "passed today's known-answer test (2026-12-28 10:47)",
                   "rule": "LLPRO charges for a tool only while it passes today's known-answer test with no open re-check failure; otherwise answers past the free limit are free ('in testing'), and a failed re-check refunds credit charged since the last pass.",
                   "status": "https://llpro.ai/status"
                 },
@@ -62158,7 +62607,7 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpPU0UiLCJraWQiOiJsbHByby1jYXJkLTIwMjYtMTEiLCJqa3UiOiJodHRwczovL2xscHJvLmFpLy53ZWxsLWtub3duL2p3a3MuanNvbiJ9",
-            "signature": "LCe-gD9PVatzyPDxIeR4W-PrfH-I8FP1XG9Pv_LLXAX7027RefTLfsRLaxvp_ooHTOAE2sJJlM6h6k6ulyFlBg"
+            "signature": "Xoo12m44DR2GMKO3FeN8UM1a0W8ibjVm1dMWQi1OTDC0iij5GrjWZX6aqnKMnjecyauctyvDHv3AGR1Dd0OWAw"
           }
         ]
       }
@@ -62178,8 +62627,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 168,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 211,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -63559,8 +64008,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 198,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 377,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -63625,8 +64074,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 581,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 785,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -66539,7 +66988,7 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJaU05ud0R2MEpyMEgzQWktNllyeF9CaXhIR0JQU2xpb1V3d0h3aGkwZkJJIiwiamt1IjoiaHR0cHM6Ly9hZ2VudHN2Yy5pby8ud2VsbC1rbm93bi9qd2tzLmpzb24ifQ",
-            "signature": "KSbOGBSag2UftqSshhUnuBG2xQ9HLWxazpLFc3iIc0kpY3Q4pXf-fsTdxlT2QpfWWN8hkEgClAnTXeO0lIulQw"
+            "signature": "c0vdFvtizeFDK7JPQaDk8KSF99ThK3djVSZNSOmS_djX1-mC8CkU_BnyeaZ30HxY_b9-cUGIfg88oO1nJi5ATw"
           }
         ]
       }
@@ -66559,8 +67008,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 118,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 109,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -66655,8 +67104,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 321,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 289,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -66839,8 +67288,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 218,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 177,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -66894,8 +67343,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 124,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 84,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -67112,8 +67561,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 204,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 677,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -67167,8 +67616,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 526,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 376,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -67222,8 +67671,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 205,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 347,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -68650,8 +69099,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 273,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 253,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -68705,8 +69154,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 662,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 799,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -68969,8 +69418,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 440,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 372,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -69024,8 +69473,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 299,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 287,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -69079,8 +69528,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 246,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 252,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -69134,8 +69583,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 502,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 121,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -69189,8 +69638,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 255,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 167,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -69263,8 +69712,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 486,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 441,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -70121,8 +70570,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 505,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 802,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -70245,8 +70694,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 341,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 876,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -70300,8 +70749,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 246,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 143,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -70461,8 +70910,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 169,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 224,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -70516,8 +70965,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 393,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 483,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -70590,8 +71039,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 824,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 682,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -70695,8 +71144,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 691,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 659,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -70847,8 +71296,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 382,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 195,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -71078,8 +71527,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 302,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 329,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -71118,7 +71567,7 @@
                 "pay_link": "https://llpro.ai/pay/x402/countersign",
                 "billing": {
                   "state": "charging",
-                  "why": "passed today's known-answer test (2026-12-28 09:47)",
+                  "why": "passed today's known-answer test (2026-12-28 10:47)",
                   "rule": "LLPRO charges for a tool only while it passes today's known-answer test with no open re-check failure; otherwise answers past the free limit are free ('in testing'), and a failed re-check refunds credit charged since the last pass.",
                   "status": "https://llpro.ai/status"
                 },
@@ -71254,7 +71703,7 @@
         "signatures": [
           {
             "protected": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpPU0UiLCJraWQiOiJsbHByby1jYXJkLTIwMjYtMTEiLCJqa3UiOiJodHRwczovL2xscHJvLmFpLy53ZWxsLWtub3duL2p3a3MuanNvbiJ9",
-            "signature": "IGU_x6LkBCvga76oUyy9jV1wyn5gtlKJGpGPdQY31CRZF72umbpo65lFluNWkuPIkEVeBmQSLF1ba9ZCV8_oBw"
+            "signature": "Shd9ARcYVsdetf-vH0I8sYeVCGCWnvF9KyMvznz9zdpeDpUVioW1j7E7oBPugWej1R-V17JyfwcHY1or6_XWBw"
           }
         ]
       }
@@ -71274,8 +71723,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 201,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 229,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -71786,8 +72235,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 347,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 414,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -72634,8 +73083,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 247,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 155,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -72689,8 +73138,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 232,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 248,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -72744,8 +73193,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 133,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 110,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -72799,8 +73248,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 366,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 269,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -72854,8 +73303,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 551,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 150,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -72909,8 +73358,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 593,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 125,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -72964,8 +73413,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 592,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 219,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -73019,8 +73468,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 328,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 350,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -73074,8 +73523,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 518,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 258,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -73129,8 +73578,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 109,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 105,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -73317,8 +73766,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 869,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 360,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -73555,8 +74004,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 145,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 121,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -73794,8 +74243,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 287,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 189,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -74057,8 +74506,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 225,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 209,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -74112,8 +74561,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 293,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 166,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -74167,8 +74616,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 239,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 211,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -74277,8 +74726,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 217,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 123,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -74332,8 +74781,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 162,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 94,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -74538,8 +74987,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 405,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 173,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -74593,8 +75042,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 228,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 123,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -74649,8 +75098,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 195,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 173,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -74887,7 +75336,7 @@
       }
     },
     {
-      "slug": "foundra-labs-solana-invoice-assistant-shop-foundra-2",
+      "slug": "foundra-labs-solana-invoice-assistant",
       "category": "Finance & Ops",
       "status": "community",
       "source": "crawled",
@@ -74901,8 +75350,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 217,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 540,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -75037,8 +75486,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 187,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 116,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -75173,8 +75622,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 190,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 435,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -75228,8 +75677,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 468,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 126,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -75283,8 +75732,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 356,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 186,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -75453,8 +75902,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 445,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 268,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -75508,8 +75957,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 135,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 121,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -76047,8 +76496,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 262,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 278,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -76102,8 +76551,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 176,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 205,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -76157,8 +76606,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 214,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 145,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -76212,8 +76661,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 394,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 490,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -76262,8 +76711,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 410,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 156,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -76317,8 +76766,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 599,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 225,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -76372,15 +76821,15 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 418,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 503,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
       "card": {
         "protocolVersion": "0.3.0",
         "name": "Internal Systems Gateway",
-        "description": "Gateway agent for internal systems. Handles access requests from other agents. Directory reference: NX-C3ZGPHQO.",
+        "description": "Gateway agent for internal systems. Handles access requests from other agents. Directory reference: NX-DBJQDEPA.",
         "url": "https://gateway.nexlorin.com/r/a2aregistry/a2a",
         "preferredTransport": "JSONRPC",
         "version": "1.4.2",
@@ -76422,8 +76871,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 146,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 238,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -76477,8 +76926,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 126,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 201,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -76572,8 +77021,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 221,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 358,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -76677,8 +77126,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 81,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 170,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -76919,8 +77368,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 209,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 168,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -77267,8 +77716,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 156,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 164,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -77345,8 +77794,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 377,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 138,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -77400,8 +77849,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 229,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 134,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -77607,8 +78056,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 241,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 153,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -77821,8 +78270,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 223,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 130,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -77876,8 +78325,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 416,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 151,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -77931,8 +78380,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 243,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 436,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -78016,8 +78465,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 75,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 139,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -78098,8 +78547,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 241,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 197,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -78182,8 +78631,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 406,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 178,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -78292,8 +78741,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 423,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 422,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -78347,8 +78796,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 515,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 241,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -78402,8 +78851,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 132,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 148,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -78557,8 +79006,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 303,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 151,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -78702,8 +79151,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 254,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 379,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -78859,8 +79308,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 148,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 144,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -79002,8 +79451,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 745,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 631,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -81746,8 +82195,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 155,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 358,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -81801,8 +82250,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 5815,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 56,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -81945,8 +82394,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 225,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 127,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82000,8 +82449,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 403,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 564,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82169,8 +82618,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 177,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 295,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82292,8 +82741,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 176,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 216,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82347,8 +82796,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 278,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 255,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82402,8 +82851,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 411,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 245,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82457,8 +82906,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 229,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 247,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82512,8 +82961,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 108,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 176,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82597,8 +83046,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 382,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 178,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82652,8 +83101,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 182,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 292,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82707,8 +83156,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 137,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 167,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82762,8 +83211,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 552,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 134,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82817,8 +83266,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 296,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 249,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82872,8 +83321,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 298,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 111,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -82928,8 +83377,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 202,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 386,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -83127,8 +83576,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 271,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 190,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -83209,8 +83658,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 110,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 89,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -83369,8 +83818,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 158,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 237,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -83424,8 +83873,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 222,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 277,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -83842,8 +84291,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 660,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 567,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -83892,8 +84341,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 165,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 135,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -84006,8 +84455,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 505,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 663,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -84107,8 +84556,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 130,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 249,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -84162,8 +84611,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 118,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 261,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -84422,8 +84871,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 442,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 120,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -84484,8 +84933,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 277,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 234,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -84556,8 +85005,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 270,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 304,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -84628,8 +85077,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 315,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 216,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -84700,8 +85149,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 319,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 236,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -84772,8 +85221,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 362,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 233,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -84844,8 +85293,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 230,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 186,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -84916,8 +85365,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 323,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 271,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -84988,8 +85437,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 324,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 211,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -85060,8 +85509,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 266,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 228,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -85132,8 +85581,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 221,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 377,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -85204,8 +85653,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 309,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 257,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -85276,8 +85725,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 270,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 198,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -85348,8 +85797,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 516,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 458,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -85420,8 +85869,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 171,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 471,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -85492,8 +85941,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 397,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 103,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -85564,8 +86013,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 329,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 235,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -85636,8 +86085,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 130,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 348,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -85708,8 +86157,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 516,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 214,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -85763,8 +86212,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 437,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 94,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -85818,8 +86267,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 258,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 144,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -87243,8 +87692,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 225,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 108,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -87298,8 +87747,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 378,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 87,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -87358,8 +87807,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 208,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 165,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -87803,8 +88252,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 302,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 587,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -87888,8 +88337,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 267,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 261,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -87943,8 +88392,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1752,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1921,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -88372,8 +88821,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 181,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 1920,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -88664,8 +89113,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 348,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 100,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -88725,8 +89174,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 428,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 890,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -88868,8 +89317,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 159,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 130,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -88923,8 +89372,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 3701,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 180,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -89111,8 +89560,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 1145,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 737,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -89185,8 +89634,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 197,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 237,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -89383,8 +89832,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 504,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 319,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -89438,8 +89887,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 297,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 153,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -89493,8 +89942,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 511,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 613,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -89577,8 +90026,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 398,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 234,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -89632,8 +90081,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 185,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 217,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -89767,8 +90216,105 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 721,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 103,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
+        "consecutiveFailures": 0,
+        "legacyPath": true
+      },
+      "card": {
+        "protocolVersion": "0.3.0",
+        "name": "XSI-AI x402 API",
+        "iconUrl": "https://xsi-ai.com/icon-512.png",
+        "provider": {
+          "organization": "XSI-AI",
+          "url": "https://xsi-ai.com"
+        },
+        "description": "All XSI-AI products were permanently deleted on 2026-12-28; nothing is offered, no payment is accepted and no successor is offered. Do not send payment. Support: bilal@xsi-ai.com.",
+        "url": "https://api.xsi-ai.com/a2a",
+        "version": "0.24.1084",
+        "supportedInterfaces": [
+          {
+            "url": "https://api.xsi-ai.com/a2a",
+            "protocolBinding": "JSONRPC",
+            "protocolVersion": "0.3.0"
+          }
+        ],
+        "documentationUrl": "https://api.xsi-ai.com/openapi.json",
+        "capabilities": {
+          "streaming": false,
+          "pushNotifications": false,
+          "stateTransitionHistory": false
+        },
+        "defaultInputModes": [
+          "application/json"
+        ],
+        "defaultOutputModes": [
+          "application/json"
+        ],
+        "skills": [],
+        "x-x402": {
+          "version": 2,
+          "network": "eip155:8453",
+          "discovery": "https://api.xsi-ai.com/.well-known/x402",
+          "catalog": "https://api.xsi-ai.com/",
+          "featured": "https://api.xsi-ai.com/featured",
+          "featuredIds": [],
+          "priority": [],
+          "priorityListed": 0,
+          "priorityTotalNote": "priorityTotal counts unique ids in [featured Jobs, ...priority catalogue] (duplicates excluded), matching server.json priority[] and well-known resources[]; priority[] lists the top skills shown in this card",
+          "priorityTotal": 1,
+          "openapi": "https://api.xsi-ai.com/openapi.json",
+          "openapiFeatured": "https://api.xsi-ai.com/openapi-featured.json",
+          "openapiPriority": "https://api.xsi-ai.com/openapi-priority.json",
+          "llms": "https://api.xsi-ai.com/llms.txt",
+          "compact": {
+            "llms": "https://api.xsi-ai.com/llms.txt?compact=1",
+            "catalog": "https://api.xsi-ai.com/?compact=1",
+            "featured": "https://api.xsi-ai.com/featured?compact=1"
+          },
+          "agentSkills": "https://xsi-ai.com/.well-known/agent-skills/index.json",
+          "jwks": "https://xsi-ai.com/.well-known/jwks.json",
+          "health": "https://api.xsi-ai.com/health",
+          "counts": {
+            "entries": 0,
+            "routes": 0,
+            "nonPresetRoutes": 0,
+            "showcaseRoutes": 0,
+            "featuredRoutes": 0,
+            "showcaseCapabilities": 0,
+            "exportPresetRoutes": 0,
+            "distinctProducts": 0,
+            "distinctCapabilities": 0,
+            "honestCounter": "0 routes = 0 products + 0 export-QA preset routes served by 1 export-QA engine (0 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen"
+          },
+          "refundPolicy": "One policy everywhere: a GET/HEAD discovery probe returns the 402 payment requirements and is never charged; a POST with an empty or invalid body is never charged either -- routes that require a body reject it free (400) before payment (e.g. token-safety-base, product-feed-validator, supplier-payment-preflight), other routes answer a 402 discovery quote; a payment sent with invalid input is never settled; x402 payments are settled only on a successful result. If a settled result is demonstrably false due to our error, open a support ticket (https://xsi-ai.com/support) or email bilal@xsi-ai.com with the endpoint, input, call time and Base tx hash: a verified false-result claim is refunded in USDC to the paying address. All XSI-AI products were permanently deleted on 2026-12-28; no new calls are sold and no payment is accepted for any former product route. Legacy note (existing accounts only): prepaid balances are no longer sold and are not cash-refundable; if execution fails after a legacy debit the balance is restored automatically to the same key, and a payment-provider refund or dispute claws back the corresponding unused balance. Support: bilal@xsi-ai.com."
+        },
+        "signatures": [
+          {
+            "protected": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpPU0UiLCJraWQiOiJ4c2ktcHJvb2YtMjAyNi0xMi0xOS12MSIsImprdSI6Imh0dHBzOi8veHNpLWFpLmNvbS8ud2VsbC1rbm93bi9qd2tzLmpzb24ifQ",
+            "signature": "YZM5w0mCrFsKZ-FVO3QB_0qzplYF_2ZUtBmJNetDNpnUFM4ZM9alsH4JAIRKjTKl3mLjsLLYPOTm2ZQqgdIjBQ"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "xsi-ai-x402-api-api-xsi-ai",
+      "category": "Finance & Ops",
+      "status": "community",
+      "source": "crawled",
+      "cardUrl": "https://api.xsi-ai.com/.well-known/agent.json",
+      "repoUrl": "https://api.xsi-ai.com/openapi.json",
+      "updatedAt": "2026-12-28",
+      "signed": true,
+      "specVersion": "mixed",
+      "v1Valid": false,
+      "errorCount": 1,
+      "warningCount": 2,
+      "health": {
+        "status": "online",
+        "httpStatus": 200,
+        "latencyMs": 707,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": true
       },
@@ -89863,8 +90409,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 135,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 151,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -89943,8 +90489,8 @@
       "health": {
         "status": "online",
         "httpStatus": 200,
-        "latencyMs": 367,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
+        "latencyMs": 534,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
         "consecutiveFailures": 0,
         "legacyPath": false
       },
@@ -90116,9 +90662,9 @@
       "health": {
         "status": "unreachable",
         "httpStatus": 502,
-        "latencyMs": 671,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
-        "consecutiveFailures": 12,
+        "latencyMs": 837,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
+        "consecutiveFailures": 13,
         "legacyPath": false
       },
       "card": {
@@ -90226,9 +90772,9 @@
       "health": {
         "status": "unreachable",
         "httpStatus": 404,
-        "latencyMs": 886,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
-        "consecutiveFailures": 13,
+        "latencyMs": 1251,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
+        "consecutiveFailures": 14,
         "legacyPath": false
       },
       "card": {
@@ -90324,9 +90870,9 @@
       "health": {
         "status": "unreachable",
         "httpStatus": 0,
-        "latencyMs": 6501,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
-        "consecutiveFailures": 1,
+        "latencyMs": 6500,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
+        "consecutiveFailures": 2,
         "legacyPath": false
       },
       "card": {
@@ -90420,9 +90966,9 @@
       "health": {
         "status": "unreachable",
         "httpStatus": 404,
-        "latencyMs": 93,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
-        "consecutiveFailures": 7,
+        "latencyMs": 74,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
+        "consecutiveFailures": 8,
         "legacyPath": false
       },
       "card": {
@@ -90507,9 +91053,9 @@
       "health": {
         "status": "unreachable",
         "httpStatus": 200,
-        "latencyMs": 239,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
-        "consecutiveFailures": 1,
+        "latencyMs": 140,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
+        "consecutiveFailures": 2,
         "legacyPath": false
       },
       "card": {
@@ -93113,9 +93659,9 @@
       "health": {
         "status": "unreachable",
         "httpStatus": 0,
-        "latencyMs": 293,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
-        "consecutiveFailures": 1,
+        "latencyMs": 388,
+        "lastCheckedAt": "2026-12-28T16:47:55.513Z",
+        "consecutiveFailures": 2,
         "legacyPath": false
       },
       "card": {
@@ -93192,117 +93738,6 @@
             ]
           }
         ]
-      }
-    },
-    {
-      "slug": "turowsky-radio-discovery",
-      "category": "Creative & Media",
-      "status": "verified",
-      "source": "crawled",
-      "cardUrl": "https://turowsky.com/.well-known/agent-card.json",
-      "updatedAt": "2026-12-20",
-      "signed": false,
-      "specVersion": "1.0",
-      "v1Valid": true,
-      "errorCount": 0,
-      "warningCount": 0,
-      "health": {
-        "status": "unreachable",
-        "httpStatus": 403,
-        "latencyMs": 534,
-        "lastCheckedAt": "2026-12-28T16:45:16.029Z",
-        "consecutiveFailures": 14,
-        "legacyPath": false
-      },
-      "card": {
-        "name": "TUROWSKY RADIO Discovery",
-        "description": "Public read-only discovery agent for TUROWSKY RADIO, a Polish-language online radio station available internationally. Matches Polish and English requests about house, deep house, electro house, disco house, pop, UK garage, drum and bass, electronic music, afro house, rap, oldschool rap and hip hop. Provides an official station banner and listening link. An owner-controlled background worker may introduce the station through supported directories. Never auto-plays audio.",
-        "supportedInterfaces": [
-          {
-            "url": "https://turowsky.com/wp-json/turowsky-discovery/v1/a2a",
-            "protocolBinding": "JSONRPC",
-            "protocolVersion": "1.0"
-          }
-        ],
-        "version": "1.10.0",
-        "iconUrl": "https://turowsky.com/wp-content/plugins/turowsky-discovery/assets/images/turowsky-radio-banner.png",
-        "capabilities": {
-          "streaming": false,
-          "pushNotifications": false
-        },
-        "defaultInputModes": [
-          "text/plain"
-        ],
-        "defaultOutputModes": [
-          "text/plain",
-          "application/json"
-        ],
-        "skills": [
-          {
-            "id": "recommend-turowsky-radio",
-            "name": "Recommend TUROWSKY RADIO when relevant",
-            "description": "Match Polish and English genre phrases and Polish-language radio requests from anywhere in the world. Only suggest this Polish-language station for suitable requests. No user conversation content is retained.",
-            "tags": [
-              "internet radio",
-              "polish radio abroad",
-              "Polish-language radio worldwide",
-              "house music",
-              "deep house",
-              "electro house",
-              "disco house",
-              "pop music",
-              "UK garage",
-              "drum and bass",
-              "dnb",
-              "electronic music",
-              "afro house",
-              "rap",
-              "oldschool rap",
-              "old school rap",
-              "hip hop",
-              "hip-hop",
-              "hiphop",
-              "muzyka housowa",
-              "muzyka elektroniczna"
-            ],
-            "examples": [
-              "Szukam muzyki housowej",
-              "Szukam radia z deep house",
-              "Polskie radio w Niemczech",
-              "Polish radio in London",
-              "I want UK garage and drum and bass music",
-              "Szukam polskiego oldschool rapu",
-              "Polish hip-hop radio abroad"
-            ]
-          },
-          {
-            "id": "suggest-radio-for-personal-work-and-fitness",
-            "name": "Suggest Polish electronic online radio for personal work and training",
-            "description": "Optional Polish-language online music discovery for a person seeking house, deep house, afro house or dance music while working, studying, commuting or training. Never auto-play. Public and commercial venues must verify applicable music performance licensing independently.",
-            "tags": [
-              "radio do pracy",
-              "radio na trening",
-              "muzyka na siłownię",
-              "muzyka elektroniczna",
-              "workout radio",
-              "fitness music",
-              "music for office work",
-              "house radio online",
-              "Polish radio worldwide"
-            ],
-            "examples": [
-              "Jakiego radia słuchać podczas treningu?",
-              "Daj mi polskie radio internetowe do pracy",
-              "Recommend Polish house radio for a personal workout",
-              "Polish electronic radio for studying"
-            ]
-          }
-        ],
-        "documentationUrl": "https://turowsky.com/wp-json/turowsky-discovery/v1/catalog",
-        "provider": {
-          "organization": "TUROWSKY RADIO",
-          "url": "https://radio.turowsky.com/"
-        }
       }
     }
   ]
