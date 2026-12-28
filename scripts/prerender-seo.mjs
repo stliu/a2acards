@@ -657,7 +657,7 @@ export function renderCardPage(entry, related, totalCards, cssHref) {
           <section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
             <h2 class="text-[14px] font-semibold text-[#111418]">README Badge</h2>
             <div>
-              <img src="/badges/${encodeURIComponent(entry.slug)}.svg" alt="${esc(card.name)} ${cardLabel} badge" height="20" loading="lazy" />
+              <img src="/badges/${encodeURIComponent(entry.slug)}.svg" alt="${esc(card.name)} ${cardLabel} badge" width="${renderBadgeSvg(entry).match(/width="(\d+)"/)[1]}" height="20" loading="lazy" />
             </div>
             <p class="text-[12px] text-[#4F5866]">The badge shows what the latest crawl found: Unreachable if the discovery URL did not respond, MCP only for an MCP-only listing, and otherwise the card's A2A schema state (v1.0 Valid, Partial v1.0, or v0.3 Legacy). It links back to this page. Markdown:</p>
             <pre class="overflow-x-auto rounded border border-[#E2E6EC] bg-[#F7F8FA] p-2.5 font-mono text-[11px] text-[#111418]">${esc(badgeMd)}</pre>

@@ -67,7 +67,7 @@
 }
 
 /* Arial scaled to the width and line height of Inter, one rule per weight. Text shows in it until
-   Inter arrives, and the swap then moves next to nothing. */
+   Inter arrives, and the swap then moves next to nothing. Arrows and the like keep coming from the system font. */
 @font-face {
   font-family: "Inter Fallback";
   font-weight: 400;
@@ -76,6 +76,7 @@
   ascent-override: 90.72%;
   descent-override: 22.59%;
   line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+2000-206F;
 }
 
 @font-face {
@@ -86,6 +87,7 @@
   ascent-override: 89.81%;
   descent-override: 22.36%;
   line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+2000-206F;
 }
 
 @font-face {
@@ -96,6 +98,7 @@
   ascent-override: 95.61%;
   descent-override: 23.81%;
   line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+2000-206F;
 }
 
 @font-face {
@@ -106,4 +109,5 @@
   ascent-override: 94.67%;
   descent-override: 23.57%;
   line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+2000-206F;
 }
