@@ -1,0 +1,22 @@
+name: Perf measure (throwaway)
+on:
+  push:
+    branches: [perf/measure-2026-12-28]
+    paths: ["perf/**", ".github/workflows/perf.yml"]
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: mkdir -p "$RUNNER_TEMP/t" && cd "$RUNNER_TEMP/t" && npm init -y >/dev/null && npm i --no-save puppeteer-core lighthouse && cp "$GITHUB_WORKSPACE"/perf/*.mjs . 
+      - run: cd "$RUNNER_TEMP/t" && bash "$GITHUB_WORKSPACE/perf/run.sh" "$RUNNER_TEMP/out"
+      - if: always()
+        run: |
+          mkdir -p results/$GITHUB_RUN_NUMBER && cp -r "$RUNNER_TEMP"/out/. results/$GITHUB_RUN_NUMBER/
+          git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -f results && git commit -qm "perf results $GITHUB_RUN_NUMBER" && git push
