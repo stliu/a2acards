@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What is the A2A protocol? A technical introduction | a2acards.com</title>
+    <meta name="description" content="How the Agent2Agent (A2A) protocol works: clients and servers, Agent Cards, messages, tasks, parts and artifacts, transports and security." />
+    <meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://a2acards.com/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><link rel="canonical" href="https://a2acards.com/guides/what-is-a2a/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta property="og:site_name" content="a2acards.com" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="What is the A2A protocol? A technical introduction | a2acards.com" />
+    <meta property="og:description" content="How the Agent2Agent (A2A) protocol works: clients and servers, Agent Cards, messages, tasks, parts and artifacts, transports and security." />
+    <meta property="og:url" content="https://a2acards.com/guides/what-is-a2a/" />
+    <meta property="og:image" content="https://a2acards.com/og-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="a2acards.com, the open A2A Agent Card registry and validator" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What is the A2A protocol? A technical introduction | a2acards.com" />
+    <meta name="twitter:description" content="How the Agent2Agent (A2A) protocol works: clients and servers, Agent Cards, messages, tasks, parts and artifacts, transports and security." />
+    <meta name="twitter:image" content="https://a2acards.com/og-card.png" />
+    
+    
+    <style type="text/css">@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:400;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:500;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:600;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Inter';font-style:normal;font-weight:700;src:url(/cf-fonts/v/inter/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}</style>
+    <link rel="stylesheet" href="/assets/index-D00NGA1q.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://a2acards.com/guides/what-is-a2a/#article","headline":"What is the A2A protocol? A technical introduction","description":"How the Agent2Agent (A2A) protocol works: clients and servers, Agent Cards, messages, tasks, parts and artifacts, transports and security.","url":"https://a2acards.com/guides/what-is-a2a/","mainEntityOfPage":"https://a2acards.com/guides/what-is-a2a/","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","keywords":"A2A protocol, Agent2Agent, agent interoperability","articleSection":"A2A basics","isPartOf":{"@type":"CollectionPage","@id":"https://a2acards.com/guides/","name":"Learn A2A"},"about":{"@type":"Thing","name":"Agent2Agent (A2A) protocol","sameAs":"https://a2a-protocol.org/"},"author":{"@type":"Organization","name":"a2acards.com","url":"https://a2acards.com/"},"publisher":{"@type":"Organization","@id":"https://a2acards.com/#organization","name":"A2A Cards","url":"https://a2acards.com/","logo":{"@type":"ImageObject","url":"https://a2acards.com/logo.png"}},"image":"https://a2acards.com/og-card.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://a2acards.com/"},{"@type":"ListItem","position":2,"name":"Learn A2A","item":"https://a2acards.com/guides/"},{"@type":"ListItem","position":3,"name":"What is A2A?","item":"https://a2acards.com/guides/what-is-a2a/"}]}]}</script>
+    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="article:modified_time" content="2026-12-14" />
+    <link rel="alternate" type="text/markdown" href="/guides/what-is-a2a.md" title="Markdown version" />
+  </head>
+  <body class="antialiased">
+    <div class="flex min-h-screen flex-col">
+    <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-logo">a2acards<span>_</span></a>
+      <nav class="site-nav" aria-label="Primary"><a href="/">index</a><a href="/directory/">agents <span class="site-nav-count">6981</span></a><a href="/guides/" aria-current="page">learn</a><a href="/news/">news</a><a href="/validator/">validate</a><a href="/stats/">stats</a><a href="/submit/">submit</a></nav>
+      <div class="site-actions">
+        <a href="/registry/index.json" class="site-chip">index.json</a>
+        <a href="https://github.com/stliu/a2acards" target="_blank" rel="noreferrer" class="site-chip">github</a>
+      </div>
+    </div>
+  </header>
+    <main class="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6">
+      <nav aria-label="Breadcrumb" class="mx-auto mb-6 max-w-3xl text-[13px] text-[#6B7482]">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/" class="hover:text-[#111418] hover:underline">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/guides/" class="hover:text-[#111418] hover:underline">Learn A2A</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-[#111418]">What is A2A?</li>
+        </ol>
+      </nav>
+      <article class="mx-auto max-w-3xl space-y-8">
+  <header class="space-y-3 border-b border-[#E2E6EC] pb-6">
+    <h1 class="text-3xl font-semibold leading-tight text-[#111418] sm:text-4xl">What is the A2A protocol? A technical introduction</h1>
+    <p class="text-base leading-relaxed text-[#4F5866]">Agent2Agent (A2A) is an open protocol that lets independent AI agents discover each other, exchange messages, and track shared work, even when they run on different frameworks, vendors, or networks. This page explains the moving parts of A2A v1.0 and how they fit together.</p>
+  </header>
+
+<section class="space-y-3" aria-labelledby="the-problem">
+<h2 id="the-problem" class="text-xl font-semibold text-[#111418]">The problem A2A solves</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">Agents built with different frameworks cannot easily call each other. Each integration needs custom code for discovery, request formats, long-running work, and authentication. A2A standardizes those pieces so a client agent can work with a remote agent it has never seen, using only a public description of that agent and one of a few standard transports.</p>
+<p class="text-sm leading-relaxed text-[#4F5866]">A2A treats a remote agent as opaque. The client does not see the agent's prompts, tools, memory, or model. It sees what the agent declares about itself and the results the agent returns.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="roles">
+<h2 id="roles" class="text-xl font-semibold text-[#111418]">Client, server and Agent Card</h2>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li><strong>A2A client</strong>: an application or agent that sends requests on behalf of a user or another system.</li>
+<li><strong>A2A server (remote agent)</strong>: an agent that exposes an A2A endpoint and processes requests.</li>
+<li><strong>Agent Card</strong>: a JSON document the server publishes, usually at <code>https://{domain}/.well-known/agent-card.json</code>. It declares the agent's name, skills, endpoints, supported transports, media types, and authentication requirements.</li>
+</ul>
+<p class="text-sm leading-relaxed text-[#4F5866]">A client reads the Agent Card first, picks the first interface in <code>supportedInterfaces</code> that it can speak, authenticates using a scheme from <code>securitySchemes</code>, and then sends messages. See <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-agent-card/">Agent Card fields explained</a> for every field.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="core-objects">
+<h2 id="core-objects" class="text-xl font-semibold text-[#111418]">Core objects: messages, tasks, parts and artifacts</h2>
+<div class="overflow-x-auto rounded-lg border border-[#E2E6EC]"><table class="w-full border-collapse text-left text-sm">
+<thead><tr><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">Object</th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">What it is</th></tr></thead>
+<tbody>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>Message</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">One turn of communication with a <code>role</code> (<code>ROLE_USER</code> or <code>ROLE_AGENT</code>), a <code>messageId</code>, and one or more parts.</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>Part</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">The smallest unit of content: text, raw bytes, a file URL, or structured JSON data, with an optional media type.</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>Task</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">A stateful unit of work with an <code>id</code> and a status that moves through a lifecycle such as working, input required, and completed.</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>Artifact</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">An output the agent produces for a task, such as a document or structured result, made of parts.</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>contextId</code></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">An optional identifier that groups related tasks and messages into one conversation.</td></tr>
+</tbody>
+</table></div>
+<p class="text-sm leading-relaxed text-[#4F5866]">When a client sends a message, the agent can answer directly with a <code>Message</code> for quick interactions, or return a <code>Task</code> for work that takes time or needs more input. <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-tasks-messages-parts/">Tasks, messages, parts and artifacts</a> covers the lifecycle.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="operations">
+<h2 id="operations" class="text-xl font-semibold text-[#111418]">Operations</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">A2A defines a small set of operations that every binding maps to its own method names:</p>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li><code>SendMessage</code> and <code>SendStreamingMessage</code> start or continue work.</li>
+<li><code>GetTask</code>, <code>ListTasks</code>, <code>CancelTask</code> and <code>SubscribeToTask</code> manage tasks.</li>
+<li>Four push notification configuration operations register webhooks for long-running tasks.</li>
+<li><code>GetExtendedAgentCard</code> returns a more detailed card to authenticated clients.</li>
+</ul>
+</section>
+
+<section class="space-y-3" aria-labelledby="bindings">
+<h2 id="bindings" class="text-xl font-semibold text-[#111418]">Transports: JSON-RPC, gRPC and HTTP+JSON</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">The same operations run over three core protocol bindings: JSON-RPC 2.0 over HTTP, gRPC, and HTTP+JSON (REST-style URLs). An agent declares which bindings it serves, in preference order, in <code>supportedInterfaces</code>. Streaming uses Server-Sent Events on the HTTP bindings and server streaming on gRPC. See <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-protocol-bindings/">A2A protocol bindings</a>.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="security">
+<h2 id="security" class="text-xl font-semibold text-[#111418]">Security model</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">Production endpoints must use TLS. The Agent Card declares authentication schemes (API key, HTTP auth such as Bearer, OAuth 2.0, OpenID Connect, or mutual TLS) and which of them are required. Credentials are obtained out of band and sent on every request where each scheme says, never in the message payload: an API key at its declared header, query or cookie location, tokens in the <code>Authorization</code> header or gRPC metadata, and a mutual TLS client certificate during the TLS handshake. See <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-security/#sending-credentials">how clients send credentials</a> in A2A security and authentication, and <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/sign-a2a-agent-card/">signing an Agent Card</a> for proving a card's origin.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="a2a-and-mcp">
+<h2 id="a2a-and-mcp" class="text-xl font-semibold text-[#111418]">Where A2A fits next to MCP</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">The Model Context Protocol (MCP) connects one agent to its tools and data. A2A connects agents to other agents as peers. Many systems use both: A2A between agents, MCP inside each agent. See <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-vs-mcp/">A2A vs MCP</a>.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="next-steps">
+<h2 id="next-steps" class="text-xl font-semibold text-[#111418]">Next steps</h2>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li>Browse real cards in the <a class="font-medium text-[#176345] underline underline-offset-2" href="/directory/">A2A Agent Card directory</a>.</li>
+<li>Check your own card in the <a class="font-medium text-[#176345] underline underline-offset-2" href="/validator/">Agent Card validator</a>.</li>
+<li>Read the normative <a class="font-medium text-[#176345] underline underline-offset-2" href="https://a2a-protocol.org/v1.0.0/specification/">A2A v1.0 specification</a>.</li>
+</ul>
+</section>
+</article>
+
+      <footer class="mx-auto mt-10 max-w-3xl space-y-4 border-t border-[#E2E6EC] pt-6">
+        <p class="text-[13px] text-[#6B7482]">Last updated <time datetime="2026-12-14">December 14, 2026</time>. Checked against the <a class="font-medium text-[#176345] underline underline-offset-2" href="https://a2a-protocol.org/latest/specification/">A2A v1.0 specification</a>.</p>
+        <nav aria-label="More guides" class="grid gap-3 sm:grid-cols-2">
+          <span></span>
+          <a href="/guides/a2a-vs-mcp/" class="block rounded-lg border border-[#E2E6EC] bg-white p-4 text-right hover:border-[#98A2B3]"><span class="block text-[12px] text-[#6B7482]">Next</span><span class="mt-1 block text-sm font-medium text-[#111418]">A2A vs MCP</span></a>
+        </nav>
+        <p class="text-[13px] text-[#6B7482]"><a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/">All A2A guides</a> · <a class="font-medium text-[#176345] underline underline-offset-2" href="/validator/">Validate an Agent Card</a> · <a class="font-medium text-[#176345] underline underline-offset-2" href="/directory/">Browse public agents</a></p>
+      </footer>
+    </main>
+    <footer class="site-footer">
+    <div class="site-footer-inner"><a href="/" class="site-footer-name">a2acards.com</a><a href="/llms.txt">/llms.txt</a><a href="/registry/summary.json">/registry/summary.json</a><a href="/.well-known/agent-card.json">/.well-known/agent-card.json</a><a href="/news/feed.xml">news rss</a><a href="/sitemap.xml">/sitemap.xml</a><a href="https://apps.a2acards.com/">A2A App Studio</a><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noreferrer">a2a spec ↗</a><a href="https://github.com/stliu/a2acards" target="_blank" rel="noreferrer">github ↗</a></div>
+  </footer>
+    </div>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7136c4199945113',t:'MTc5ODQ5MDg3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7136c4199945113',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

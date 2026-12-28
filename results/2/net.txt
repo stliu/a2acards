@@ -1,0 +1,6 @@
+/ http2 raw 5706 dns 0.000754 conn 0.007110 tls 0.023357 ttfb 0.075320 total 0.075716
+/directory/ http2 raw 7059 dns 0.000892 conn 0.006751 tls 0.023622 ttfb 0.098595 total 0.099005
+/guides/what-is-a2a/ http2 raw 6264 dns 0.000839 conn 0.006991 tls 0.035305 ttfb 0.104661 total 0.104999
+/validator/ http2 raw 3069 dns 0.000812 conn 0.006833 tls 0.025193 ttfb 0.122642 total 0.122936
+/cards/01010101-ai/ http2 raw 10716 dns 0.000767 conn 0.007947 tls 0.022443 ttfb 0.093635 total 0.094050
+/categories/coding-dev/ http2 raw 27686 dns 0.001070 conn 0.007252 tls 0.023434 ttfb 0.072091 total 0.074623
