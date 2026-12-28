@@ -47,9 +47,12 @@ function discoveryEvidence(entry) {
   };
 }
 
+/** This site's own agent, listed from the checked-in card. */
+export function isFirstPartyListing(entry) {
+  return entry.source === "curated" && entry.slug === "a2acards-registry" && entry.cardUrl === SELF_CARD_URL;
+}
+
 export function buildListingTrust(entry) {
-  const isFirstParty =
-    entry.source === "curated" && entry.slug === "a2acards-registry" && entry.cardUrl === SELF_CARD_URL;
   const endpoints = entry.mcpUrl
     ? [{ url: entry.mcpUrl, protocolBinding: "" }]
     : extractInterfaces(entry.card);
@@ -65,9 +68,11 @@ export function buildListingTrust(entry) {
   }
 
   return {
-    listing: isFirstParty ? "first_party" : "community",
+    listing: isFirstPartyListing(entry) ? "first_party" : "community",
     discovery: discoveryEvidence(entry),
     a2aSchema: entry.mcpUrl ? "not_applicable" : entry.v1Valid === true ? "valid" : "invalid",
+    // Control of the Agent Card only. See listing-claim.js.
+    publisherClaim: entry.claimHost ? { status: "claimed", host: entry.claimHost } : { status: "not_claimed" },
     endpointOwnership: "not_verified",
     endpointHosts: [...endpointHosts].sort(),
     reportUrl: reportListingUrl(entry.slug),

@@ -1,4 +1,6 @@
 import { validateAgentCard } from "../src/lib/a2a-validator.js";
+import { readListingClaim } from "../src/lib/listing-claim.js";
+import { isFirstPartyListing } from "../src/lib/listing-trust.js";
 
 // Combines curated entries (registry/cards/) with crawled entries
 // (registry/crawled/cards.json) the same way for the live registry build
@@ -19,12 +21,35 @@ function hasSignatures(entry) {
 }
 
 /**
- * @param {{ curated?: object[], crawled?: object[], now?: string }} input
+ * Apply the publisher's claim, if the card has one, and drop hidden listings.
+ * Only a card we fetched ourselves can prove a claim. A curated card is text
+ * from a pull request, so its claim counts only for this site's own agent.
+ */
+function applyClaim({ claimHost: _ignored, ...entry }, { ignoreClaims, hidden }) {
+  const location = canonicalCardUrl(entry.cardUrl);
+  if (hidden.has(location)) return [];
+  if ((entry.source !== "crawled" && !isFirstPartyListing(entry)) || ignoreClaims.has(location)) return [entry];
+  const claim = readListingClaim(entry.card, entry.cardUrl);
+  if (claim.status !== "claimed") return [entry];
+  if (claim.hidden) return [];
+  return [{
+    ...entry,
+    ...(claim.category ? { category: claim.category } : {}),
+    ...(claim.repoUrl ? { repoUrl: claim.repoUrl } : {}),
+    claimHost: claim.host,
+  }];
+}
+
+/**
+ * @param {{ curated?: object[], crawled?: object[], now?: string,
+ *   moderation?: { ignoreClaims?: string[], hidden?: string[] } }} input
  *   curated: registry/cards entries that already passed validateRegistryEntry.
  *   crawled: the `entries` array of registry/crawled/cards.json.
- * @returns {object[]} entries with source, signed, specVersion, v1Valid, errorCount and warningCount set.
+ *   moderation: discovery URLs from registry/moderation.json. It wins over a publisher's claim.
+ * @returns {object[]} entries with source, signed, specVersion, v1Valid, errorCount and warningCount set,
+ *   and claimHost on claimed listings. Hidden listings are left out.
  */
-export function mergeRegistryEntries({ curated = [], crawled = [], now = new Date().toISOString() } = {}) {
+export function mergeRegistryEntries({ curated = [], crawled = [], now = new Date().toISOString(), moderation = {} } = {}) {
   const entries = [];
   const seenSlugs = new Set();
   const seenUrls = new Set();
@@ -67,5 +92,9 @@ export function mergeRegistryEntries({ curated = [], crawled = [], now = new Dat
     seenUrls.add(canonicalCardUrl(raw.cardUrl));
   }
 
-  return entries;
+  const rules = {
+    ignoreClaims: new Set((moderation.ignoreClaims ?? []).map(canonicalCardUrl)),
+    hidden: new Set((moderation.hidden ?? []).map(canonicalCardUrl)),
+  };
+  return entries.flatMap((entry) => applyClaim(entry, rules));
 }

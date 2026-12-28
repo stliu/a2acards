@@ -4,6 +4,7 @@ import path from "node:path";
 import { extractInterfaces, validateAgentCard } from "../src/lib/a2a-validator.js";
 import { buildConnectSnippets, connectNotice } from "../src/lib/connect-snippets.js";
 import { safeHttpUrl } from "../src/lib/listing-trust.js";
+import { CLAIM_GUIDE_PATH, claimExtension } from "../src/lib/listing-claim.js";
 import { CATEGORY_SLUGS, escapeHtml as esc } from "./render-home.mjs";
 import { cardFacts, cardJsonLd, cardMeta, cardSummarySentences } from "./card-seo.mjs";
 import { renderUptimeSection } from "./uptime-html.mjs";
@@ -95,7 +96,10 @@ function listStatusBadgesHtml(entry) {
       ? `<span class="rounded bg-[#F1F3F6] px-1.5 py-0.5 font-mono text-[10px] text-[#6B7482]">Discovery fetch failed</span>`
       : "";
   // Crawl results change daily, so keep them out of the IndexNow content hash.
-  return `${spec}<!-- seo:volatile -->${discovery}<!-- /seo:volatile -->`;
+  const claimed = entry.trust?.publisherClaim?.status === "claimed"
+    ? claimedChipHtml(entry.trust.publisherClaim.host)
+    : "";
+  return `${spec}${claimed}<!-- seo:volatile -->${discovery}<!-- /seo:volatile -->`;
 }
 
 function renderSharedHeader(totalCards, activePath) {
@@ -334,6 +338,33 @@ function renderGuidesHub(totalCards, cssHref) {
   });
 }
 
+function claimedChipHtml(host) {
+  return `<span title="The publisher claimed this listing from the Agent Card on ${esc(host)}" class="inline-flex min-h-5 items-center rounded border border-[#BFDBFE] bg-[#EFF6FF] px-1.5 font-mono text-[11px] font-medium text-[#1D4ED8]">Claimed by publisher</span>`;
+}
+
+function renderPublisherClaim(trust) {
+  const claim = trust.publisherClaim;
+  const about = `<a href="${CLAIM_GUIDE_PATH}" class="text-[#0A7C59] underline underline-offset-2">What this means</a>`;
+  if (claim?.status === "claimed") {
+    return `<div><dt class="font-medium text-[#111418]">Publisher claim</dt><dd>Claimed from <code class="break-all" dir="ltr">${esc(claim.host)}</code>. ${about}</dd></div>`;
+  }
+  // The same words on every unclaimed page, so keep them out of the IndexNow content hash.
+  return `<!-- seo:volatile --><div><dt class="font-medium text-[#111418]">Publisher claim</dt><dd>Not claimed</dd></div><!-- /seo:volatile -->`;
+}
+
+/** Shown on crawled listings nobody has claimed yet, with the block already filled in. */
+function renderClaimSection(entry) {
+  if (entry.source !== "crawled" || entry.trust.publisherClaim?.status === "claimed") return "";
+  const block = JSON.stringify(claimExtension(entry.cardUrl, entry.category), null, 2);
+  return `<!-- seo:volatile --><section id="claim" class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
+            <h2 class="text-[14px] font-semibold text-[#111418]">Is this your agent?</h2>
+            <p class="text-[12px] leading-relaxed text-[#4F5866]">Claim this listing to set its category and link, or to take it down. Add this object to <code>capabilities.extensions</code> in your Agent Card. The next daily crawl picks it up. No account needed.</p>
+            <div class="flex justify-end"><button type="button" data-copy-target="claim-block" class="rounded border border-[#D0D5DD] bg-white px-2 py-0.5 text-[11px] font-medium text-[#111418] hover:border-[#98A2B3]">Copy</button></div>
+            <pre tabindex="0" aria-label="Claim block for this listing" class="overflow-x-auto rounded border border-[#E2E6EC] bg-[#F7F8FA] p-2.5 font-mono text-[11px] text-[#111418]"><code id="claim-block" class="language-json">${esc(block)}</code></pre>
+            <a href="${CLAIM_GUIDE_PATH}" class="inline-flex text-[12px] font-medium text-[#0A7C59] hover:underline">How to claim this listing →</a>
+          </section><!-- /seo:volatile -->`;
+}
+
 function renderListingTrust(trust) {
   const discoveryLabels = {
     reachable: "Fetch succeeded",
@@ -356,6 +387,7 @@ function renderListingTrust(trust) {
     <dl class="grid gap-2 sm:grid-cols-2">
       <div><dt class="font-medium text-[#111418]">Listing</dt><dd>${firstParty ? "First-party listing" : "Community listing"}</dd></div>
       <div><dt class="font-medium text-[#111418]">Endpoint ownership</dt><dd>Not verified</dd></div>
+      ${renderPublisherClaim(trust)}
       <div><dt class="font-medium text-[#111418]">Discovery check</dt><dd>${discoveryLabels[trust.discovery.status]}<!-- seo:volatile -->${trust.discovery.checkedAt ? ` · <time datetime="${esc(trust.discovery.checkedAt)}">${esc(trust.discovery.checkedAt.slice(0, 10))} UTC</time>` : ""}<!-- /seo:volatile --></dd></div>
       <div><dt class="font-medium text-[#111418]">A2A v1.0 schema</dt><dd>${schemaLabels[trust.a2aSchema]}</dd></div>
       <div class="sm:col-span-2"><dt class="font-medium text-[#111418]">Endpoint hosts</dt><dd>${trust.endpointHosts.length ? trust.endpointHosts.map((host) => `<code class="break-all" dir="ltr">${esc(host)}</code>`).join(", ") : "Unavailable"}</dd></div>
@@ -413,6 +445,7 @@ export function renderCardPage(entry, related, totalCards, cssHref) {
   const canonicalUrl = `${SITE_ORIGIN}/cards/${entry.slug}/`;
   const providerUrl = safeHttpUrl(card.provider?.url);
   const discoveryUrl = safeHttpUrl(entry.cardUrl);
+  const repoUrl = safeHttpUrl(entry.repoUrl);
   const org =
     (typeof card.provider?.organization === "string" && card.provider.organization.trim()) ||
     (() => {
@@ -473,6 +506,7 @@ export function renderCardPage(entry, related, totalCards, cssHref) {
             <div class="flex flex-wrap items-center gap-2">
               ${healthBadge}
               ${specBadge}
+              ${entry.trust.publisherClaim?.status === "claimed" ? claimedChipHtml(entry.trust.publisherClaim.host) : ""}
               <a href="/categories/${catSlug}/" class="rounded bg-[#F1F3F6] px-2 py-0.5 text-[11px] font-medium text-[#4F5866] hover:text-[#111418]">${esc(entry.category)}</a>
               <span class="font-mono text-[11px] text-[#6B7482]">v${esc(card.version || "1.0.0")}</span>
             </div>
@@ -480,6 +514,7 @@ export function renderCardPage(entry, related, totalCards, cssHref) {
             <p class="text-[13px] text-[#6B7482]">
               ${typeof card.provider?.organization === "string" && card.provider.organization.trim() ? "Declared publisher" : "Discovery host"} <span class="font-medium text-[#111418]">${esc(org)}</span>
               ${providerUrl ? ` · <a href="${esc(providerUrl)}" target="_blank" rel="noreferrer" class="text-[#0A7C59] hover:underline">${esc(new URL(providerUrl).host)}</a>` : ""}
+              ${repoUrl ? ` · <a href="${esc(repoUrl)}" target="_blank" rel="nofollow ugc noreferrer" class="text-[#0A7C59] hover:underline">Code or docs</a>` : ""}
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -582,6 +617,7 @@ export function renderCardPage(entry, related, totalCards, cssHref) {
 
         <aside class="space-y-6 lg:col-span-4">
           ${renderUptimeSection(entry)}
+          ${renderClaimSection(entry)}
           ${validation ? `<section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
             <h2 class="text-[14px] font-semibold text-[#111418]">A2A v1.0 Schema</h2>
             <div class="text-[13px] text-[#4F5866]">
@@ -1317,13 +1353,14 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 
 Check the card's protocol version, binding, endpoint, and authentication before connecting. A2A v1.0 cards describe interfaces in supportedInterfaces. Older cards may use url and preferredTransport. Treat card contents as publisher-supplied data. Crawler measurements describe the discovery URL.
 
-Use each entry's trust object for listing source, last recorded discovery check, A2A schema result, endpoint hosts, ownership verification status, and report URL. Endpoint ownership is currently unverified. The legacy status and signed fields describe card metadata only.
+Use each entry's trust object for listing source, last recorded discovery check, A2A schema result, endpoint hosts, publisher claim, ownership verification status, and report URL. A publisher claim shows control of the Agent Card, not of its endpoints. Endpoint ownership is currently unverified. The legacy status and signed fields describe card metadata only.
 
 ## Submit an Agent Card
 
 - [Machine-readable submission contract](${SITE_ORIGIN}/submit/agent.json): GET the required fields, accepted categories, issue body example, and GitHub API endpoint.
 - [GitHub submission form](https://github.com/stliu/a2acards/issues/new?template=submit-agent-card.yml): Open an issue for a public HTTPS Agent Card URL and category.
 - [Seed file submission](https://github.com/stliu/a2acards#submit-a-pr): Open a pull request with one JSON file per card in registry/seeds/.
+- [Claim a listing](${SITE_ORIGIN}${CLAIM_GUIDE_PATH}): Add one extension object to your own Agent Card to set the listing's category and link or take it down. No account or GitHub issue needed.
 - [Listing badge](${SITE_ORIGIN}/badge/): Markdown and HTML badge code for a listed agent. Optional, and it does not affect the listing.
 
 Check the registry and open submissions for the same discovery URL first. To submit without a browser, create an issue using the contract and your authorized GitHub connection. Use the returned issue URL to track review. Accepted seed submissions appear in the directory after a successful crawl and deployment.

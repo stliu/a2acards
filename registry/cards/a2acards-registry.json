@@ -30,7 +30,19 @@
     "capabilities": {
       "streaming": false,
       "pushNotifications": false,
-      "extendedAgentCard": false
+      "extendedAgentCard": false,
+      "extensions": [
+        {
+          "uri": "https://a2acards.com/extensions/listing/v1",
+          "description": "Claims this agent's listing on a2acards.com",
+          "required": false,
+          "params": {
+            "cardUrl": "https://a2acards.com/.well-known/agent-card.json",
+            "category": "Coding & Dev",
+            "repoUrl": "https://github.com/stliu/a2acards"
+          }
+        }
+      ]
     },
     "defaultInputModes": [
       "text/plain",

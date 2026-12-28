@@ -124,6 +124,7 @@ export function renderCardMarkdown(origin, entry, categorySlug) {
       : `- Passes A2A v1.0 schema: ${schemaState(entry) === "valid" ? "yes" : "no"} (${Number(entry.errorCount) || 0} errors, ${Number(entry.warningCount) || 0} warnings)`,
     `- Discovery check: ${plain(health.status || trust.discovery?.status, "unknown")}${health.lastCheckedAt ? ` at ${plain(health.lastCheckedAt, "unknown")}` : ""}`,
     ...(entry.source === "crawled" ? [`- Agent Card uptime, last 30 days: ${describeUptime(entry.uptime)}`] : []),
+    `- Publisher claim: ${trust.publisherClaim?.status === "claimed" ? `claimed from ${plain(trust.publisherClaim.host, "unknown host")}` : "not claimed"}`,
     `- Endpoint ownership: ${plain(trust.endpointOwnership, "not_verified")}`,
     "",
     "## Description",

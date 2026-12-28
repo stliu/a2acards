@@ -5,6 +5,7 @@ import { buildListingTrust } from "../src/lib/listing-trust.js";
 import { normalizeHistory, summarizeUptime } from "../src/lib/uptime.js";
 import { renderHome } from "./render-home.mjs";
 import { mergeRegistryEntries } from "./registry-entries.mjs";
+import { loadModeration } from "./registry-sources.mjs";
 import { summarizeDeclaredBindings, summarizeDiscovery } from "./stats-report.mjs";
 import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 
@@ -108,12 +109,16 @@ if (fs.existsSync(crawledPath)) {
   crawledEntries = crawled.entries || [];
 }
 
-const entries = mergeRegistryEntries({ curated, crawled: crawledEntries }).map((entry) => {
+const entries = mergeRegistryEntries({
+  curated,
+  crawled: crawledEntries,
+  moderation: loadModeration(path.join(rootDir, "registry")),
+}).map(({ claimHost, ...entry }) => {
   if (entry.source === "crawled") {
     const uptime = summarizeUptime(uptimeHistory, entry.slug);
     if (uptime) entry.uptime = uptime;
   }
-  return { ...entry, trust: buildListingTrust(entry) };
+  return { ...entry, trust: buildListingTrust({ ...entry, claimHost }) };
 });
 
 // Compute ecosystem stats
