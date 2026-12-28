@@ -183,7 +183,7 @@ test("production assets migrate the app studio and keep the registry discoverabl
   for (const route of ["/registry/cards/no-such-listing.json", "/cards/no-such-listing.md", "/badges/no-such-listing.svg", "/badges/"]) {
     const missing = await request(route);
     assert.equal(missing.status, 404, route);
-    assert.match(missing.headers.get("content-type") ?? "", /^text\/html\b/, route);
+    assert.match(await missing.text(), /<html\b/, `${route} shows the 404 page`);
   }
   assert.equal((await request(`/badges/${crawled.slug}.svg`, { method: "POST" })).status, 405);
 
