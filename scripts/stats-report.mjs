@@ -181,7 +181,8 @@ export function citationText(facts) {
 }
 
 /**
- * The questions the page answers: [id, question, answer, detail]. The answer stands on its own,
+ * The questions the page answers: [id, question, answer, detail]. The answer is plain text and the
+ * detail is HTML. The answer stands on its own,
  * with its number and date, because people and AI assistants quote it without the page around it.
  */
 export function statsAnswers(facts, comparison) {
@@ -250,24 +251,22 @@ export function statsAnswers(facts, comparison) {
     answers.push([
       "errors",
       "What are the most common Agent Card errors?",
-      `Checked against A2A v1.0 on ${day}, the most common error was "${escapeHtml(first.title)}" (${n(first.cards)} of ${n(errors.checked)} cards, ${share(first.cards, errors.checked)}), followed by "${escapeHtml(second.title)}" (${n(second.cards)} cards).`,
+      `Checked against A2A v1.0 on ${day}, the most common error was "${first.title}" (${n(first.cards)} of ${n(errors.checked)} cards, ${share(first.cards, errors.checked)}), followed by "${second.title}" (${n(second.cards)} cards).`,
       `The first one is what every v0.3 card gets. ${errors.top.slice(1).map(({ rule, title, cards: hits }) => `<a class="${LINK}" href="/validator/rules/${escapeHtml(rule)}/">${escapeHtml(title)}</a>: ${n(hits)}`).join(". ")}. <a class="${LINK}" href="/validator/">Check your own card</a>.`,
     ]);
   }
   return answers;
 }
 
-const plainText = (html) => html.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-
-/** Answers without markup, for the JSON file. */
+/** Questions and answers for the JSON file. */
 export function statsAnswersJson(facts, comparison) {
-  return statsAnswers(facts, comparison).map(([id, question, answer]) => ({ id, question, answer: plainText(answer), url: `https://a2acards.com/stats/#${id}` }));
+  return statsAnswers(facts, comparison).map(([id, question, answer]) => ({ id, question, answer, url: `https://a2acards.com/stats/#${id}` }));
 }
 
 function renderAnswer([id, question, answer, detail]) {
   return `<section class="space-y-2 rounded-lg border border-[#E2E6EC] bg-white p-5" aria-labelledby="${id}">
         <h2 id="${id}" class="text-[16px] font-semibold text-[#111418]">${question}</h2>
-        <p class="text-[14px] leading-relaxed text-[#111418]">${answer}</p>
+        <p class="text-[14px] leading-relaxed text-[#111418]">${escapeHtml(answer)}</p>
         <p class="text-[13px] leading-relaxed text-[#4F5866]">${detail}</p>
       </section>`;
 }
