@@ -125,6 +125,8 @@ async function main() {
   const probes = await probeAll(fresh);
   const results = classify({ probes, listed, isSkipped }).map((result) => ({ ...result, directories: cards.get(canonicalKey(result.url)).directories }));
   const comparison = compareDirectories({ cards, listedKeys, probes, isSkipped });
+  // Our own cards by the same measure: the ones that loaded on the last crawl.
+  const ownReadable = listed.filter((entry) => entry.source === "crawled" && entry.health?.status === "online").length;
   const overlap = summarizeOverlap({ cards, listedKeys });
 
   fs.mkdirSync(outDir, { recursive: true });
@@ -132,7 +134,7 @@ async function main() {
   for (const action of ["add", "review", "leave"]) {
     write(`${action}.json`, `[\n${results.filter((result) => result.action === action).map(({ action: _, ...rest }) => JSON.stringify(rest)).join(",\n")}\n]\n`);
   }
-  write("comparison.json", `${JSON.stringify({ readAt: new Date().toISOString(), total: listed.length, directories: directories.map(({ name, urls, problem }) => ({ name, urls: urls.length, problem })), comparison, overlap }, null, 2)}\n`);
+  write("comparison.json", `${JSON.stringify({ readAt: new Date().toISOString(), total: listed.length, ownReadable, directories: directories.map(({ name, urls, problem }) => ({ name, urls: urls.length, problem })), comparison, overlap }, null, 2)}\n`);
   const summary = renderSummary({ total: listed.length, directories, comparison, results });
   write("summary.md", summary);
   console.log(summary);

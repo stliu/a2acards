@@ -53,7 +53,7 @@ We take nothing but URLs from a directory, and we never call the agents. Names a
 
    If something broke, revert the pull request. For the next batch, go back to step 7 with the same file.
 
-The copied `comparison.json` updates the public page that compares the directories. Skip the copy when a directory could not be read this time, or the page would show a wrong overlap. What the page says about each directory in words is in `src/content/directories.json`, with the day someone last read that directory's own pages.
+The copied `comparison.json` updates the public page that compares the directories, and the "largest directory" headline on the homepage with its two counts and its date. Copy it in every round, also when there is nothing to add. The build drops the headline by itself when another directory has as many readable cards, when our own count falls below it, or when the comparison is more than 30 days old. If that happens, say so to the owner. Skip the copy when a directory could not be read this time, or the page would show a wrong overlap. What the page says about each directory in words is in `src/content/directories.json`, with the day someone last read that directory's own pages.
 
 ## Directories
 

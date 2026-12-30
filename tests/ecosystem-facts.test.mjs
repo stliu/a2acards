@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { directoriesCitation, directoriesDescription, overlapFigures, renderDirectoriesContent } from "../scripts/directories-page.mjs";
+import { directoriesCitation, directoriesDescription, largestClaim, overlapFigures, renderDirectoriesContent } from "../scripts/directories-page.mjs";
 import { cardMentions, declaresAuth, factsCsv, summarizeFacts } from "../scripts/ecosystem-facts.mjs";
 import { emptyListingHistory, normalizeListingHistory, recordListings, serializeListingHistory } from "../scripts/listing-history.mjs";
 import { mergeRegistryEntries } from "../scripts/registry-entries.mjs";
@@ -110,6 +110,7 @@ test("computes the figures from the crawl", () => {
 });
 
 const comparison = {
+  own: { listed: 11, readable: 10, onlyHere: 1 },
   readAt: "2026-12-30T20:00:00.000Z",
   checked: "2026-12-30",
   overlap: { cardUrls: 12, agents: 10, byDirectoryCount: { 1: 4, 2: 6 }, onlyIn: { big: 3, small: 1 } },
@@ -136,10 +137,19 @@ test("every answer has its date and no broken values", () => {
 
 test("the directory comparison counts overlap and says who we are", () => {
   assert.deepEqual({ ...overlapFigures(comparison), most: overlapFigures(comparison).most.id }, { count: 2, agents: 10, only: 4, onlyShare: "40.0%", most: "big", mostShare: "90.0%" });
-  const html = renderDirectoriesContent(comparison, 11);
+  const html = renderDirectoriesContent(comparison);
   assert.match(html, /We run a2acards\.com/);
   assert.match(html, /Big &lt;b&gt;/);
   assert.doesNotMatch(html, /undefined|NaN/);
   assert.match(directoriesCitation(comparison), /4 of 10 A2A agents \(40\.0%\)/);
   assert.ok(directoriesDescription(comparison).length <= 300);
+});
+
+test("claims to be the largest only while the last comparison supports it", () => {
+  const now = "2026-12-31T14:00:00.000Z";
+  assert.deepEqual(largestClaim(comparison, 10, now), { readable: 10, nextName: "Big <b>", nextReadable: 9, others: 2, readAt: comparison.readAt });
+  assert.equal(largestClaim(comparison, 9, now), null, "our list shrank");
+  assert.equal(largestClaim({ ...comparison, own: { ...comparison.own, readable: 9 } }, 10, now), null, "another one is as large");
+  assert.equal(largestClaim(comparison, 10, "2027-02-15T14:00:00.000Z"), null, "the comparison is old");
+  assert.equal(largestClaim({ ...comparison, own: { listed: 11 } }, 10, now), null, "no count of our own");
 });

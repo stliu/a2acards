@@ -2,7 +2,7 @@
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-intro">
       <p class="home-eyebrow">Agent2Agent protocol · v1.0</p>
-      <h1 id="home-title">The live index of the A2A agent network.</h1>
+      {{headline}}
       <p class="home-lede">{{site_description}}</p>
       <pre class="home-terminal" aria-label="Query the registry from a terminal"><code><span class="home-prompt" aria-hidden="true">$</span> curl -s https://a2acards.com/registry/summary.json \
   | jq '.entries[] | select(.v1Valid) | .name'</code></pre>

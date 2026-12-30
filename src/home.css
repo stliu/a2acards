@@ -82,6 +82,13 @@
   line-height: 1.6;
 }
 
+.home-claim {
+  max-width: 60ch;
+  color: var(--site-ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
 .home-terminal {
   overflow-x: auto;
   padding: 16px;

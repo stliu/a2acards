@@ -18,7 +18,7 @@ import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 import { renderHome } from "./render-home.mjs";
 import { renderStatsContent, statsAnswersJson, statsDescription } from "./stats-report.mjs";
 import { factsCsv, summarizeFacts } from "./ecosystem-facts.mjs";
-import { DIRECTORIES_PATH, directoriesDescription, directoriesJson, loadDirectoryComparison, renderDirectoriesContent } from "./directories-page.mjs";
+import { DIRECTORIES_PATH, directoriesDescription, directoriesJson, largestClaim, loadDirectoryComparison, renderDirectoriesContent } from "./directories-page.mjs";
 import { readListingHistory } from "./listing-history.mjs";
 import {
   renderCardMarkdown,
@@ -1044,7 +1044,7 @@ function renderDirectoriesPage(fullIndex, comparison, cssHref) {
         },
       ],
     },
-    bodyHtml: renderPageLayout(fullIndex.total, "stats", `<main class="w-full flex-1 px-4 py-8 sm:px-6">${renderDirectoriesContent(comparison, fullIndex.total)}</main>`),
+    bodyHtml: renderPageLayout(fullIndex.total, "stats", `<main class="w-full flex-1 px-4 py-8 sm:px-6">${renderDirectoriesContent(comparison)}</main>`),
   });
 }
 
@@ -1137,8 +1137,14 @@ async function main() {
   const homeDescription = SITE_DESCRIPTION;
   // News: one Markdown file per article in src/content/news/ (see its README.md).
   const articles = loadArticles();
+  const comparison = loadDirectoryComparison();
   const homeTemplate = fs.readFileSync(path.join(rootDir, "src", "content", "home.html"), "utf8");
-  const homeHtml = renderHome(homeTemplate, { ...summaryIndex, articles, guides });
+  const homeHtml = renderHome(homeTemplate, {
+    ...summaryIndex,
+    articles,
+    guides,
+    claim: largestClaim(comparison, summaryIndex.stats.discovery.reachable, summaryIndex.stats.lastCrawledAt),
+  });
   const bingVerification = baseIndexHtml.match(/<meta name="msvalidate\.01"[^>]+>/)?.[0] ?? "";
   writeHtml(
     "index.html",
@@ -1185,7 +1191,6 @@ async function main() {
     history: readListingHistory(path.join(rootDir, "registry", "crawled")),
     crawledAt: fullIndex.stats.lastCrawledAt,
   });
-  const comparison = loadDirectoryComparison();
   writePage("stats", renderStatsPage(fullIndex, facts, comparison, cssHref));
   writePage(DIRECTORIES_PATH, renderDirectoriesPage(fullIndex, comparison, cssHref));
   sitemapUrls.push(`${SITE_ORIGIN}${DIRECTORIES_PATH}`);

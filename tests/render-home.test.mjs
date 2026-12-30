@@ -74,6 +74,15 @@ test("the site describes itself in the same words everywhere", () => {
   }
 });
 
+test("the headline makes the size claim with its basis, or not at all", () => {
+  const base = { total: 0, stats: {}, entries: [] };
+  assert.match(renderHome(template, base), /<h1 id="home-title">The live index of the A2A agent network\.<\/h1>/);
+  const html = renderHome(template, { ...base, claim: { readable: 7141, nextName: "Next & Co", nextReadable: 6884, others: 8, readAt: "2026-12-30T19:50:19.677Z" } });
+  assert.match(html, /<h1 id="home-title">The largest directory of readable A2A Agent Cards\.<\/h1>/);
+  assert.match(html, /<strong>7,141<\/strong> cards that load\. The next largest, Next &amp; Co, has 6,884\. Counted on December 30, 2026 from the public data of the 8 other directories/);
+  assert.match(html, /href="\/stats\/directories\/"/);
+});
+
 test("renderHome shows empty states without articles or agents", () => {
   const html = renderHome(template, { total: 0, stats: {}, entries: [] });
   assert.match(html, /No agents pass the checks yet/);
