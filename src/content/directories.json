@@ -1,5 +1,6 @@
 {
   "checked": "2026-12-30",
+  "note": "By their own counts, Agenstry is the largest: its home page says 14,236 indexed agents, of which 2,751 answered the last live probe. The public feed that we read has fewer entries, and we don't know why.",
   "directories": [
     {
       "id": "localmark",
@@ -55,7 +56,7 @@
       "url": "https://a2aregistry.org/",
       "ownCount": "687 agents, 673 reachable",
       "listing": "Submit an agent on the site",
-      "checks": "Shows reachability, uptime and conformance for each agent",
+      "checks": "Shows reachability, uptime, conformance and an evidence label such as \"Task verified\" for each agent",
       "data": "API and MCP access"
     },
     {

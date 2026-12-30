@@ -25,7 +25,7 @@ export function loadDirectoryComparison() {
     .filter(({ id }) => byId.has(id))
     .map((directory) => ({ ...directory, ...pick(byId.get(directory.id)), onlyHere: measured.overlap.onlyIn[directory.id] ?? 0 }))
     .sort((a, b) => b.readable - a.readable);
-  return { readAt: measured.readAt, checked: about.checked, overlap: measured.overlap, directories };
+  return { readAt: measured.readAt, checked: about.checked, note: about.note, overlap: measured.overlap, directories };
 }
 
 const pick = ({ lists, loads, ours }) => ({ listed: lists, readable: loads, shared: ours });
@@ -50,6 +50,8 @@ export function renderDirectoriesContent(comparison, siteTotal) {
         <h2 id="${id}" class="text-xl font-semibold text-[#111418]">${title}</h2>
         ${body}
       </section>`;
+  const [top, ...others] = directories;
+  const runnersUp = others.slice(0, 2).map((row) => `${link(row)} (${n(row.readable)})`).join(" and ");
   const p = (html) => `<p class="text-sm leading-relaxed text-[#4F5866]">${html}</p>`;
 
   return `<article class="mx-auto max-w-4xl space-y-8">
@@ -59,7 +61,8 @@ export function renderDirectoriesContent(comparison, siteTotal) {
         <p class="text-base leading-relaxed text-[#4F5866]">There is no single list of A2A agents. We read ${count} public directories on ${measuredOn}. Of the ${n(agents)} agents that they and we list, <strong>${n(only)} (${onlyShare}) are in only one of the ${count}</strong>. The widest one, ${link(most)}, has ${mostShare} of them.</p>
         <p class="text-[13px] leading-relaxed text-[#6B7482]">We run a2acards.com, which is a directory too, so read this as a comparison by a participant. We add agents that the others list, which is why our own list of ${n(siteTotal)} is not ranked here.</p>
       </header>
-      ${section("size", "Which A2A directory lists the most agents?", `${p(`Counted by us, from each directory's public data. "Card can be read" means that the Agent Card behind the entry loaded, or that we had read it before. It does not mean that the agent answers.`)}
+      ${section("size", "Which A2A directory lists the most agents?", `${p(`Of the directories we could read, ${link(top)} has the most cards that load: ${n(top.readable)} on ${longDay(comparison.readAt)}.${runnersUp ? ` Next come ${runnersUp}.` : ""} ${esc(comparison.note ?? "")}`)}
+        ${p(`We counted the first three number columns from each directory's public data. "Card can be read" means that the Agent Card behind the entry loaded, or that we had read it before. It does not mean that the agent answers.`)}
         ${table(
           ["Directory", "Card URLs", "Card can be read", "Only in this one", "Its own count"],
           directories.map((row) => [link(row), n(row.listed), `${n(row.readable)} (${percent(row.readable, row.listed)})`, n(row.onlyHere), esc(row.ownCount)]),
