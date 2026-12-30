@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { buildReport, compareSnapshots, countRuleHits, loadReports, summarizeSnapshot } from "../scripts/ecosystem-report.mjs";
+import { summarizeFacts } from "../scripts/ecosystem-facts.mjs";
 import { canonicalCardUrl, mergeRegistryEntries } from "../scripts/registry-entries.mjs";
 import {
   bindingRows,
@@ -173,6 +174,20 @@ test("report text uses the report's own figures", () => {
     change: "0",
   });
   assert.deepEqual(bindingRows(report).map((row) => row.name), ["JSONRPC", "GRPC", "HTTP+JSON"]);
+});
+
+test("a report across the import says so, and one with facts answers the questions", () => {
+  const text = (report) => keyFindings(report).flat().map((part) => part.text ?? part).join("");
+  const report = sampleReport();
+  assert.doesNotMatch(text(report), /wider sample/);
+  report.period.to = "2026-12-31T14:00:00.000Z";
+  assert.match(text(report), /On Dec 28, 2026 the directory grew .* wider sample/);
+  assert.doesNotMatch(renderReportContent(report, { origin: ORIGIN }), /id="answers"/);
+  const card = v1Card("Alpha");
+  const entries = mergeRegistryEntries({ crawled: [{ slug: "alpha", source: "crawled", cardUrl: "https://alpha.example/card.json", card }] });
+  report.facts = summarizeFacts({ entries, history: { cards: {} }, crawledAt: report.period.to });
+  assert.match(renderReportContent(report, { origin: ORIGIN }), /How many public A2A agents are there\?<\/dt>/);
+  assert.match(renderReportMarkdown(ORIGIN, report), /\*\*How many public A2A agents are there\?\*\* At least 1\./);
 });
 
 test("report page, Markdown and JSON-LD render and escape names", () => {

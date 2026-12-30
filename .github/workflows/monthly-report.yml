@@ -1,0 +1,72 @@
+name: Monthly ecosystem report
+
+# On the 2nd, when every crawl of the month before is in. src/content/reports/README.md explains the report.
+on:
+  schedule:
+    - cron: "20 3 2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  deployments: write
+
+concurrency:
+  group: monthly-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Checkout with the crawl history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pick the month
+        id: month
+        run: |
+          MONTH=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)
+          echo "month=$MONTH" >> "$GITHUB_OUTPUT"
+          if [ -f "src/content/reports/$MONTH.json" ]; then
+            echo "There is already a report for $MONTH."
+          else
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.month.outputs.missing
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Make the report and check the site
+        if: steps.month.outputs.missing
+        run: |
+          npm ci
+          npm run report:ecosystem -- --month "${{ steps.month.outputs.month }}"
+          npm test
+          npm run build
+
+      - name: Commit the report
+        id: commit
+        if: steps.month.outputs.missing
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/reports/
+          git commit -m "Report: A2A ecosystem report, ${{ steps.month.outputs.month }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: report
+    if: needs.report.outputs.sha != ''
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.report.outputs.sha }}
+    secrets: inherit

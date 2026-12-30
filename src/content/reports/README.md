@@ -10,7 +10,7 @@ The files are generated. Don't edit the numbers by hand; regenerate instead.
 
 ## Make a report
 
-Run this in a full clone (not a shallow one), on `main` after the month's last crawl:
+The workflow [Monthly ecosystem report](../../../.github/workflows/monthly-report.yml) does this on the 2nd of each month for the month before, and publishes the page. It leaves a month alone that already has a report. To make one by hand, run this in a full clone (not a shallow one), on `main` after the month's last crawl:
 
 ```sh
 git fetch --unshallow   # only needed once in a shallow clone
@@ -33,5 +33,7 @@ Then open a pull request titled `Report: A2A ecosystem report, <Month YYYY>`.
 - **Comparison:** changes are measured from the previous report's last crawl. The first report compares with the first crawl in its period.
 - **Data:** the listings in `registry/crawled/` at each crawl commit, merged with the curated cards in `registry/cards/` at the same commit, the same way `npm run build:registry` does it.
 - **Validator results:** every stored card is checked again with the current validator in `src/lib/a2a-validator.js`, so all crawls in a report use the same rules. Rule ids link to `/validator/rules/<id>/`.
+
+- **Questions and answers:** the figures from `/stats/` (`facts` in the JSON), fixed to the last crawl of the period. The first report, from December 2026, has none.
 
 The page text is filled in from the JSON by `scripts/report-render.mjs`, so every number on the page comes from the data file.

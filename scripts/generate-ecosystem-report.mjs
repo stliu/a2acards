@@ -20,6 +20,8 @@ import { execFileSync } from "node:child_process";
 import { validateRegistryEntry } from "../src/lib/a2a-validator.js";
 import { CRAWL_PATHS, readCrawlAt } from "./crawl-store.mjs";
 import { mergeRegistryEntries } from "./registry-entries.mjs";
+import { summarizeFacts } from "./ecosystem-facts.mjs";
+import { readListingHistory } from "./listing-history.mjs";
 import { REPORTS_DIR, REPORT_ID_PATTERN, buildReport, loadReports } from "./ecosystem-report.mjs";
 
 const REPOSITORY = "https://github.com/stliu/a2acards";
@@ -111,6 +113,13 @@ function main() {
 
   const command = ["npm run report:ecosystem --", `--month ${options.month}`, `--until ${until}`, `--published ${published}`].join(" ");
   const report = buildReport({ id: options.month, published, snapshots: inPeriod, baseline, command, repository: REPOSITORY });
+  // The same questions as on /stats/, fixed to the last crawl of the period.
+  const last = snapshots.find((snapshot) => snapshot.crawledAt === report.period.to);
+  report.facts = summarizeFacts({
+    entries: last.entries,
+    history: readListingHistory(path.join(rootDir, "registry", "crawled")),
+    crawledAt: last.crawledAt,
+  });
 
   fs.mkdirSync(REPORTS_DIR, { recursive: true });
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n", "utf8");
