@@ -137,6 +137,20 @@ test("production assets migrate the app studio and keep the registry discoverabl
     assert.match(response.headers.get("content-type") ?? "", /^image\/png\b/, image);
   }
 
+  const statsHtml = await (await request("/stats/")).text();
+  assert.match(statsHtml, /<h2 id="how-many"/);
+  const statsJson = await request("/stats/latest.json");
+  assert.match(statsJson.headers.get("content-type") ?? "", /^application\/json\b/);
+  const facts = await statsJson.json();
+  assert.equal(facts.cards, summary.total);
+  for (const { answer } of facts.answers) assert.doesNotMatch(answer, /undefined|NaN|<|&\w+;/, answer);
+  const statsCsv = await request("/stats/latest.csv");
+  assert.match(statsCsv.headers.get("content-type") ?? "", /^text\/csv\b/);
+  assert.match(await statsCsv.text(), /^date,figure,count,out_of\n/);
+  assert.match(await (await request("/stats/directories/")).text(), siteStyles, "directory comparison carries the site styles");
+  assert.equal((await request("/stats/directories.json")).status, 200);
+  assert.match(xml, /<loc>https:\/\/a2acards\.com\/stats\/directories\/<\/loc>/);
+
   const reportsIndex = await request("/reports/");
   assert.equal(reportsIndex.status, 200);
   assert.match(await reportsIndex.text(), /href="\/reports\/\d{4}-\d{2}\/"/, "reports index links a report");
@@ -293,6 +307,7 @@ test("pages paint from their HTML alone and stay within the speed budget", () =>
     validator: 24,
     submit: 24,
     stats: 24,
+    "stats/directories": 16,
     guides: 16,
     "guides/what-is-a2a": 16,
     news: 16,

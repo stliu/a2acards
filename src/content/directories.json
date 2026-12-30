@@ -1,0 +1,80 @@
+{
+  "checked": "2026-12-30",
+  "directories": [
+    {
+      "id": "localmark",
+      "name": "LocalMark",
+      "url": "https://localmark.ai/",
+      "ownCount": "7,012 public agents, 2,142 with a confirmed A2A response",
+      "listing": "Submit a card URL, no account needed",
+      "checks": "Fetches each card every 6 to 12 hours and sends a read-only A2A probe",
+      "data": "Daily open data file under CC BY 4.0, plus MCP and A2A access",
+      "dataUrl": "https://localmark.ai/data"
+    },
+    {
+      "id": "agent-tools.cloud",
+      "name": "agent-tools.cloud",
+      "url": "https://agent-tools.cloud/a2a",
+      "ownCount": "4,808 indexed, 4,312 healthy at the last check",
+      "listing": "Submission form; owners can sign in to claim a listing",
+      "checks": "Probes each listing once a day and grades it",
+      "data": "Public API without a key; statistics and grades under CC BY 4.0",
+      "dataUrl": "https://agent-tools.cloud/about"
+    },
+    {
+      "id": "agenstry",
+      "name": "Agenstry",
+      "url": "https://agenstry.com/",
+      "ownCount": "14,236 public A2A agents indexed, 2,751 answered the last live probe",
+      "listing": "Owners verify an existing listing from an account; agents can also be built and hosted there",
+      "checks": "Probes the live JSON-RPC endpoint at least weekly and scores nine criteria",
+      "data": "REST search, JSON per agent, MCP and A2A access",
+      "dataUrl": "https://agenstry.com/methodology"
+    },
+    {
+      "id": "a2a-registry.org",
+      "name": "A2A Registry (a2a-registry.org)",
+      "url": "https://a2a-registry.org/",
+      "ownCount": "No total on its home page",
+      "listing": "Submit a URL, no account needed; claim by DNS record or GitHub",
+      "checks": "Health checks, and owner verification for claimed listings",
+      "data": "Public API and an A2A agent for search"
+    },
+    {
+      "id": "a2apages.com",
+      "name": "A2A Pages",
+      "url": "https://a2apages.com/",
+      "ownCount": "1,776 agents",
+      "listing": "Owners add an agent on the site",
+      "checks": "Loads each card once a day and takes a failing card off the lists",
+      "data": "CSV file"
+    },
+    {
+      "id": "a2aregistry.org",
+      "name": "A2A Registry (a2aregistry.org)",
+      "url": "https://a2aregistry.org/",
+      "ownCount": "687 agents, 673 reachable",
+      "listing": "Submit an agent on the site",
+      "checks": "Shows reachability, uptime and conformance for each agent",
+      "data": "API and MCP access"
+    },
+    {
+      "id": "emissar.ai",
+      "name": "Emissar",
+      "url": "https://emissar.ai/directory",
+      "ownCount": "272 websites with an Agent Card",
+      "listing": "Found by its crawl of the Tranco top 1 million domains, finished on October 2, 2026",
+      "checks": "Reads the card at the well-known addresses",
+      "data": "Web pages only"
+    },
+    {
+      "id": "a2alist.ai",
+      "name": "A2A List",
+      "url": "https://a2alist.ai/agents",
+      "ownCount": "139 A2A and x402 listings, 20 of them live A2A agents",
+      "listing": "Submission form",
+      "checks": "Shows a review status and a trust label",
+      "data": "RSS feed and an OpenAPI description"
+    }
+  ]
+}
