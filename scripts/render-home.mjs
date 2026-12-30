@@ -1,5 +1,6 @@
 import { CORE_PROTOCOL_BINDINGS } from "../src/lib/a2a-validator.js";
 import { safeDisplayText } from "../src/lib/publisher-data.js";
+import { SITE_DESCRIPTION, SITE_FAQ } from "../src/lib/site-identity.js";
 
 export const CATEGORY_SLUGS = {
   "Coding & Dev": "coding-dev",
@@ -113,7 +114,23 @@ function renderLearnGuides(guides) {
     .join("");
 }
 
-export function renderHome(template, { total = 0, stats = {}, entries = [], articles = [], guides = [] }) {
+/** The headline. `claim` comes from largestClaim() in directories-page.mjs and is null when it doesn't hold. */
+function renderHeadline(claim) {
+  if (!claim) return '<h1 id="home-title">The live index of the A2A agent network.</h1>';
+  const day = new Date(claim.readAt).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" });
+  return `<h1 id="home-title">The largest directory of readable A2A Agent Cards.</h1>
+      <p class="home-claim"><strong>${countFormat.format(claim.readable)}</strong> cards that load. The next largest, ${escapeHtml(claim.nextName)}, has ${countFormat.format(claim.nextReadable)}. Counted on ${day} from the public data of the ${claim.others} other directories we could read. <a href="/stats/directories/">How we counted</a></p>`;
+}
+
+const FAQ_LINK = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+
+function renderFaq() {
+  return SITE_FAQ.map(
+    ([question, answer]) => `<div><dt>${escapeHtml(question)}</dt><dd>${escapeHtml(answer).replace(FAQ_LINK, '<a href="$2">$1</a>')}</dd></div>`
+  ).join("");
+}
+
+export function renderHome(template, { total = 0, stats = {}, entries = [], articles = [], guides = [], claim = null }) {
   const values = {
     card_count: countFormat.format(total),
     v1_count: countFormat.format(stats.v1Compliant ?? 0),
@@ -125,6 +142,9 @@ export function renderHome(template, { total = 0, stats = {}, entries = [], arti
     agent_rows: renderAgentRows(entries),
     latest_news: renderLatestNews(articles),
     learn_guides: renderLearnGuides(guides),
+    headline: renderHeadline(claim),
+    site_description: escapeHtml(SITE_DESCRIPTION),
+    site_faq: renderFaq(),
   };
 
   return template.replace(/\{\{([a-z0-9_]+)\}\}/g, (token, key) =>

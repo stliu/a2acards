@@ -1,8 +1,10 @@
 # a2acards.com
 
-A daily-crawled directory and browser-based validator for Agent2Agent (A2A) Agent Cards. Browse agents by category, protocol binding, and capabilities, or validate an A2A v1.0 card and get migration hints for v0.3. See the [A2A specification](https://a2a-protocol.org/latest/specification/).
+a2acards.com is an open directory of public A2A (Agent2Agent) agents. It reads their Agent Cards every day, checks them against the A2A v1.0 schema, and publishes the results as free data.
 
-[Browse the directory](https://a2acards.com/directory/) · [Validate a card](https://a2acards.com/validator/) · [View crawl stats](https://a2acards.com/stats/) · [Read the monthly reports](https://a2acards.com/reports/) · [Request a listing](https://a2acards.com/submit/)
+Browse agents by category, protocol binding, and capabilities, or validate an A2A v1.0 card and get migration hints for v0.3. The site is independent: it is not run by the A2A project or the Linux Foundation. See the [A2A specification](https://a2a-protocol.org/latest/specification/).
+
+[Browse the directory](https://a2acards.com/directory/) · [Validate a card](https://a2acards.com/validator/) · [A2A statistics](https://a2acards.com/stats/) · [Directories compared](https://a2acards.com/stats/directories/) · [Read the monthly reports](https://a2acards.com/reports/) · [Request a listing](https://a2acards.com/submit/)
 
 ## Submit an Agent Card
 
@@ -55,6 +57,7 @@ For a crawled listing, update the hosted JSON and the next successful crawl can 
 | Lightweight catalog with card metadata and crawl telemetry | [`/registry/summary.json`](https://a2acards.com/registry/summary.json) |
 | Full catalog with embedded Agent Cards | [`/registry/index.json`](https://a2acards.com/registry/index.json) |
 | Individual registry entry | `/registry/cards/<slug>.json` |
+| Daily A2A statistics, also as [CSV](https://a2acards.com/stats/latest.csv) | [`/stats/latest.json`](https://a2acards.com/stats/latest.json) |
 | Registry's own Agent Card | [`/.well-known/agent-card.json`](https://a2acards.com/.well-known/agent-card.json) |
 | AI Catalog (0.9 draft) with the site's own agent | [`/.well-known/ai-catalog.json`](https://a2acards.com/.well-known/ai-catalog.json) |
 | Agent guide | [`/llms.txt`](https://a2acards.com/llms.txt) |

@@ -25,7 +25,22 @@ export function loadDirectoryComparison() {
     .filter(({ id }) => byId.has(id))
     .map((directory) => ({ ...directory, ...pick(byId.get(directory.id)), onlyHere: measured.overlap.onlyIn[directory.id] ?? 0 }))
     .sort((a, b) => b.readable - a.readable);
-  return { readAt: measured.readAt, checked: about.checked, note: about.note, overlap: measured.overlap, directories };
+  const own = { listed: measured.total, readable: measured.ownReadable, onlyHere: measured.total - measured.overlap.agents };
+  return { own, readAt: measured.readAt, checked: about.checked, note: about.note, overlap: measured.overlap, directories };
+}
+
+const CLAIM_MAX_AGE_DAYS = 30;
+
+/**
+ * The "largest directory" statement on the homepage, or null when it doesn't hold: another
+ * directory has as many readable cards, our list shrank since, or the comparison is too old.
+ * @param {number} readableNow cards that loaded on our latest crawl
+ */
+export function largestClaim({ own, directories, readAt }, readableNow, crawledAt) {
+  const [next] = directories;
+  const ageDays = (Date.parse(crawledAt) - Date.parse(readAt)) / 86_400_000;
+  if (!next || !(own.readable > next.readable) || !(readableNow > next.readable) || !(ageDays <= CLAIM_MAX_AGE_DAYS)) return null;
+  return { readable: own.readable, nextName: next.name, nextReadable: next.readable, others: directories.length, readAt };
 }
 
 const pick = ({ lists, loads, ours }) => ({ listed: lists, readable: loads, shared: ours });
@@ -41,8 +56,8 @@ export function directoriesDescription(comparison) {
   return `${count} public A2A agent directories compared on ${longDay(comparison.readAt)}: size, dead cards, how to get listed, data access and overlap. ${onlyShare} of ${n(agents)} agents are in only one of them.`;
 }
 
-export function renderDirectoriesContent(comparison, siteTotal) {
-  const { overlap, directories } = comparison;
+export function renderDirectoriesContent(comparison) {
+  const { own, overlap, directories } = comparison;
   const { count, agents, only, onlyShare, most, mostShare } = overlapFigures(comparison);
   const measuredOn = `<time datetime="${esc(comparison.readAt)}">${longDay(comparison.readAt)}</time>`;
   const link = ({ name, url }) => `<a class="${LINK}" href="${esc(url)}">${esc(name)}</a>`;
@@ -50,7 +65,9 @@ export function renderDirectoriesContent(comparison, siteTotal) {
         <h2 id="${id}" class="text-xl font-semibold text-[#111418]">${title}</h2>
         ${body}
       </section>`;
-  const [top, ...others] = directories;
+  const ownRow = { ...own, name: "a2acards.com", url: "/directory/", ownCount: "This site" };
+  const ranked = [...directories, ownRow].sort((a, b) => b.readable - a.readable);
+  const [top, ...others] = ranked;
   const runnersUp = others.slice(0, 2).map((row) => `${link(row)} (${n(row.readable)})`).join(" and ");
   const p = (html) => `<p class="text-sm leading-relaxed text-[#4F5866]">${html}</p>`;
 
@@ -59,13 +76,13 @@ export function renderDirectoriesContent(comparison, siteTotal) {
       <header class="space-y-3 border-b border-[#E2E6EC] pb-6">
         <h1 class="text-3xl font-semibold leading-tight text-[#111418]">A2A agent directories compared</h1>
         <p class="text-base leading-relaxed text-[#4F5866]">There is no single list of A2A agents. We read ${count} public directories on ${measuredOn}. Of the ${n(agents)} agents that they and we list, <strong>${n(only)} (${onlyShare}) are in only one of the ${count}</strong>. The widest one, ${link(most)}, has ${mostShare} of them.</p>
-        <p class="text-[13px] leading-relaxed text-[#6B7482]">We run a2acards.com, which is a directory too, so read this as a comparison by a participant. We add agents that the others list, which is why our own list of ${n(siteTotal)} is not ranked here.</p>
+        <p class="text-[13px] leading-relaxed text-[#6B7482]">We run a2acards.com, which is one of the directories in the table, so read this as a comparison by a participant. Our list is long partly because we add agents that the others list.</p>
       </header>
-      ${section("size", "Which A2A directory lists the most agents?", `${p(`Of the directories we could read, ${link(top)} has the most cards that load: ${n(top.readable)} on ${longDay(comparison.readAt)}.${runnersUp ? ` Next come ${runnersUp}.` : ""} ${esc(comparison.note ?? "")}`)}
-        ${p(`We counted the first three number columns from each directory's public data. "Card can be read" means that the Agent Card behind the entry loaded, or that we had read it before. It does not mean that the agent answers.`)}
+      ${section("size", "Which A2A directory lists the most agents?", `${p(`Of the directories whose public data we could read, ${link(top)} has the most cards that load: ${n(top.readable)} on ${longDay(comparison.readAt)}.${runnersUp ? ` Next come ${runnersUp}.` : ""} ${esc(comparison.note ?? "")}`)}
+        ${p(`We counted the first three number columns from each directory's public data. "Card can be read" means that the Agent Card behind the entry loaded, or that we had read it before. For our own list it means that the card loaded on that day's crawl. It does not mean that the agent answers. "Only in this one" leaves our own list aside.`)}
         ${table(
           ["Directory", "Card URLs", "Card can be read", "Only in this one", "Its own count"],
-          directories.map((row) => [link(row), n(row.listed), `${n(row.readable)} (${percent(row.readable, row.listed)})`, n(row.onlyHere), esc(row.ownCount)]),
+          ranked.map((row) => [link(row), n(row.listed), `${n(row.readable)} (${percent(row.readable, row.listed)})`, n(row.onlyHere), esc(row.ownCount)]),
           { numeric: [1, 2, 3] }
         )}
         ${p(`The last column is what the directory said on its own pages on ${longDay(comparison.checked)}. The counts differ because each site counts something else: every entry ever found, cards that load, or agents that answer a call.`)}`)}
@@ -88,6 +105,7 @@ export function renderDirectoriesContent(comparison, siteTotal) {
         </ul>`)}
       ${section("method", "Method and limits", `<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
           <li>We take only the card URLs from a directory and match them by host and path. One agent under two URLs counts twice in "Card URLs".</li>
+          <li>"Card can be read" is generous to the other directories: it includes copies, samples and entries that turned out to be something else than an A2A card. Our own list has gone through those checks.</li>
           <li>We leave MCP servers and other entries without an A2A card out where a directory marks them.</li>
           <li>The measured figures change with each discovery round. Give the date when you quote them.</li>
           <li>Something wrong or missing? <a class="${LINK}" href="https://github.com/stliu/a2acards/issues">Tell us on GitHub</a> and we will correct it.</li>
@@ -102,10 +120,11 @@ export function directoriesCitation(comparison) {
   return `A2A Cards, "A2A agent directories compared", ${longDay(comparison.readAt)}: ${n(only)} of ${n(agents)} A2A agents (${onlyShare}) are in only one of ${count} public directories. https://a2acards.com${DIRECTORIES_PATH}`;
 }
 
-export function directoriesJson({ readAt, overlap, directories }) {
+export function directoriesJson({ own, readAt, overlap, directories }) {
   return {
     schemaVersion: 1,
     readAt,
+    a2acards: { cardUrls: own.listed, cardCanBeRead: own.readable, notInTheOthers: own.onlyHere },
     overlap,
     directories: directories.map(({ name, url, listed, readable, shared, onlyHere }) => ({ name, url, cardUrls: listed, cardCanBeRead: readable, alsoOnA2ACards: shared, onlyInThisOne: onlyHere })),
   };

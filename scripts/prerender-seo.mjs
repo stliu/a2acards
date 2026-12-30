@@ -11,13 +11,14 @@ import { cardFacts, cardJsonLd, cardMeta, cardSummarySentences } from "./card-se
 import { renderUptimeSection } from "./uptime-html.mjs";
 import { INDEXNOW_KEY, SITE_ORIGIN, writeSeoIndex } from "./seo-index.mjs";
 import { SITE_FOOTER_LINKS, SITE_NAV } from "../src/lib/site-nav.js";
+import { SITE_DESCRIPTION } from "../src/lib/site-identity.js";
 import { INTER_LATIN_URL } from "../src/lib/site-fonts.js";
 import { createPageStyles, inlineStyles } from "./inline-css.mjs";
 import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 import { renderHome } from "./render-home.mjs";
 import { renderStatsContent, statsAnswersJson, statsDescription } from "./stats-report.mjs";
 import { factsCsv, summarizeFacts } from "./ecosystem-facts.mjs";
-import { DIRECTORIES_PATH, directoriesDescription, directoriesJson, loadDirectoryComparison, renderDirectoriesContent } from "./directories-page.mjs";
+import { DIRECTORIES_PATH, directoriesDescription, directoriesJson, largestClaim, loadDirectoryComparison, renderDirectoriesContent } from "./directories-page.mjs";
 import { readListingHistory } from "./listing-history.mjs";
 import {
   renderCardMarkdown,
@@ -1043,7 +1044,7 @@ function renderDirectoriesPage(fullIndex, comparison, cssHref) {
         },
       ],
     },
-    bodyHtml: renderPageLayout(fullIndex.total, "stats", `<main class="w-full flex-1 px-4 py-8 sm:px-6">${renderDirectoriesContent(comparison, fullIndex.total)}</main>`),
+    bodyHtml: renderPageLayout(fullIndex.total, "stats", `<main class="w-full flex-1 px-4 py-8 sm:px-6">${renderDirectoriesContent(comparison)}</main>`),
   });
 }
 
@@ -1133,17 +1134,22 @@ async function main() {
     appHtml: renderApp("/submit/"),
   });
 
-  const homeDescription =
-    "A2A Cards is an open directory of public Agent2Agent (A2A) Agent Cards with a v1.0 validator, registry JSON, and a submission contract for your agent.";
+  const homeDescription = SITE_DESCRIPTION;
   // News: one Markdown file per article in src/content/news/ (see its README.md).
   const articles = loadArticles();
+  const comparison = loadDirectoryComparison();
   const homeTemplate = fs.readFileSync(path.join(rootDir, "src", "content", "home.html"), "utf8");
-  const homeHtml = renderHome(homeTemplate, { ...summaryIndex, articles, guides });
+  const homeHtml = renderHome(homeTemplate, {
+    ...summaryIndex,
+    articles,
+    guides,
+    claim: largestClaim(comparison, summaryIndex.stats.discovery.reachable, summaryIndex.stats.lastCrawledAt),
+  });
   const bingVerification = baseIndexHtml.match(/<meta name="msvalidate\.01"[^>]+>/)?.[0] ?? "";
   writeHtml(
     "index.html",
     renderStaticShell({
-      title: "A2A Cards: A2A Agent Card Directory and Validator | a2acards.com",
+      title: "A2A Agent Directory and Agent Card Validator | a2acards.com",
       description: homeDescription,
       canonicalUrl: `${SITE_ORIGIN}/`,
       cssHref,
@@ -1166,6 +1172,7 @@ async function main() {
             name: "A2A Cards",
             alternateName: "a2acards.com",
             url: `${SITE_ORIGIN}/`,
+            description: homeDescription,
             logo: { "@type": "ImageObject", url: LOGO_URL, width: 512, height: 512 },
             sameAs: ["https://github.com/stliu/a2acards"],
           },
@@ -1184,7 +1191,6 @@ async function main() {
     history: readListingHistory(path.join(rootDir, "registry", "crawled")),
     crawledAt: fullIndex.stats.lastCrawledAt,
   });
-  const comparison = loadDirectoryComparison();
   writePage("stats", renderStatsPage(fullIndex, facts, comparison, cssHref));
   writePage(DIRECTORIES_PATH, renderDirectoriesPage(fullIndex, comparison, cssHref));
   sitemapUrls.push(`${SITE_ORIGIN}${DIRECTORIES_PATH}`);
@@ -1421,7 +1427,7 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
   // 8. Write llms.txt for machine discovery and submissions
   const llmsTxt = `# a2acards.com
 
-> Public directory and validator for Agent2Agent (A2A) Agent Cards. Use the registry to find public cards and discover their declared skills, transport bindings, and authentication requirements.
+> ${SITE_DESCRIPTION} Use the registry to find public cards and discover their declared skills, transport bindings, and authentication requirements.
 
 ## Discover agents
 
