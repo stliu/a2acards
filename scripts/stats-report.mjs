@@ -170,7 +170,7 @@ const share = (part, whole) => (whole ? `${((part / whole) * 100).toFixed(1)}%` 
 const LINK = "font-medium text-[#0A7C59] hover:underline";
 
 /** The day the directory grew from one feed and submissions to what eight directories list. */
-const IMPORT_DAY = "2026-12-28";
+export const IMPORT_DAY = "2026-12-28";
 
 export function statsDescription(facts) {
   return `How many A2A agents are there? ${n(facts.cards)} public Agent Cards from ${n(facts.websites)} websites on ${longDay(facts.crawledAt)}, ${share(facts.schema.passV1, facts.cards)} valid for A2A v1.0. Version, authentication, x402, binding and error figures, updated daily.`;

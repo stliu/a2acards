@@ -1,6 +1,7 @@
 import { CATEGORY_SLUGS, escapeHtml as esc } from "./render-home.mjs";
 import { getValidatorRule, validatorRulePath } from "../src/lib/validator-rules.js";
 import { ruleSeverity } from "./ecosystem-report.mjs";
+import { IMPORT_DAY, statsAnswersJson } from "./stats-report.mjs";
 
 // Turns a committed report (src/content/reports/<id>.json) into its page,
 // its Markdown copy and its entry on /reports/. All wording is filled in from
@@ -87,6 +88,11 @@ export function keyFindings(report) {
   findings.push([
     `The directory indexed ${n(end.total)} Agent Cards on ${day(report.period.to)}, ${movement(end.total, start.total)} on ${startDay}. ${n(changes.added)} cards were added and ${n(changes.removed)} dropped out of the index.`,
   ]);
+  if (report.comparison.crawledAt.slice(0, 10) < IMPORT_DAY && report.period.to.slice(0, 10) >= IMPORT_DAY) {
+    findings.push([
+      `On ${day(IMPORT_DAY)} the directory grew from about 400 to about 7,000 cards, when it took in agents that other public directories list, v0.3 cards and cards with errors included. Changes across that day show a wider sample, not growth of the A2A ecosystem.`,
+    ]);
+  }
   findings.push([
     `${n(end.v1Pass)} cards (${percent(end.v1Pass, end.total)}) pass the `,
     { text: "A2A v1.0 schema check", href: "/validator/" },
@@ -450,6 +456,9 @@ export function renderReportContent(report, { origin, knownSlugs = new Set(), ne
     </dl>
 
     ${section("findings", "Key findings", findings)}
+    ${report.facts ? section("answers", "Questions and answers", `<dl class="space-y-4">
+      ${statsAnswersJson(report.facts).map(({ question, answer }) => `<div><dt class="text-[15px] font-semibold text-[#111418]">${esc(question)}</dt><dd class="mt-1 text-[14px] leading-relaxed text-[#4F5866]">${esc(answer)}</dd></div>`).join("\n      ")}
+    </dl>`) : ""}
     ${section("daily", "Daily crawl results", `${renderSeriesChart(report.series)}
       <details class="rounded-lg border border-[#E2E6EC] bg-white p-3">
         <summary class="cursor-pointer text-[13px] font-medium text-[#111418]">Table of daily figures</summary>
@@ -490,7 +499,11 @@ Source: ${origin}${reportPath(report)} · Data: ${origin}/reports/${report.id}.j
 
 ${keyFindings(report).map((parts) => `- ${partsMarkdown(origin, parts)}`).join("\n")}
 
-## Daily crawl results
+${report.facts ? `## Questions and answers
+
+${statsAnswersJson(report.facts).map(({ question, answer }) => `**${question}** ${answer}`).join("\n\n")}
+
+` : ""}## Daily crawl results
 
 ${mdTable(
   ["Crawl (UTC)", "Indexed", "Reachable", "Unreachable", "Pass v1.0"],
