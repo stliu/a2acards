@@ -54,7 +54,7 @@
       "description": "How A2A agent discovery works: the well-known URI, Google Cloud and AWS agent registries that store Agent Cards, public directories, and how to get listed.",
       "keywords": ["A2A agent registry", "A2A agent discovery", "agent registry"],
       "datePublished": "2026-12-23",
-      "dateModified": "2026-12-28"
+      "dateModified": "2026-12-30"
     },
     {
       "slug": "a2a-agent-card",
