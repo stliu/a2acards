@@ -6,7 +6,7 @@ import { addUrls } from "../scripts/discovery/apply.mjs";
 import { MANY_FROM_ONE_OPERATOR, classify, makeSkipTest, operatorOf } from "../scripts/discovery/classify.mjs";
 import { DIRECTORIES, readDirectories, robotsAllows } from "../scripts/discovery/directories.mjs";
 import { probeAll, probeCard } from "../scripts/discovery/probe.mjs";
-import { compareDirectories, mergeDirectories, renderSummary } from "../scripts/discovery/run.mjs";
+import { compareDirectories, mergeDirectories, renderSummary, summarizeOverlap } from "../scripts/discovery/run.mjs";
 import { canonicalKey, isSafePublicHttpsUrl } from "../scripts/registry-sources.mjs";
 
 const card = (name, url, extra = {}) => ({
@@ -211,12 +211,14 @@ test("compares directories on the cards that can be read", () => {
     { name: "small", urls: [cardUrl("www.ours.dev")] },
   ]);
   assert.equal(cards.size, 4);
-  const rows = compareDirectories({
+  const state = {
     cards,
     listedKeys: new Set([canonicalKey(cardUrl("ours.dev"))]),
     probes: [{ url: cardUrl("new.dev"), readable: true }, { url: cardUrl("down.dev"), readable: false }],
     isSkipped: (url) => url.includes("judged"),
-  });
+  };
+  assert.deepEqual(summarizeOverlap(state), { cardUrls: 4, agents: 1, byDirectoryCount: { 2: 1 }, onlyIn: {} });
+  const rows = compareDirectories(state);
   assert.deepEqual(rows, [{ name: "big", lists: 4, loads: 3, ours: 1 }, { name: "small", lists: 1, loads: 1, ours: 1 }]);
 });
 

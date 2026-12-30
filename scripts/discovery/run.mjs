@@ -36,6 +36,24 @@ export function mergeDirectories(directories) {
 }
 
 /**
+ * How many of the agents we list are in one other directory, in two, and so on. Counting only
+ * agents we list keeps dead cards, copies, samples and spam out of the figure. We are not counted
+ * as a directory here, because we add what the others list. Shown on /stats/directories/.
+ */
+export function summarizeOverlap({ cards, listedKeys }) {
+  const byDirectoryCount = {};
+  const onlyIn = {};
+  let agents = 0;
+  for (const [key, { directories }] of cards) {
+    if (!listedKeys.has(key)) continue;
+    agents += 1;
+    byDirectoryCount[directories.length] = (byDirectoryCount[directories.length] ?? 0) + 1;
+    if (directories.length === 1) onlyIn[directories[0]] = (onlyIn[directories[0]] ?? 0) + 1;
+  }
+  return { cardUrls: cards.size, agents, byDirectoryCount, onlyIn };
+}
+
+/**
  * How much of each directory we list. `loads` counts cards that could be read: the ones we
  * list, the ones read in this run, and the ones judged in an earlier run.
  */
@@ -107,13 +125,14 @@ async function main() {
   const probes = await probeAll(fresh);
   const results = classify({ probes, listed, isSkipped }).map((result) => ({ ...result, directories: cards.get(canonicalKey(result.url)).directories }));
   const comparison = compareDirectories({ cards, listedKeys, probes, isSkipped });
+  const overlap = summarizeOverlap({ cards, listedKeys });
 
   fs.mkdirSync(outDir, { recursive: true });
   const write = (name, text) => fs.writeFileSync(path.join(outDir, name), text, "utf8");
   for (const action of ["add", "review", "leave"]) {
     write(`${action}.json`, `[\n${results.filter((result) => result.action === action).map(({ action: _, ...rest }) => JSON.stringify(rest)).join(",\n")}\n]\n`);
   }
-  write("comparison.json", `${JSON.stringify({ total: listed.length, directories: directories.map(({ name, urls, problem }) => ({ name, urls: urls.length, problem })), comparison }, null, 2)}\n`);
+  write("comparison.json", `${JSON.stringify({ readAt: new Date().toISOString(), total: listed.length, directories: directories.map(({ name, urls, problem }) => ({ name, urls: urls.length, problem })), comparison, overlap }, null, 2)}\n`);
   const summary = renderSummary({ total: listed.length, directories, comparison, results });
   write("summary.md", summary);
   console.log(summary);

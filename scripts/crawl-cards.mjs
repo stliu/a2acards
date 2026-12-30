@@ -8,6 +8,7 @@ import {
   validateAgentCard,
 } from "../src/lib/a2a-validator.js";
 import { readCrawl, writeCrawl } from "./crawl-store.mjs";
+import { HISTORY_FILE, readListingHistory, recordListings, serializeListingHistory } from "./listing-history.mjs";
 import { fetchJsonWithLimit } from "./fetch-public-json.mjs";
 import { canonicalKey, isSafePublicHttpsUrl, loadDiscovered, loadRegistrySources } from "./registry-sources.mjs";
 import { normalizeHistory, recordCrawl, serializeHistory, utcDay } from "../src/lib/uptime.js";
@@ -354,6 +355,10 @@ async function main() {
     ])
   );
   fs.writeFileSync(uptimePath, serializeHistory(uptime), "utf8");
+
+  // When each listing came, first passed v1.0 and left, for /stats/. Rows stay after a listing leaves.
+  const listingHistory = recordListings(readListingHistory(crawledDir), todayDate, nextEntries);
+  fs.writeFileSync(path.join(crawledDir, HISTORY_FILE), serializeListingHistory(listingHistory), "utf8");
 
   const stats = {
     lastCrawledAt: payload.lastCrawledAt,

@@ -26,6 +26,7 @@ We take nothing but URLs from a directory, and we never call the agents. Names a
    | `add.json` | New cards without doubts |
    | `review.json` | Cards someone has to judge, with the `doubts` |
    | `leave.json` | Cards left out for a technical reason, with the `reason` |
+   | `comparison.json` | The size of each directory and how much they overlap, for [/stats/directories/](https://a2acards.com/stats/directories/) |
 
 4. **Read the summary first.** A directory under "Not read this time" refused, failed or changed its format. If it changed, fix its entry in `directories.mjs`.
 5. **Judge `review.json`.** Open the publisher's page if the card is not enough. Put the URLs you want to add into a JSON list, `["https://…"]`. Put the others into `skip.json` (`urls`, or `hosts` when every card of a host stays out), so that they don't come back. Leave out spam, agents that have closed, adult content, sample and preview deployments, and copies. Two cards with the same endpoint are one agent, so the second one stays out. A card in the v0.3 format or with schema errors is fine: the site labels it.
@@ -34,6 +35,7 @@ We take nothing but URLs from a directory, and we never call the agents. Names a
 
    ```bash
    node scripts/discovery/apply.mjs /tmp/discovery/add.json --limit 1200
+   cp /tmp/discovery/comparison.json registry/directory-comparison.json
    npm run validate:cards && npm test
    ```
 
@@ -50,6 +52,8 @@ We take nothing but URLs from a directory, and we never call the agents. Names a
    ```
 
    If something broke, revert the pull request. For the next batch, go back to step 7 with the same file.
+
+The copied `comparison.json` updates the public page that compares the directories. Skip the copy when a directory could not be read this time, or the page would show a wrong overlap. What the page says about each directory in words is in `src/content/directories.json`, with the day someone last read that directory's own pages.
 
 ## Directories
 
