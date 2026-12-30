@@ -18,13 +18,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: discover-${{ inputs.task }}
+  group: discover-arm-${{ inputs.task }}
   cancel-in-progress: false
 
 jobs:
   discover:
     if: inputs.task == 'discover'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     permissions:
       contents: write # only for the discovery-output branch
@@ -54,7 +54,7 @@ jobs:
 
   check-live:
     if: inputs.task == 'check-live'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
