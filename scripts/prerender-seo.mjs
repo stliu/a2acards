@@ -15,7 +15,10 @@ import { INTER_LATIN_URL } from "../src/lib/site-fonts.js";
 import { createPageStyles, inlineStyles } from "./inline-css.mjs";
 import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 import { renderHome } from "./render-home.mjs";
-import { renderStatsContent } from "./stats-report.mjs";
+import { renderStatsContent, statsAnswersJson, statsDescription } from "./stats-report.mjs";
+import { factsCsv, summarizeFacts } from "./ecosystem-facts.mjs";
+import { DIRECTORIES_PATH, directoriesDescription, directoriesJson, loadDirectoryComparison, renderDirectoriesContent } from "./directories-page.mjs";
+import { readListingHistory } from "./listing-history.mjs";
 import {
   renderCardMarkdown,
   renderCategoryMarkdown,
@@ -968,35 +971,79 @@ function renderCategoryPage(category, catSlug, items, totalCards, cssHref, page 
   return renderStaticShell({ title, description, canonicalUrl, cssHref, headHtml, bodyHtml });
 }
 
-function renderStatsPage(fullIndex, cssHref) {
-  const description = "Dated results from the public Agent Card registry, with measured discovery URL reachability, v1.0 schema checks and declared protocol bindings.";
+const datasetCreator = { "@type": "Organization", "@id": `${SITE_ORIGIN}/#organization`, name: "A2A Cards", url: `${SITE_ORIGIN}/` };
+
+function renderStatsPage(fullIndex, facts, comparison, cssHref) {
+  const description = statsDescription(facts);
   return renderStaticShell({
-    title: "A2A Agent Card Discovery and Adoption Report | a2acards.com",
+    title: "A2A Statistics: How Many A2A Agents Are There? Updated Daily | a2acards.com",
     description,
     canonicalUrl: `${SITE_ORIGIN}/stats/`,
     cssHref,
+    headHtml: `<link rel="alternate" type="application/json" href="/stats/latest.json" title="These figures as JSON" />`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "Dataset",
       "@id": `${SITE_ORIGIN}/stats/#dataset`,
-      name: "A2A Agent Card Ecosystem Report",
+      name: "A2A statistics: public A2A Agent Cards",
       description,
       url: `${SITE_ORIGIN}/stats/`,
-      keywords: ["A2A", "Agent2Agent", "Agent Card", "AI agents", "interoperability"],
+      keywords: ["A2A", "Agent2Agent", "Agent Card", "AI agents", "A2A statistics", "x402"],
       isAccessibleForFree: true,
-      creator: { "@type": "Organization", name: "A2A Cards", url: `${SITE_ORIGIN}/` },
+      dateModified: facts.crawledAt.slice(0, 10),
+      temporalCoverage: `2026-11-24/${facts.crawledAt.slice(0, 10)}`,
+      creator: datasetCreator,
       variableMeasured: [
-        "Indexed Agent Cards",
-        "A2A v1.0 validator passes",
-        "Reachable discovery URLs",
+        "Public Agent Cards",
+        "A2A v1.0 schema result",
+        "Declared authentication",
+        "Mentions of x402 and AP2",
         "Declared protocol bindings",
+        "Discovery URL reachability",
       ],
       distribution: [
+        { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_ORIGIN}/stats/latest.json` },
+        { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_ORIGIN}/stats/latest.csv` },
         { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_ORIGIN}/registry/summary.json` },
         { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_ORIGIN}/registry/index.json` },
       ],
     },
-    bodyHtml: renderPageLayout(fullIndex.total, "stats", renderStatsContent(fullIndex)),
+    bodyHtml: renderPageLayout(fullIndex.total, "stats", renderStatsContent(fullIndex, facts, comparison)),
+  });
+}
+
+function renderDirectoriesPage(fullIndex, comparison, cssHref) {
+  const canonicalUrl = `${SITE_ORIGIN}${DIRECTORIES_PATH}`;
+  const description = directoriesDescription(comparison);
+  return renderStaticShell({
+    title: `A2A Agent Directories Compared (${new Date(comparison.readAt).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long" })}) | a2acards.com`,
+    description,
+    canonicalUrl,
+    cssHref,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Dataset",
+          "@id": `${canonicalUrl}#dataset`,
+          name: "A2A agent directories compared",
+          description,
+          url: canonicalUrl,
+          isAccessibleForFree: true,
+          dateModified: comparison.readAt.slice(0, 10),
+          creator: datasetCreator,
+          distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_ORIGIN}/stats/directories.json` }],
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "A2A statistics", item: `${SITE_ORIGIN}/stats/` },
+            { "@type": "ListItem", position: 2, name: "Directories compared", item: canonicalUrl },
+          ],
+        },
+      ],
+    },
+    bodyHtml: renderPageLayout(fullIndex.total, "stats", `<main class="w-full flex-1 px-4 py-8 sm:px-6">${renderDirectoriesContent(comparison, fullIndex.total)}</main>`),
   });
 }
 
@@ -1132,7 +1179,19 @@ async function main() {
     })
   );
 
-  writePage("stats", renderStatsPage(fullIndex, cssHref));
+  const facts = summarizeFacts({
+    entries: fullIndex.entries,
+    history: readListingHistory(path.join(rootDir, "registry", "crawled")),
+    crawledAt: fullIndex.stats.lastCrawledAt,
+  });
+  const comparison = loadDirectoryComparison();
+  writePage("stats", renderStatsPage(fullIndex, facts, comparison, cssHref));
+  writePage(DIRECTORIES_PATH, renderDirectoriesPage(fullIndex, comparison, cssHref));
+  sitemapUrls.push(`${SITE_ORIGIN}${DIRECTORIES_PATH}`);
+  const writeJson = (file, value) => fs.writeFileSync(path.join(distDir, "stats", file), JSON.stringify(value, null, 2) + "\n", "utf8");
+  writeJson("latest.json", { ...facts, answers: statsAnswersJson(facts, comparison) });
+  writeJson("directories.json", directoriesJson(comparison));
+  fs.writeFileSync(path.join(distDir, "stats", "latest.csv"), factsCsv(facts), "utf8");
 
   writePage("badge", renderStaticShell({
     title: "Agent Card Badge for Your README or Site | a2acards.com",
@@ -1393,7 +1452,8 @@ Check the registry and open submissions for the same discovery URL first. To sub
 - [Directory](${SITE_ORIGIN}/directory/): Browse and inspect public cards.
 - [A2A v1.0 Validator](${SITE_ORIGIN}/validator/): Browser schema validator and v0.3 migration diagnostics.
 - [Validation rules](${SITE_ORIGIN}/validator/rules/): What each validator error and warning means and how to fix it. Each issue's rule id maps to /validator/rules/{rule}/.
-- [Ecosystem Stats](${SITE_ORIGIN}/stats/): Observed discovery URL reachability, schema validation, and declared bindings.
+- [A2A statistics](${SITE_ORIGIN}/stats/): How many public A2A agents there are, and what share uses v1.0, declares authentication or mentions x402. Updated daily, also as [JSON](${SITE_ORIGIN}/stats/latest.json) and [CSV](${SITE_ORIGIN}/stats/latest.csv).
+- [A2A agent directories compared](${SITE_ORIGIN}${DIRECTORIES_PATH}): Size, overlap, checks and data access of the public A2A directories, with the date of the comparison.
 - [Ecosystem reports](${SITE_ORIGIN}/reports/): Monthly reports built from the daily crawls, each with its data as JSON.
 - [Learn A2A](${SITE_ORIGIN}/guides/): Technical guides to the A2A protocol, Agent Cards, transports, security, and SDKs.
 

@@ -1,0 +1,111 @@
+{
+  "readAt": "2026-12-30T19:50:19.677Z",
+  "total": 7231,
+  "directories": [
+    {
+      "name": "localmark",
+      "urls": 6941
+    },
+    {
+      "name": "agent-tools.cloud",
+      "urls": 4783
+    },
+    {
+      "name": "agenstry",
+      "urls": 4559
+    },
+    {
+      "name": "a2a-registry.org",
+      "urls": 2854
+    },
+    {
+      "name": "a2apages.com",
+      "urls": 1772
+    },
+    {
+      "name": "a2aregistry.org",
+      "urls": 686
+    },
+    {
+      "name": "emissar.ai",
+      "urls": 272
+    },
+    {
+      "name": "a2alist.ai",
+      "urls": 20
+    }
+  ],
+  "comparison": [
+    {
+      "name": "localmark",
+      "lists": 6940,
+      "loads": 6884,
+      "ours": 5428
+    },
+    {
+      "name": "agent-tools.cloud",
+      "lists": 4774,
+      "loads": 4327,
+      "ours": 4068
+    },
+    {
+      "name": "agenstry",
+      "lists": 4509,
+      "loads": 4303,
+      "ours": 3102
+    },
+    {
+      "name": "a2a-registry.org",
+      "lists": 2853,
+      "loads": 2524,
+      "ours": 1429
+    },
+    {
+      "name": "a2apages.com",
+      "lists": 1772,
+      "loads": 1754,
+      "ours": 1520
+    },
+    {
+      "name": "a2aregistry.org",
+      "lists": 686,
+      "loads": 680,
+      "ours": 623
+    },
+    {
+      "name": "emissar.ai",
+      "lists": 272,
+      "loads": 239,
+      "ours": 189
+    },
+    {
+      "name": "a2alist.ai",
+      "lists": 20,
+      "loads": 19,
+      "ours": 19
+    }
+  ],
+  "overlap": {
+    "cardUrls": 10735,
+    "agents": 7157,
+    "byDirectoryCount": {
+      "1": 2470,
+      "2": 2256,
+      "3": 1201,
+      "4": 556,
+      "5": 476,
+      "6": 197,
+      "7": 1
+    },
+    "onlyIn": {
+      "localmark": 1358,
+      "agent-tools.cloud": 221,
+      "agenstry": 663,
+      "a2a-registry.org": 15,
+      "a2apages.com": 70,
+      "a2aregistry.org": 6,
+      "emissar.ai": 134,
+      "a2alist.ai": 3
+    }
+  }
+}

@@ -232,7 +232,7 @@ export function renderSeriesChart(series) {
     </figure>`;
 }
 
-function table(headers, rows, { numeric = [] } = {}) {
+export function table(headers, rows, { numeric = [] } = {}) {
   const align = (index) => (numeric.includes(index) ? "text-right font-mono" : "");
   return `<div class="overflow-x-auto rounded-lg border border-[#E2E6EC] bg-white">
       <table class="w-full text-left text-[13px]">
