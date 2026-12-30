@@ -322,6 +322,23 @@
   color: var(--site-accent);
 }
 
+.home-faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px 40px;
+}
+
+.home-faq dt {
+  font-weight: 600;
+}
+
+.home-faq dd {
+  margin-top: 6px;
+  color: var(--site-text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
 .home-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

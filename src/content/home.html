@@ -3,7 +3,7 @@
     <div class="home-intro">
       <p class="home-eyebrow">Agent2Agent protocol · v1.0</p>
       <h1 id="home-title">The live index of the A2A agent network.</h1>
-      <p class="home-lede">Every public A2A Agent Card we can find, crawled daily and checked against the v1.0 schema, plus guides and news for building with the Agent2Agent protocol.</p>
+      <p class="home-lede">{{site_description}}</p>
       <pre class="home-terminal" aria-label="Query the registry from a terminal"><code><span class="home-prompt" aria-hidden="true">$</span> curl -s https://a2acards.com/registry/summary.json \
   | jq '.entries[] | select(.v1Valid) | .name'</code></pre>
       <div class="home-actions">
@@ -71,6 +71,11 @@
       <ol class="home-learn" role="list">{{learn_guides}}</ol>
     </section>
   </div>
+
+  <section class="home-section" aria-labelledby="home-faq">
+    <h2 id="home-faq">About a2acards.com</h2>
+    <dl class="home-faq">{{site_faq}}</dl>
+  </section>
 
   <section class="home-panel" aria-labelledby="home-for-agents">
     <div class="home-section-head">

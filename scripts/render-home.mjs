@@ -1,5 +1,6 @@
 import { CORE_PROTOCOL_BINDINGS } from "../src/lib/a2a-validator.js";
 import { safeDisplayText } from "../src/lib/publisher-data.js";
+import { SITE_DESCRIPTION, SITE_FAQ } from "../src/lib/site-identity.js";
 
 export const CATEGORY_SLUGS = {
   "Coding & Dev": "coding-dev",
@@ -113,6 +114,14 @@ function renderLearnGuides(guides) {
     .join("");
 }
 
+const FAQ_LINK = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+
+function renderFaq() {
+  return SITE_FAQ.map(
+    ([question, answer]) => `<div><dt>${escapeHtml(question)}</dt><dd>${escapeHtml(answer).replace(FAQ_LINK, '<a href="$2">$1</a>')}</dd></div>`
+  ).join("");
+}
+
 export function renderHome(template, { total = 0, stats = {}, entries = [], articles = [], guides = [] }) {
   const values = {
     card_count: countFormat.format(total),
@@ -125,6 +134,8 @@ export function renderHome(template, { total = 0, stats = {}, entries = [], arti
     agent_rows: renderAgentRows(entries),
     latest_news: renderLatestNews(articles),
     learn_guides: renderLearnGuides(guides),
+    site_description: escapeHtml(SITE_DESCRIPTION),
+    site_faq: renderFaq(),
   };
 
   return template.replace(/\{\{([a-z0-9_]+)\}\}/g, (token, key) =>

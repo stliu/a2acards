@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import { SITE_DESCRIPTION, SITE_FAQ } from "../src/lib/site-identity.js";
 import { pickFeaturedAgents, renderHome } from "../scripts/render-home.mjs";
 
 const template = fs.readFileSync(new URL("../src/content/home.html", import.meta.url), "utf8");
@@ -61,6 +62,16 @@ test("renderHome fills every token and escapes publisher text", () => {
   assert.match(html, /https:\/\/docshield\.a2acards\.com\/tool\//);
   assert.match(html, /https:\/\/safemethod\.a2acards\.com\/swms-templates\//);
   assert.doesNotMatch(html, /boxoutparge\.a2acards\.com/);
+});
+
+test("the site describes itself in the same words everywhere", () => {
+  const html = renderHome(template, { total: 0, stats: {}, entries: [] });
+  assert.ok(html.includes(SITE_DESCRIPTION));
+  assert.doesNotMatch(html, /\]\(/, "every FAQ link is rendered");
+  for (const [question] of SITE_FAQ) assert.ok(html.includes(`<dt>${question}</dt>`), question);
+  for (const file of ["../README.md", "../index.html"]) {
+    assert.ok(fs.readFileSync(new URL(file, import.meta.url), "utf8").includes(SITE_DESCRIPTION), file);
+  }
 });
 
 test("renderHome shows empty states without articles or agents", () => {
