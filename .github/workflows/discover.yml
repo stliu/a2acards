@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: discover-${{ inputs.task }}
+  group: sample-oar
   cancel-in-progress: false
 
 jobs:
@@ -27,30 +27,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
-      contents: write # only for the discovery-output branch
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Look in the other directories
-        run: node scripts/discovery/run.mjs "$RUNNER_TEMP/discovery"
-      - name: Show the summary
-        run: cat "$RUNNER_TEMP/discovery/summary.md" >> "$GITHUB_STEP_SUMMARY"
-      # One commit without history: every run replaces the last result.
-      - name: Publish the result on the discovery-output branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cd "$RUNNER_TEMP/discovery"
-          printf 'Result of run %s at commit %s. Never merge this branch.\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > README.md
-          git init -q -b discovery-output
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -qm "Discovery result of run $GITHUB_RUN_ID"
-          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
-            push -q --force "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" discovery-output
+        run: node scripts/discovery/sample-oar.mjs
 
   check-live:
     if: inputs.task == 'check-live'
