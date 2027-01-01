@@ -1,0 +1,3 @@
+[
+{"url":"https://zphc.com/.well-known/agent-card.json","finalUrl":"https://zphc.com/.well-known/agent-card.json","name":"CLUB ZPHC Public Discovery","state":"valid","description":"Public discovery card for the official CLUB ZPHC website, including canonical public pages, products, blog articles, educational tools, feeds, sitemaps and contact-routing information. It does not provide credential issuance, protected API access or automated contact-form submission.","doubts":["sensitive topic: \"counterfeit\""],"directories":["openagentrank.com sample"]}
+]
