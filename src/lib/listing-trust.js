@@ -73,6 +73,8 @@ export function buildListingTrust(entry) {
     a2aSchema: entry.mcpUrl ? "not_applicable" : entry.v1Valid === true ? "valid" : "invalid",
     // Control of the Agent Card only. See listing-claim.js.
     publisherClaim: entry.claimHost ? { status: "claimed", host: entry.claimHost } : { status: "not_claimed" },
+    // Requests we sent to the agent itself. See live-test.js.
+    ...(entry.liveTest ? { liveTest: entry.liveTest } : {}),
     endpointOwnership: "not_verified",
     endpointHosts: [...endpointHosts].sort(),
     reportUrl: reportListingUrl(entry.slug),

@@ -1,5 +1,5 @@
 import { Resolver } from "node:dns/promises";
-import { get } from "node:https";
+import { get, request as httpsRequest } from "node:https";
 import { BlockList, isIP } from "node:net";
 import { Transform, Writable } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -91,11 +91,12 @@ async function resolveAddresses(hostname, resolver, signal) {
   }
 }
 
-function getResponse(url, addresses, request, signal) {
+function getResponse(url, addresses, request, signal, { method, body, headers } = {}) {
   signal.throwIfAborted();
   return new Promise((resolve, reject) => {
     const { address, family } = addresses[0];
-    request(url, {
+    const sent = request(url, {
+      ...(method ? { method } : {}),
       agent: false,
       autoSelectFamily: true,
       rejectUnauthorized: true,
@@ -110,8 +111,11 @@ function getResponse(url, addresses, request, signal) {
         Accept: "application/json, text/plain;q=0.5",
         "Accept-Encoding": "gzip, deflate, br",
         "User-Agent": USER_AGENT,
+        ...headers,
       },
     }, resolve).once("error", reject);
+    // `https.get` ends the request by itself. `https.request` waits for end().
+    if (method) sent.end(body);
   });
 }
 
@@ -211,6 +215,68 @@ export async function fetchJsonWithLimit(rawUrl, maxBytes = MAX_BODY_BYTES, {
     }
   } catch (error) {
     return failure(0, signal.aborted ? signal.reason.message : error.message);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** True for a public HTTPS URL that a test may call: no credentials in it and no blocked port. */
+function callableUrl(rawUrl) {
+  const url = isSafePublicHttpsUrl(rawUrl);
+  if (!url || url.username || url.password || hasCredentialQuery(url)) return null;
+  if (url.port && BLOCKED_PORTS.has(Number(url.port))) return null;
+  url.hash = "";
+  return url;
+}
+
+/**
+ * Sends one request to an agent's endpoint for a live test (scripts/live-test.mjs), with the
+ * same address checks as the crawl. It never follows a redirect, and it reads the JSON body of
+ * an error response too, because that is where A2A puts its error codes.
+ *
+ * @returns {Promise<{ sent: boolean, httpStatus: number, latencyMs: number, json?: unknown,
+ *   contentType?: string, challenged?: boolean, error?: string }>}
+ *   `sent` is false when we refused to send the request. `httpStatus` is 0 without a response.
+ */
+export async function exchangeJson(rawUrl, { method = "GET", headers = {}, body, maxBytes = MAX_BODY_BYTES, timeoutMs = FETCH_TIMEOUT_MS } = {}, {
+  createResolver = () => new Resolver(),
+  request = httpsRequest,
+} = {}) {
+  const started = Date.now();
+  const url = callableUrl(rawUrl);
+  if (!url) return { sent: false, httpStatus: 0, latencyMs: 0, error: "unsafe_url" };
+  const controller = new AbortController();
+  const { signal } = controller;
+  const timer = setTimeout(() => controller.abort(new Error("Request timed out")), timeoutMs);
+  const elapsed = () => Date.now() - started;
+  try {
+    const addresses = await resolveAddresses(url.hostname, createResolver(), signal);
+    if (addresses.length === 0) return { sent: true, httpStatus: 0, latencyMs: elapsed(), error: "dns" };
+    if (!addresses.every(isPublicAddress)) return { sent: false, httpStatus: 0, latencyMs: elapsed(), error: "unsafe_url" };
+    const payload = body === undefined ? undefined : Buffer.from(JSON.stringify(body));
+    const response = await getResponse(url, addresses, request, signal, {
+      method,
+      body: payload,
+      headers: { ...headers, ...(payload ? { "Content-Type": "application/json", "Content-Length": payload.length } : {}) },
+    });
+    const result = {
+      sent: true,
+      httpStatus: response.statusCode,
+      latencyMs: elapsed(),
+      contentType: String(response.headers["content-type"] || "").split(";")[0].trim().toLowerCase(),
+      // Cloudflare marks the pages that ask a visitor to prove they are human.
+      challenged: Boolean(response.headers["cf-mitigated"]),
+    };
+    try {
+      return { ...result, json: await readJson(response, maxBytes, signal) };
+    } catch (error) {
+      if (signal.aborted) return { ...result, error: "timeout" };
+      return { ...result, error: error.code === "BODY_TOO_LARGE" ? "too_large" : "not_json" };
+    } finally {
+      response.destroy();
+    }
+  } catch (error) {
+    return { sent: true, httpStatus: 0, latencyMs: elapsed(), error: signal.aborted ? "timeout" : /^E(AI_AGAIN|NOTFOUND|SERVFAIL|REFUSED|TIMEOUT)$/.test(error.code) ? "dns" : "connection" };
   } finally {
     clearTimeout(timer);
   }

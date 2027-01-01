@@ -129,10 +129,10 @@ test("moderation wins over a publisher's claim", () => {
 test("the moderation file is checked", (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "moderation-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  assert.deepEqual(loadModeration(dir), { ignoreClaims: [], hidden: [] });
+  assert.deepEqual(loadModeration(dir), { ignoreClaims: [], hidden: [], noTests: [] });
   const write = (value) => fs.writeFileSync(path.join(dir, "moderation.json"), JSON.stringify(value));
   write({ hidden: [cardUrl] });
-  assert.deepEqual(loadModeration(dir), { ignoreClaims: [], hidden: [cardUrl] });
+  assert.deepEqual(loadModeration(dir), { ignoreClaims: [], hidden: [cardUrl], noTests: [] });
   for (const bad of [[], { hide: [] }, { hidden: "x" }, { ignoreClaims: ["http://demo.dev/"] }]) {
     write(bad);
     assert.throws(() => loadModeration(dir), /registry\/moderation\.json/);

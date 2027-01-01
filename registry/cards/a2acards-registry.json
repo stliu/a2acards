@@ -39,7 +39,12 @@
           "params": {
             "cardUrl": "https://a2acards.com/.well-known/agent-card.json",
             "category": "Coding & Dev",
-            "repoUrl": "https://github.com/stliu/a2acards"
+            "repoUrl": "https://github.com/stliu/a2acards",
+            "test": {
+              "message": "stats",
+              "expect": "Agent Card",
+              "safeToRepeat": true
+            }
           }
         }
       ]

@@ -71,24 +71,24 @@ export function validateSeed(seed, label) {
 }
 
 /**
- * Discovery URLs whose claim we ignore, or that we keep out of the directory.
+ * Discovery URLs whose claim we ignore, that we keep out of the directory, or that we never test.
  * Listings stay in the crawl data, so removing a line brings them back.
  */
 export function loadModeration(registryDir) {
   const label = "registry/moderation.json";
   const filePath = path.join(registryDir, "moderation.json");
-  if (!fs.existsSync(filePath)) return { ignoreClaims: [], hidden: [] };
+  if (!fs.existsSync(filePath)) return { ignoreClaims: [], hidden: [], noTests: [] };
   const config = readJson(filePath, label);
   if (config === null || typeof config !== "object" || Array.isArray(config)) {
     throw new Error(`${label}: expected an object`);
   }
   for (const key of Object.keys(config)) {
-    if (key !== "ignoreClaims" && key !== "hidden") throw new Error(`${label}: unknown field ${JSON.stringify(key)}`);
+    if (!["ignoreClaims", "hidden", "noTests"].includes(key)) throw new Error(`${label}: unknown field ${JSON.stringify(key)}`);
     if (!Array.isArray(config[key]) || !config[key].every((url) => isSafePublicHttpsUrl(url))) {
       throw new Error(`${label}: ${key} must be a list of public HTTPS discovery URLs`);
     }
   }
-  return { ignoreClaims: config.ignoreClaims ?? [], hidden: config.hidden ?? [] };
+  return { ignoreClaims: config.ignoreClaims ?? [], hidden: config.hidden ?? [], noTests: config.noTests ?? [] };
 }
 
 /**

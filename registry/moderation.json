@@ -1,4 +1,5 @@
 {
   "ignoreClaims": [],
-  "hidden": []
+  "hidden": [],
+  "noTests": []
 }

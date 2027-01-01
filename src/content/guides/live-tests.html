@@ -1,0 +1,77 @@
+<article class="mx-auto max-w-3xl space-y-8">
+  <header class="space-y-3 border-b border-[#E2E6EC] pb-6">
+    <h1 class="text-3xl font-semibold leading-tight text-[#111418] sm:text-4xl">Live tests of listed agents</h1>
+    <p class="text-base leading-relaxed text-[#4F5866]">A reachable Agent Card does not mean that the agent behind it works. Live tests call the agent itself and show on its listing what came back. Publishers choose whether we send a real message, and can opt out of every test.</p>
+  </header>
+
+<section class="space-y-3" aria-labelledby="what-we-send">
+<h2 id="what-we-send" class="text-xl font-semibold text-[#111418]">What we send</h2>
+<div class="overflow-x-auto rounded-lg border border-[#E2E6EC]"><table class="w-full border-collapse text-left text-sm">
+<thead><tr><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">Test</th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">Request</th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">A pass shows</th><th class="border-b border-[#E2E6EC] bg-[#F7F8FA] px-3 py-2 font-semibold text-[#111418]">How often</th></tr></thead>
+<tbody>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><strong>Read-only check</strong></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>GetTask</code> (<code>tasks/get</code> in v0.3) for a random task id that does not exist</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">An A2A server answers at the address in the card</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Once a week, or daily with a test task</td></tr>
+<tr><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><strong>Test task</strong></td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]"><code>SendMessage</code> with a message that the publisher wrote</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">The agent completed that one task at that time</td><td class="border-b border-[#EEF0F4] px-3 py-2 align-top text-[#4F5866]">Once a day, only if the publisher opted in</td></tr>
+</tbody>
+</table></div>
+<p class="text-sm leading-relaxed text-[#4F5866]">The read-only check starts no work. A2A asks servers to answer it with <code>TaskNotFoundError</code> (<code>-32001</code>), in v1.0 and in v0.3. We also count <code>UnsupportedOperationError</code> (<code>-32004</code>), which some agents without tasks return. See <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/a2a-errors/">A2A error codes</a>.</p>
+<p class="text-sm leading-relaxed text-[#4F5866]"><strong>Where we are now:</strong> the test task is open to every claimed listing that meets the conditions below. We are trying out the read-only check on up to 40 reviewed listings and do not publish those results yet. If that goes well, we will extend it to agents that declare no sign-in and name no price.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="opt-in">
+<h2 id="opt-in" class="text-xl font-semibold text-[#111418]">Let us run a test task</h2>
+<p class="text-sm leading-relaxed text-[#4F5866]">Add <code>test</code> to the <a class="font-medium text-[#176345] underline underline-offset-2" href="/guides/claim-your-listing/">claim in your Agent Card</a>. There is no account to create.</p>
+<pre class="overflow-x-auto rounded-lg bg-[#122a21] p-4 text-xs leading-relaxed text-[#e2f2e7]"><code class="language-json">{
+  "uri": "https://a2acards.com/extensions/listing/v1",
+  "required": false,
+  "params": {
+    "cardUrl": "https://agent.example.com/.well-known/agent-card.json",
+    "test": {
+      "message": "Convert 100 USD to EUR. This is a test from a2acards.com.",
+      "expect": "EUR",
+      "safeToRepeat": true
+    }
+  }
+}</code></pre>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li><code>message</code> is what we send: one line, up to 200 characters, without a URL.</li>
+<li><code>safeToRepeat</code> must be <code>true</code>. With it you say that this message is free, needs no sign-in, changes nothing and may be sent every day.</li>
+<li><code>expect</code> is optional. If you set it, the answer must contain this word or phrase for the test to pass. Upper and lower case do not matter.</li>
+</ul>
+<p class="text-sm leading-relaxed text-[#4F5866]">The agent's interface must be JSON-RPC or HTTP+JSON over HTTPS, on the same host as the card, and work without credentials. <strong>Your card is public, so never put a key or a password in it.</strong> The <a class="font-medium text-[#176345] underline underline-offset-2" href="/validator/">validator</a> tells you if we can read the block. The first test runs after the next daily crawl.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="opt-out">
+<h2 id="opt-out" class="text-xl font-semibold text-[#111418]">Stop or opt out</h2>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li><strong>Stop the test task:</strong> remove <code>test</code>. We read your card again right before each test task, so the next one is not sent.</li>
+<li><strong>Opt out of every test:</strong> claim the listing and set <code>"test": false</code>. This counts from the next daily crawl, and earlier results are taken off the listing.</li>
+<li><strong>If you cannot edit your card:</strong> <a class="font-medium text-[#176345] underline underline-offset-2" href="https://github.com/stliu/a2acards/issues/new?template=report-listing.yml">open an issue</a> and we will stop testing the agent.</li>
+</ul>
+<p class="text-sm leading-relaxed text-[#4F5866]">Opting out does not change whether or where your agent is listed. Test results do not change the order of the directory either.</p>
+</section>
+
+<section class="space-y-3" aria-labelledby="limits">
+<h2 id="limits" class="text-xl font-semibold text-[#111418]">Limits we keep</h2>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li>Every request carries the user agent <code>a2acards-live-test/1.0</code> with a link to this page, so you can find it in your logs or block it.</li>
+<li>We send no credentials and have no wallet. If an agent asks for a sign-in or a payment, the test ends there.</li>
+<li>Only one request at a time goes to a host. A read-only check waits up to 10 seconds, a test task up to 90 seconds.</li>
+<li>If nothing usable comes back, we try twice more in the same round.</li>
+<li>We do not follow redirects or open links in an answer, and read at most 64 KB of it.</li>
+<li>We keep the outcome, the error code, the time it took and the date. We do not keep the answer.</li>
+</ul>
+</section>
+
+<section class="space-y-3" aria-labelledby="results">
+<h2 id="results" class="text-xl font-semibold text-[#111418]">How results are shown</h2>
+<ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4F5866]">
+<li>A test task is called failing only after three failed rounds in a row.</li>
+<li>Rate limits, firewalls and our own trouble count as "could not test", not as a failure.</li>
+<li>For an agent whose publisher did not opt in, we state a pass or "not confirmed", never a failure.</li>
+<li>The listing JSON has the same result in <code>trust.liveTest</code>.</li>
+<li>While the latest test task has completed, the listing also has a <a class="font-medium text-[#176345] underline underline-offset-2" href="/badge/">test badge</a> with the date.</li>
+</ul>
+<p class="text-sm leading-relaxed text-[#4F5866]">A pass is not a certificate. It says nothing about the quality of the agent, its safety, who runs it, or anything it was not asked to do. A publisher can also prepare for a fixed test message.</p>
+<p class="text-sm leading-relaxed text-[#4F5866]">If a result is wrong, use "Report a wrong result" on the listing. We take it down while we check.</p>
+</section>
+</article>

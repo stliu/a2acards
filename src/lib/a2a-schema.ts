@@ -1,3 +1,4 @@
+import type { LiveTest } from "./live-test";
 import type { UptimeSummary } from "./uptime";
 export {
   CORE_PROTOCOL_BINDINGS,
@@ -44,6 +45,8 @@ export interface ListingTrust {
   a2aSchema: "valid" | "invalid" | "not_applicable";
   /** The publisher added our claim extension to the crawled card. Covers the card, not the endpoints. */
   publisherClaim?: { status: "claimed" | "not_claimed"; host?: string };
+  /** What came back when we called the agent itself. Missing when we did not. */
+  liveTest?: LiveTest;
   endpointOwnership: "not_verified";
   endpointHosts: string[];
   reportUrl: string;

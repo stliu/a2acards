@@ -10,8 +10,11 @@ import { REGISTRY_CATEGORIES } from "./a2a-validator.js";
 export const CLAIM_EXTENSION_URI = "https://a2acards.com/extensions/listing/v1";
 export const CLAIM_GUIDE_PATH = "/guides/claim-your-listing/";
 
-const CLAIM_PARAMS = new Set(["cardUrl", "category", "repoUrl", "hidden"]);
+const CLAIM_PARAMS = new Set(["cardUrl", "category", "repoUrl", "hidden", "test"]);
+const TEST_PARAMS = new Set(["message", "expect", "safeToRepeat"]);
 const MAX_URL_LENGTH = 500;
+export const MAX_TEST_MESSAGE_LENGTH = 200;
+export const MAX_TEST_EXPECT_LENGTH = 100;
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -33,6 +36,51 @@ function cardLocation(url) {
   return `${url.host.toLowerCase().replace(/^www\./, "")}${url.pathname.replace(/\/+$/, "")}`;
 }
 
+/** A short line of plain text without control characters, or null. */
+function plainLine(value, maxLength) {
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  return text && text.length <= maxLength && !/[\p{Cc}\p{Zl}\p{Zp}]/u.test(text) ? text : null;
+}
+
+/**
+ * Read `params.test`: the message we may send to the agent once a day, or `false` to be left
+ * out of every live test. The card is public, so this never holds a key or a password.
+ *
+ * @returns {false | { message: string, expect?: string } | undefined}
+ */
+function readTest(test, problems) {
+  if (test === undefined) return undefined;
+  if (test === false) return false;
+  if (!isRecord(test)) {
+    problems.push("`params.test` was ignored. It must be an object, or false to opt out of live tests.");
+    return undefined;
+  }
+  const message = plainLine(test.message, MAX_TEST_MESSAGE_LENGTH);
+  if (!message) {
+    problems.push(`\`params.test\` was ignored. \`message\` must be one line of text, up to ${MAX_TEST_MESSAGE_LENGTH} characters.`);
+    return undefined;
+  }
+  if (/\b[a-z][a-z0-9+.-]*:\/\/|\bwww\./i.test(message)) {
+    problems.push("`params.test` was ignored. `message` must not contain a URL.");
+    return undefined;
+  }
+  if (test.safeToRepeat !== true) {
+    problems.push("`params.test` was ignored. Set `safeToRepeat` to true if the message is free, needs no sign-in and changes nothing.");
+    return undefined;
+  }
+  const result = { message };
+  if (test.expect !== undefined) {
+    const expect = plainLine(test.expect, MAX_TEST_EXPECT_LENGTH);
+    if (expect) result.expect = expect;
+    else problems.push(`\`params.test.expect\` was ignored. It must be one line of text, up to ${MAX_TEST_EXPECT_LENGTH} characters.`);
+  }
+  for (const key of Object.keys(test)) {
+    if (!TEST_PARAMS.has(key)) problems.push(`\`params.test.${key.slice(0, 40)}\` is not used.`);
+  }
+  return result;
+}
+
 /**
  * Read the claim in an Agent Card.
  *
@@ -41,7 +89,7 @@ function cardLocation(url) {
  *   pasted into the validator) the claim is checked except for the URL match.
  * @returns {{ status: "none" | "invalid" | "mismatch" | "unmatched" | "claimed",
  *   problems: string[], host?: string, cardUrl?: string, category?: string,
- *   repoUrl?: string, hidden: boolean }}
+ *   repoUrl?: string, hidden: boolean, test?: false | { message: string, expect?: string } }}
  *   "claimed" needs a matching URL; "unmatched" is a well-formed claim with no URL to compare.
  *   Problems on a claimed or unmatched card are optional values that were ignored.
  */
@@ -98,6 +146,8 @@ export function readListingClaim(card, cardUrl) {
     if (typeof params.hidden === "boolean") claim.hidden = params.hidden;
     else problems.push("`params.hidden` was ignored. It must be true or false.");
   }
+  const liveTest = readTest(params.test, problems);
+  if (liveTest !== undefined) claim.test = liveTest;
   for (const key of Object.keys(params)) {
     if (!CLAIM_PARAMS.has(key)) problems.push(`\`params.${key.slice(0, 40)}\` is not used.`);
   }

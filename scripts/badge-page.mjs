@@ -1,16 +1,18 @@
 // The /badge/ page: lets a publisher pick a listing and copy badge code for it.
 // Pure functions here are also inlined into the page, so keep them self-contained.
+import { hasTestBadge } from "./live-test-html.mjs";
 import { escapeHtml as esc } from "./render-home.mjs";
 
 export const BADGE_EXAMPLE_SLUG = "a2acards-registry";
 
-/** Image, link and copyable code for one listing. `style` is "listed", "status" or "claimed". */
+/** Image, link and copyable code for one listing. `style` is "listed", "status", "claimed" or "test". */
 export function badgeSnippets(origin, slug, style) {
   const page = `${origin}/cards/${slug}/`;
   const [image, alt] = {
     listed: [`${origin}/badge/listed.svg`, "Listed on a2acards.com"],
     status: [`${origin}/badges/${slug}.svg`, "A2A Card status on a2acards.com"],
     claimed: [`${origin}/badge/claimed/${slug}.svg`, "Listing claimed by its publisher on a2acards.com"],
+    test: [`${origin}/badge/test/${slug}.svg`, "Test task completed on a2acards.com"],
   }[style];
   return {
     image,
@@ -33,10 +35,12 @@ export function findListing(listings, value) {
   );
 }
 
-/** The small [slug, name] index the picker loads, with a 1 added for claimed listings. */
+/** The small [slug, name] index the picker loads, with a 1 added for claimed listings, or a 2 when they also have a test badge. */
 export function badgeListings(entries) {
   return entries.map((entry) =>
-    entry.trust?.publisherClaim?.status === "claimed" ? [entry.slug, entry.name, 1] : [entry.slug, entry.name]
+    entry.trust?.publisherClaim?.status === "claimed"
+      ? [entry.slug, entry.name, hasTestBadge(entry) ? 2 : 1]
+      : [entry.slug, entry.name]
   );
 }
 
@@ -79,7 +83,9 @@ async function load() {
 function show(slug, claimed) {
   document.getElementById("code-claimed").hidden = !claimed;
   document.getElementById("unclaimed-note").hidden = Boolean(claimed);
-  for (const style of claimed ? ["listed", "status", "claimed"] : ["listed", "status"]) {
+  document.getElementById("code-test").hidden = claimed !== 2;
+  document.getElementById("untested-note").hidden = claimed === 2;
+  for (const style of ["listed", "status", ...(claimed ? ["claimed"] : []), ...(claimed === 2 ? ["test"] : [])]) {
     const code = badgeSnippets(origin, slug, style);
     document.getElementById("preview-" + style).src = code.image.replace(origin, "");
     document.getElementById("link-" + style).href = "/cards/" + slug + "/";
@@ -121,7 +127,7 @@ const linkClass = "font-medium text-[#176345] underline underline-offset-2";
 const codeClass = "overflow-x-auto rounded-md border border-[#E2E6EC] bg-[#F7F8FA] p-3 font-mono text-[12px] leading-relaxed text-[#111418]";
 const copyClass = "rounded border border-[#D0D5DD] bg-white px-2 py-0.5 text-[11px] font-medium text-[#111418] hover:border-[#98A2B3]";
 
-function styleSection(origin, style, title, text) {
+function styleSection(origin, style, title, text, hidden = false) {
   const code = badgeSnippets(origin, BADGE_EXAMPLE_SLUG, style);
   const block = (kind, label) => `<div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
@@ -133,7 +139,8 @@ function styleSection(origin, style, title, text) {
   return `<section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3" aria-labelledby="style-${style}">
           <h3 id="style-${style}" class="text-[14px] font-semibold text-[#111418]">${esc(title)}</h3>
           ${style === "claimed" ? `<p id="unclaimed-note" hidden class="text-sm leading-relaxed text-[#4F5866]">This listing is not claimed yet. <a class="${linkClass}" href="/guides/claim-your-listing/">Claim it from your Agent Card</a> to get this badge.</p>` : ""}
-          <div id="code-${style}" class="space-y-3">
+          ${style === "test" ? `<p id="untested-note"${hidden ? "" : " hidden"} class="text-sm leading-relaxed text-[#4F5866]">This listing has no completed test task right now. <a class="${linkClass}" href="/guides/live-tests/">Let us run one from your Agent Card</a> to get this badge.</p>` : ""}
+          <div id="code-${style}"${hidden ? " hidden" : ""} class="space-y-3">
           <p><a id="link-${style}" href="/cards/${BADGE_EXAMPLE_SLUG}/"><img id="preview-${style}" src="${esc(code.image.replace(origin, ""))}" alt="${esc(title)} preview" height="20" /></a></p>
           <p class="text-sm leading-relaxed text-[#4F5866]">${text}</p>
           ${block("markdown", "Markdown")}
@@ -142,7 +149,8 @@ function styleSection(origin, style, title, text) {
         </section>`;
 }
 
-export function renderBadgePage(origin) {
+/** `testBadge` says if the example listing, this site's own agent, has a test badge now. */
+export function renderBadgePage(origin, { testBadge = false } = {}) {
   return `<main class="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6">
       <div class="space-y-6">
         <header class="space-y-3 border-b border-[#E2E6EC] pb-6">
@@ -160,11 +168,12 @@ export function renderBadgePage(origin) {
         ${styleSection(origin, "listed", "Listed badge", "Always looks the same. It says that your agent has a page here and nothing about its current state.")}
         ${styleSection(origin, "status", "Status badge", `Follows the daily crawl. It shows <code>v1.0 Valid</code>, <code>Partial v1.0</code> or <code>v0.3 Legacy</code> for the card's A2A schema, and <code>Unreachable</code> when the discovery URL did not respond. Listings that only offer MCP show <code>MCP only</code>.`)}
         ${styleSection(origin, "claimed", "Claimed badge", "For listings that their publisher has claimed. The image goes away if the claim ends.")}
+        ${styleSection(origin, "test", "Test badge", "For listings whose publisher lets us send a daily test task. It shows the date of the latest test and is there only while that test completed.", !testBadge)}
         <section class="space-y-3" aria-labelledby="notes">
           <h2 id="notes" class="text-xl font-semibold text-[#111418]">Good to know</h2>
           <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#4F5866]">
             <li>The badge is optional. It does not change whether or where your agent is listed.</li>
-            <li>No badge is a security review, an endorsement or proof of who runs the agent. The status and claimed badges cover the card document, not the agent behind it.</li>
+            <li>No badge is a security review, an endorsement or proof of who runs the agent. The status and claimed badges cover the card document, not the agent behind it. The test badge covers one message on one day.</li>
             <li>The status badge updates after the daily crawl. Image caches, including GitHub's, can show the previous one for a while.</li>
             <li>Not listed yet? <a class="${linkClass}" href="/submit/">Submit your Agent Card</a>. Status looks wrong? Check the card in the <a class="${linkClass}" href="/validator/">validator</a>.</li>
           </ul>

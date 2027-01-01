@@ -168,7 +168,14 @@ export function SubmitView() {
           <a href="/guides/claim-your-listing/" className="font-medium text-[#0A7C59] underline underline-offset-2">
             claim your listing
           </a>{" "}
-          from your own Agent Card to set its category and link, or to take it down.
+          from your own Agent Card to set its category and link, or to take it down. In the same place you can let us{" "}
+          <a href="/guides/live-tests/" className="font-medium text-[#0A7C59] underline underline-offset-2">
+            test that your agent works
+          </a>
+          , or opt out of every test.
+        </p>
+        <p className="mt-4 max-w-2xl text-[13px] leading-relaxed text-[#4F5866]">
+          We may send a listed agent one read-only request a week to see if it answers. It asks for a task that does not exist, so it starts no work.
         </p>
         <p className="mt-4 max-w-2xl text-[13px] leading-relaxed text-[#4F5866]">
           Once your card is listed, you can add its listing badge to your README. It shows whether the discovery URL responded at the latest crawl and, for an A2A card, its schema state. Replace{" "}
