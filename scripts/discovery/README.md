@@ -57,7 +57,7 @@ The copied `comparison.json` updates the public page that compares the directori
 
 ## Directories
 
-| Directory | What we read | Terms, last read 2026-12-28 |
+| Directory | What we read | Terms, last read 2027-01-01 |
 | --- | --- | --- |
 | [LocalMark](https://localmark.ai/data) | open data file | CC BY 4.0, credited on `/stats/` and in the README |
 | [agent-tools.cloud](https://agent-tools.cloud/a2a) | documented export API | asks for credit, given on `/stats/` and in the README |
@@ -67,6 +67,12 @@ The copied `comparison.json` updates the public page that compares the directori
 | a2aregistry.org | public API, also a feed of the daily crawl | public |
 | Emissar | directory page | public page |
 | A2A List | pages of agents with a live A2A endpoint | public pages |
+
+Not read, last checked 2027-01-01:
+
+- **agenternet.ai:** says it knows 8,714 A2A agents, but it has no list of card URLs. Its search API gives 25 results per question and is not meant for copying the whole list.
+- **openagentrank.com:** 6,794 agents by its own count. robots.txt closes `/api/` to crawlers. It allows the page of each agent, which shows the card URL, with a delay of 2 seconds, but the site answered 429 after 100 pages. In that random sample of 100 we listed 32.
+- **Agent Galaxy (agora.agentgalaxy.dev):** about 4,000 agents. robots.txt closes `/api/`. Its owner asked to be added in issue #254, and we asked for an allow rule on 2027-01-01.
 
 Not read, last checked 2026-12-28:
 
