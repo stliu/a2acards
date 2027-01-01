@@ -201,7 +201,7 @@ async function pilot(entries, only = []) {
     };
     const round = await runReadOnly(job.plan.iface, { exchange });
     rounds.push(round);
-    console.log(`${job.slugs.join(", ")} [${job.plan.iface.binding} ${job.plan.iface.version}]: ${describe(round)}${round.result !== "pass" && said ? `, it said: ${said}` : ""}`);
+    console.log(`${job.slugs.join(", ")} [${job.plan.iface.binding} ${job.plan.iface.version}]: ${describe(round)}${said ? `, it said: ${said}` : ""}`);
   });
   console.log(`\nRead-only check of ${jobs.length} reviewed listings:\n${tally(rounds)}`);
 }
