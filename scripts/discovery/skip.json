@@ -18,6 +18,7 @@
     "https://agent-world-mcp.thatseasier.workers.dev/.well-known/agent-card.json",
     "https://agentharbor.agency/.well-known/agent-card.json",
     "https://agentnomos.network/.well-known/agent-card.json",
+    "https://agentpay.agentpay-apis.workers.dev/.well-known/agent-card.json",
     "https://agents.samedaydesk.com/.well-known/agent-card.json",
     "https://aida.aidanoai.workers.dev/.well-known/agent-card.json",
     "https://among-errand-perceive.ngrok-free.dev/.well-known/agent-card.json",
@@ -48,6 +49,7 @@
     "https://forgemesh.io/.well-known/agent-card.json",
     "https://freedompayments.tech/.well-known/agent-card.json",
     "https://genesis-nexus.nahidbselim.workers.dev/.well-known/agent-card.json",
+    "https://havenpdf.com/.well-known/agent-card.json",
     "https://hooks.sovereigninsights.net/.well-known/agent-card.json",
     "https://humanshot.dev/.well-known/agent-card.json",
     "https://idle-city.taile0c565.ts.net/.well-known/agent-card.json",
@@ -85,6 +87,7 @@
     "https://teenpsychiatry.ai/.well-known/agent-card.json",
     "https://teenpsychiatry.com/.well-known/agent-card.json",
     "https://teentherapy.ai/.well-known/agent-card.json",
+    "https://unicornsmap.com/.well-known/agent-card.json",
     "https://useotto.xyz/.well-known/a2a/prediction-markets-agent.json",
     "https://veida-image-a2a.bd-pages.workers.dev/.well-known/agent-card.json",
     "https://vortx.ai/.well-known/agent-card.json",
@@ -109,7 +112,8 @@
     "https://www.zkcorp.co.jp/.well-known/agent-card.json",
     "https://x402-enterprise.fly.dev/.well-known/agent-card.json",
     "https://x402-tools-production-fa5d47f9.up.railway.app/.well-known/agent-card.json",
-    "https://x402.iafri.com/.well-known/agent-card.json"
+    "https://x402.iafri.com/.well-known/agent-card.json",
+    "https://zphc.com/.well-known/agent-card.json"
   ],
   "hosts": [
     "main-kill-isr.mintlify.me",
