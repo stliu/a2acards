@@ -10,6 +10,10 @@ on:
         description: Read-only check of up to 40 reviewed listings. Prints the answers and publishes nothing
         type: boolean
         default: false
+      only:
+        description: With pilot, check only these listings again (slugs, separated by commas)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -36,7 +40,9 @@ jobs:
           node-version: 22
 
       - name: Send the tests
-        run: node scripts/live-test.mjs ${{ inputs.pilot && '--pilot' || '' }}
+        env:
+          ONLY: ${{ inputs.only }}
+        run: node scripts/live-test.mjs ${{ inputs.pilot && '--pilot "--only=$ONLY"' || '' }}
 
       - name: Hand over the results
         if: ${{ !inputs.pilot }}

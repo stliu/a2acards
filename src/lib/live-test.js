@@ -24,7 +24,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 // "pass", "fail" and "inconclusive" are the results of one round.
 //   fail          the agent did not answer, or answered with something else than A2A defines
-//   inconclusive  we could not tell: rate limit, firewall, sign-in, payment, or our own trouble
+//   inconclusive  we could not tell: rate limit, firewall, sign-in, payment, no GetTask support, or our own trouble
 const MARK = { pass: "1", fail: "0", inconclusive: "-" };
 const ROW_RE = new RegExp(`^[01.-]{${LIVE_TEST_WINDOW_DAYS}}$`);
 
@@ -194,6 +194,9 @@ export function judgeReadOnly(iface, id, exchange) {
     const code = exchange.json === undefined ? null : restErrorCode(exchange.json);
     if (code) return { result: "pass", outcome: "answered", code, httpStatus: exchange.httpStatus };
   }
+  // "Method not found" comes from a server that is up. It may still do its work with SendMessage,
+  // so this check can't tell, and "no answer" would be wrong.
+  if (rpc?.error?.code === -32601) return inconclusive("no_get_task", { code: rpc.error.code, httpStatus: exchange.httpStatus });
   if (rpc?.error) return fail("other_error", { code: rpc.error.code, httpStatus: exchange.httpStatus });
   if (rpc) return fail("unexpected_result", { httpStatus: exchange.httpStatus });
   return transport ?? fail("not_a2a", { httpStatus: exchange.httpStatus });
@@ -371,6 +374,7 @@ const OUTCOME_TEXT = {
   redirect: "the endpoint redirects, and we do not follow redirects",
   too_large: "the answer was too large",
   not_a2a: "the answer was not an A2A response",
+  no_get_task: "the server answered but does not support GetTask",
   other_error: "the agent returned an error that A2A does not define for this request",
   unexpected_result: "the agent returned a task for an id that does not exist",
   agent_error: "the agent returned an error",

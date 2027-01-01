@@ -5,7 +5,8 @@
 //                                         when registry/live-tests/settings.json says "all", the
 //                                         weekly read-only check. Writes registry/live-tests/results.json.
 //   node scripts/live-test.mjs --pilot    the read-only check of up to 40 reviewed listings. Prints
-//                                         what came back and writes nothing.
+//                                         what came back and writes nothing. --only=slug,slug
+//                                         checks just those of them again.
 //
 // Uses only what Node.js ships, so the workflow runs it without installing packages.
 import { randomUUID } from "node:crypto";
@@ -180,14 +181,27 @@ function tally(rounds) {
 const describe = (round) => [round.result, round.outcome, round.code, round.httpStatus && `HTTP ${round.httpStatus}`, `${round.latencyMs} ms`, round.expected === undefined ? null : `expected word: ${round.expected}`]
   .filter((value) => value !== undefined && value !== null && value !== 0).join(", ");
 
-async function pilot(entries) {
+/** The agent's own error text, on one line and short, for the log of a pilot. */
+export function errorText(json) {
+  const message = json?.error?.message ?? json?.message;
+  return typeof message === "string" ? message.replace(/[^\x20-\x7e]+/g, " ").trim().slice(0, 200) : "";
+}
+
+async function pilot(entries, only = []) {
   const reviewed = new Set(loadRegistrySources(registryDir).seeds.map((seed) => canonicalKey(seed.url)));
-  const jobs = readOnlyJobs(entries.filter((entry) => reviewed.has(canonicalKey(entry.cardUrl))).sort((a, b) => (a.slug < b.slug ? -1 : 1)), { limit: PILOT_SIZE });
+  const jobs = readOnlyJobs(entries.filter((entry) => reviewed.has(canonicalKey(entry.cardUrl))).sort((a, b) => (a.slug < b.slug ? -1 : 1)), { limit: PILOT_SIZE })
+    .filter(({ slugs }) => !only.length || slugs.some((slug) => only.includes(slug)));
   const rounds = [];
   await runByHost(jobs, async (job) => {
-    const round = await runReadOnly(job.plan.iface);
+    let said = "";
+    const exchange = async (...args) => {
+      const answer = await exchangeJson(...args);
+      said = errorText(answer.json);
+      return answer;
+    };
+    const round = await runReadOnly(job.plan.iface, { exchange });
     rounds.push(round);
-    console.log(`${job.slugs.join(", ")} [${job.plan.iface.binding} ${job.plan.iface.version}]: ${describe(round)}`);
+    console.log(`${job.slugs.join(", ")} [${job.plan.iface.binding} ${job.plan.iface.version}]: ${describe(round)}${round.result !== "pass" && said ? `, it said: ${said}` : ""}`);
   });
   console.log(`\nRead-only check of ${jobs.length} reviewed listings:\n${tally(rounds)}`);
 }
@@ -235,5 +249,6 @@ async function daily(entries) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
   const entries = loadEntries();
-  await (process.argv.includes("--pilot") ? pilot(entries) : daily(entries));
+  const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice(7).split(",").map((slug) => slug.trim()).filter(Boolean);
+  await (process.argv.includes("--pilot") ? pilot(entries, only) : daily(entries));
 }
