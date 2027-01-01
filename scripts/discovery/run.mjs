@@ -40,7 +40,7 @@ export function mergeDirectories(directories) {
  * agents we list keeps dead cards, copies, samples and spam out of the figure. We are not counted
  * as a directory here, because we add what the others list. Shown on /stats/directories/.
  */
-export function summarizeOverlap({ cards, listedKeys }) {
+export function summarizeOverlap({ cards: compared, listedKeys }) {
   const byDirectoryCount = {};
   const onlyIn = {};
   let agents = 0;
@@ -57,7 +57,7 @@ export function summarizeOverlap({ cards, listedKeys }) {
  * How much of each directory we list. `loads` counts cards that could be read: the ones we
  * list, the ones read in this run, and the ones judged in an earlier run.
  */
-export function compareDirectories({ cards, listedKeys, probes, isSkipped }) {
+export function compareDirectories({ cards: compared, listedKeys, probes, isSkipped }) {
   const readable = new Set(probes.filter((probe) => probe.readable).map((probe) => canonicalKey(probe.url)));
   const rows = new Map();
   for (const [key, { url, directories }] of cards) {
@@ -119,15 +119,17 @@ async function main() {
   const isSkipped = makeSkipTest(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "skip.json"), "utf8")));
 
   const directories = await readDirectories({ get, pause });
-  const cards = mergeDirectories(directories);
+  const extra = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "extra.json"), "utf8"));
+  const compared = mergeDirectories(directories);
+  const cards = mergeDirectories([...directories, { name: "openagentrank.com sample", urls: extra }]);
   const fresh = [...cards].filter(([key, { url }]) => !listedKeys.has(key) && !queuedKeys.has(key) && !isSkipped(url)).map(([, { url }]) => url);
   console.log(`${cards.size} card URLs in all directories, ${fresh.length} to read`);
   const probes = await probeAll(fresh);
   const results = classify({ probes, listed, isSkipped }).map((result) => ({ ...result, directories: cards.get(canonicalKey(result.url)).directories }));
-  const comparison = compareDirectories({ cards, listedKeys, probes, isSkipped });
+  const comparison = compareDirectories({ cards: compared, listedKeys, probes, isSkipped });
   // Our own cards by the same measure: the ones that loaded on the last crawl.
   const ownReadable = listed.filter((entry) => entry.source === "crawled" && entry.health?.status === "online").length;
-  const overlap = summarizeOverlap({ cards, listedKeys });
+  const overlap = summarizeOverlap({ cards: compared, listedKeys });
 
   fs.mkdirSync(outDir, { recursive: true });
   const write = (name, text) => fs.writeFileSync(path.join(outDir, name), text, "utf8");
