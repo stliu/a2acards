@@ -1,51 +1,27 @@
 name: Find new Agent Cards
-
-# Started by hand only. scripts/discovery/README.md says how to use it.
+# Throwaway branch: a slow read of one directory, one part after the other. Never merge.
 on:
   workflow_dispatch:
     inputs:
-      task:
-        description: discover looks in other directories, check-live checks a2acards.com
-        type: choice
-        options: [discover, check-live]
-        default: discover
-      expected_total:
-        description: check-live only, the number of listings the site should have
-        type: string
-        default: ""
-
+      task: { type: string, default: discover }
+      expected_total: { type: string, default: "" }
 permissions:
   contents: read
-
 concurrency:
-  group: sample-oar
+  group: read-oar
   cancel-in-progress: false
-
 jobs:
-  discover:
-    if: inputs.task == 'discover'
+  read:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    permissions:
-      contents: read
+    timeout-minutes: 350
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        part: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Look in the other directories
-        run: node scripts/discovery/sample-oar.mjs
-
-  check-live:
-    if: inputs.task == 'check-live'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Check the live site
-        env:
-          EXPECTED_TOTAL: ${{ inputs.expected_total }}
-        run: node scripts/discovery/check-live.mjs "$EXPECTED_TOTAL"
+      - run: node scripts/discovery/read-oar.mjs ${{ matrix.part }} 3
