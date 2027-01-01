@@ -8,7 +8,8 @@
     "discovery": "Confirm the public HTTPS discovery URL returns your Agent Card JSON. The usual path is /.well-known/agent-card.json.",
     "deduplication": "Look up the discovery URL in the registry cardUrl fields and in open issues and pull requests. Follow GitHub pagination and reuse any existing request. For an update, include the current listing URL.",
     "openIssuesAndPullRequests": "https://api.github.com/repos/stliu/a2acards/issues?state=open",
-    "claim": "To change the category or link of an existing listing, or to take it down, the publisher can claim it from the Agent Card. No issue is needed. See https://a2acards.com/guides/claim-your-listing/"
+    "claim": "To change the category or link of an existing listing, or to take it down, the publisher can claim it from the Agent Card. No issue is needed. See https://a2acards.com/guides/claim-your-listing/",
+    "liveTests": "We may send a listed agent one read-only request a week (GetTask for a task that does not exist). A publisher can opt in to a daily test task or opt out of every test in the same claim. See https://a2acards.com/guides/live-tests/"
   },
   "inputSchema": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",

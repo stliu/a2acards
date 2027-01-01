@@ -94,7 +94,17 @@
       "description": "Add one extension to your A2A Agent Card to claim its a2acards.com listing, set the category and link, or take it down. No account needed.",
       "keywords": ["claim A2A agent listing", "A2A extension", "A2A agent directory", "Agent Card"],
       "datePublished": "2026-12-28",
-      "dateModified": "2026-12-28"
+      "dateModified": "2027-01-01"
+    },
+    {
+      "slug": "live-tests",
+      "section": "agent-cards",
+      "title": "Live tests of listed agents",
+      "navTitle": "Live tests",
+      "description": "What a2acards.com sends to listed A2A agents, how a publisher opts in to a daily test task or out of every test, and what a result does and does not show.",
+      "keywords": ["test A2A agent", "A2A agent monitoring", "A2A conformance", "GetTask"],
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01"
     },
     {
       "slug": "ai-catalog",

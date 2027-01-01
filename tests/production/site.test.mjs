@@ -128,6 +128,14 @@ test("production assets migrate the app studio and keep the registry discoverabl
   const claimUri = await request("/extensions/listing/v1");
   assert.equal(claimUri.status, 302);
   assert.equal(new URL(claimUri.headers.get("location"), origin).pathname, "/guides/claim-your-listing/");
+  // A test badge exists exactly for the listings whose latest test task completed.
+  const tested = summary.entries.filter((entry) => entry.trust.liveTest?.task?.status === "completed");
+  for (const { slug } of tested.slice(0, 3)) assert.equal((await request(`/badge/test/${slug}.svg`)).status, 200, slug);
+  assert.equal((await request(`/badge/test/${unclaimed.slug}.svg`)).status, 404);
+  for (const { slug } of summary.entries.filter((entry) => entry.trust.liveTest).slice(0, 3)) {
+    assert.match(await (await request(`/cards/${slug}/`)).text(), /<section id="live-test"/, slug);
+  }
+  assert.equal((await request("/guides/live-tests/")).status, 200);
   const badgeIndex = await (await request("/badge/listings.json")).json();
   assert.ok(badgeIndex.some(([slug]) => slug === "a2acards-registry"));
 

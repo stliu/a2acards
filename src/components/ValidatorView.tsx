@@ -302,6 +302,8 @@ function ClaimPanel({ claim }: { claim: ListingClaim }) {
     claim.category && `category ${claim.category}`,
     claim.repoUrl && `link ${claim.repoUrl}`,
     claim.hidden && "hidden from the directory",
+    claim.test && "daily test task on",
+    claim.test === false && "no live tests",
   ].filter(Boolean);
   return (
     <div

@@ -9,6 +9,8 @@ import { CLAIM_GUIDE_PATH, claimExtension } from "../src/lib/listing-claim.js";
 import { CATEGORY_SLUGS, escapeHtml as esc } from "./render-home.mjs";
 import { cardFacts, cardJsonLd, cardMeta, cardSummarySentences } from "./card-seo.mjs";
 import { renderUptimeSection } from "./uptime-html.mjs";
+import { hasTestBadge, renderLiveTestSection, testBadgeSvg } from "./live-test-html.mjs";
+import { LIVE_TEST_GUIDE_PATH } from "../src/lib/live-test.js";
 import { INDEXNOW_KEY, SITE_ORIGIN, writeSeoIndex } from "./seo-index.mjs";
 import { SITE_FOOTER_LINKS, SITE_NAV } from "../src/lib/site-nav.js";
 import { SITE_DESCRIPTION } from "../src/lib/site-identity.js";
@@ -43,7 +45,7 @@ import { writePacks } from "./listing-packs.mjs";
 import { directoryItem, listingJson } from "./registry-files.mjs";
 import { encodeSearchIndex, SEARCH_INDEX_PATH } from "../worker/search-index.js";
 import { schemaKind, schemaLabel, schemaLabelLong, schemaNotice } from "../src/lib/schema-label.js";
-import { badgeListings, claimedBadgeSvg, renderBadgePage } from "./badge-page.mjs";
+import { BADGE_EXAMPLE_SLUG, badgeListings, claimedBadgeSvg, renderBadgePage } from "./badge-page.mjs";
 import { loadReports } from "./ecosystem-report.mjs";
 import {
   renderLlmsReportsSection,
@@ -361,7 +363,7 @@ function renderClaimSection(entry) {
   const block = JSON.stringify(claimExtension(entry.cardUrl, entry.category), null, 2);
   return `<!-- seo:volatile --><section id="claim" class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
             <h2 class="text-[14px] font-semibold text-[#111418]">Is this your agent?</h2>
-            <p class="text-[12px] leading-relaxed text-[#4F5866]">Claim this listing to set its category and link, or to take it down. Add this object to <code>capabilities.extensions</code> in your Agent Card. The next daily crawl picks it up. No account needed.</p>
+            <p class="text-[12px] leading-relaxed text-[#4F5866]">Claim this listing to set its category and link, or to take it down. You can also let us <a href="${LIVE_TEST_GUIDE_PATH}" class="text-[#0A7C59] underline underline-offset-2">test that your agent works</a>. Add this object to <code>capabilities.extensions</code> in your Agent Card. The next daily crawl picks it up. No account needed.</p>
             <div class="flex justify-end"><button type="button" data-copy-target="claim-block" class="rounded border border-[#D0D5DD] bg-white px-2 py-0.5 text-[11px] font-medium text-[#111418] hover:border-[#98A2B3]">Copy</button></div>
             <pre tabindex="0" aria-label="Claim block for this listing" class="overflow-x-auto rounded border border-[#E2E6EC] bg-[#F7F8FA] p-2.5 font-mono text-[11px] text-[#111418]"><code id="claim-block" class="language-json">${esc(block)}</code></pre>
             <a href="${CLAIM_GUIDE_PATH}" class="inline-flex text-[12px] font-medium text-[#0A7C59] hover:underline">How to claim this listing →</a>
@@ -629,6 +631,7 @@ export function renderCardPage(entry, related, totalCards, cssHref) {
         </div>
 
         <aside class="space-y-6 lg:col-span-4">
+          ${renderLiveTestSection(entry)}
           ${renderUptimeSection(entry)}
           ${renderClaimSection(entry)}
           ${validation ? `<section class="rounded-lg border border-[#E2E6EC] bg-white p-5 space-y-3">
@@ -1201,10 +1204,12 @@ async function main() {
 
   writePage("badge", renderStaticShell({
     title: "Agent Card Badge for Your README or Site | a2acards.com",
-    description: "Get badge code for an A2A agent listed on a2acards.com: a plain listed badge, a status badge that follows the daily crawl, or a claimed badge.",
+    description: "Get badge code for an A2A agent listed on a2acards.com: a plain listed badge, a status badge that follows the daily crawl, a claimed badge or a test badge.",
     canonicalUrl: `${SITE_ORIGIN}/badge/`,
     cssHref,
-    bodyHtml: renderPageLayout(fullIndex.total, "submit", `${renderBadgePage(SITE_ORIGIN)}
+    bodyHtml: renderPageLayout(fullIndex.total, "submit", `${renderBadgePage(SITE_ORIGIN, {
+      testBadge: fullIndex.entries.some((entry) => entry.slug === BADGE_EXAMPLE_SLUG && hasTestBadge(entry)),
+    })}
     ${COPY_BUTTON_SCRIPT}`),
   }));
   fs.writeFileSync(path.join(distDir, "badge", "listings.json"), JSON.stringify(badgeListings(summaryIndex.entries)) + "\n", "utf8");
@@ -1214,6 +1219,12 @@ async function main() {
   for (const entry of fullIndex.entries) {
     if (entry.trust.publisherClaim.status !== "claimed") continue;
     fs.writeFileSync(path.join(claimedBadgeDir, `${entry.slug}.svg`), claimedBadgeSvg(), "utf8");
+  }
+  const testBadgeDir = path.join(distDir, "badge", "test");
+  fs.rmSync(testBadgeDir, { recursive: true, force: true });
+  fs.mkdirSync(testBadgeDir, { recursive: true });
+  for (const entry of fullIndex.entries.filter(hasTestBadge)) {
+    fs.writeFileSync(path.join(testBadgeDir, `${entry.slug}.svg`), testBadgeSvg(entry), "utf8");
   }
   sitemapUrls.push(`${SITE_ORIGIN}/badge/`);
 
@@ -1448,6 +1459,7 @@ Use each entry's trust object for listing source, last recorded discovery check,
 - [GitHub submission form](https://github.com/stliu/a2acards/issues/new?template=submit-agent-card.yml): Open an issue for a public HTTPS Agent Card URL and category.
 - [Seed file submission](https://github.com/stliu/a2acards#submit-a-pr): Open a pull request with one JSON file per card in registry/seeds/.
 - [Claim a listing](${SITE_ORIGIN}${CLAIM_GUIDE_PATH}): Add one extension object to your own Agent Card to set the listing's category and link or take it down. No account or GitHub issue needed.
+- [Live tests](${SITE_ORIGIN}${LIVE_TEST_GUIDE_PATH}): What we send to listed agents, how a publisher opts in to a daily test task or out of every test, and what a result shows. Results are in trust.liveTest of the listing JSON.
 - [Listing badge](${SITE_ORIGIN}/badge/): Markdown and HTML badge code for a listed agent. Optional, and it does not affect the listing.
 
 Check the registry and open submissions for the same discovery URL first. To submit without a browser, create an issue using the contract and your authorized GitHub connection. Use the returned issue URL to track review. Accepted seed submissions appear in the directory after a successful crawl and deployment.

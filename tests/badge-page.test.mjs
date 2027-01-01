@@ -65,7 +65,7 @@ test("picking a listing fills in the badge styles it can use", async () => {
   const script = renderBadgePage(origin).match(/<script type="module">([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(script, {
     document: { getElementById: element, createElement: () => ({}) },
-    fetch: async () => ({ ok: true, json: async () => [["demo", "Demo <Agent>"], ["other", "Other", 1]] }),
+    fetch: async () => ({ ok: true, json: async () => [["demo", "Demo <Agent>"], ["other", "Other", 1], ["tested", "Tested", 2]] }),
     location: { hash: "#agent=demo" },
     addEventListener() {},
     URLSearchParams,
@@ -82,6 +82,11 @@ test("picking a listing fills in the badge styles it can use", async () => {
   assert.equal(element("status-html").textContent, badgeSnippets(origin, "other", "status").html);
   assert.deepEqual([element("code-claimed").hidden, element("unclaimed-note").hidden], [false, true]);
   assert.equal(element("preview-claimed").src, "/badge/claimed/other.svg");
+  assert.deepEqual([element("code-test").hidden, element("untested-note").hidden], [true, false]);
+  element("badge-agent").value = "tested";
+  await element("badge-agent").listeners.input();
+  assert.deepEqual([element("code-test").hidden, element("untested-note").hidden], [false, true]);
+  assert.equal(element("preview-test").src, "/badge/test/tested.svg");
   element("badge-agent").value = "missing";
   await element("badge-agent").listeners.input();
   assert.match(element("badge-status").textContent, /No listing matches/);

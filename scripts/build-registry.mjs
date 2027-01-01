@@ -3,6 +3,7 @@ import path from "node:path";
 import { extractInterfaces, validateRegistryEntry } from "../src/lib/a2a-validator.js";
 import { buildListingTrust } from "../src/lib/listing-trust.js";
 import { normalizeHistory, summarizeUptime } from "../src/lib/uptime.js";
+import { planTests, publicLiveTest, readResults } from "../src/lib/live-test.js";
 import { renderHome } from "./render-home.mjs";
 import { readCrawl } from "./crawl-store.mjs";
 import { mergeRegistryEntries } from "./registry-entries.mjs";
@@ -17,6 +18,7 @@ const rootDir = path.resolve(import.meta.dirname, "..");
 const cardsDir = path.join(rootDir, "registry", "cards");
 const crawledDir = path.join(rootDir, "registry", "crawled");
 const uptimePath = path.join(rootDir, "registry", "crawled", "uptime.json");
+const liveTestPath = path.join(rootDir, "registry", "live-tests", "results.json");
 const generatedDir = path.join(rootDir, "src", "generated");
 const publicRegistryDir = path.join(rootDir, "public", "registry");
 const publicCardsDir = path.join(publicRegistryDir, "cards");
@@ -64,6 +66,7 @@ for (const file of curatedFiles) {
 const uptimeHistory = normalizeHistory(
   fs.existsSync(uptimePath) ? JSON.parse(fs.readFileSync(uptimePath, "utf8")) : null
 );
+const liveTests = readResults(JSON.parse(fs.readFileSync(liveTestPath, "utf8"))).agents;
 let lastCrawledAt;
 let crawledEntries = [];
 const crawled = readCrawl(crawledDir);
@@ -76,12 +79,17 @@ const entries = mergeRegistryEntries({
   curated,
   crawled: crawledEntries,
   moderation: loadModeration(path.join(rootDir, "registry")),
-}).map(({ claimHost, ...entry }) => {
+}).map(({ claimHost, claimTest, noTests, ...entry }) => {
   if (entry.source === "crawled") {
     const uptime = summarizeUptime(uptimeHistory, entry.slug);
     if (uptime) entry.uptime = uptime;
   }
-  return { ...entry, trust: buildListingTrust({ ...entry, claimHost }) };
+  // A publisher who opts out, or whose agent we stopped testing, has no old result on show either.
+  const plan = planTests({ ...entry, claimTest, noTests });
+  const liveTest = plan.iface || plan.reason
+    ? publicLiveTest(liveTests[entry.slug], { optedIn: Boolean(claimTest), reason: plan.reason })
+    : null;
+  return { ...entry, trust: buildListingTrust({ ...entry, claimHost, liveTest }) };
 });
 
 // Compute ecosystem stats

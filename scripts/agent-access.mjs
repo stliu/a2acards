@@ -12,6 +12,7 @@
 
 import { extractInterfaces, parseGrpcTarget } from "../src/lib/a2a-validator.js";
 import { safeHttpUrl } from "../src/lib/listing-trust.js";
+import { describeLiveTest } from "../src/lib/live-test.js";
 import { describeUptime } from "../src/lib/uptime.js";
 import { publisherSkills, safeDisplayText } from "../src/lib/publisher-data.js";
 
@@ -125,6 +126,8 @@ export function renderCardMarkdown(origin, entry, categorySlug) {
     `- Discovery check: ${plain(health.status || trust.discovery?.status, "unknown")}${health.lastCheckedAt ? ` at ${plain(health.lastCheckedAt, "unknown")}` : ""}`,
     ...(entry.source === "crawled" ? [`- Agent Card uptime, last 30 days: ${describeUptime(entry.uptime)}`] : []),
     `- Publisher claim: ${trust.publisherClaim?.status === "claimed" ? `claimed from ${plain(trust.publisherClaim.host, "unknown host")}` : "not claimed"}`,
+    ...(trust.liveTest?.readOnly ? [`- Answers A2A requests: ${describeLiveTest(trust.liveTest).readOnly}`] : []),
+    ...(trust.liveTest?.task ? [`- Publisher's test task: ${describeLiveTest(trust.liveTest).task}`] : []),
     `- Endpoint ownership: ${plain(trust.endpointOwnership, "not_verified")}`,
     "",
     "## Description",

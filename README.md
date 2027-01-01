@@ -46,6 +46,12 @@ Publishers can claim their listing from their own Agent Card, with no account or
 
 A claim shows control of the Agent Card, not of the agent's endpoints. Maintainers can add a discovery URL to `ignoreClaims` or `hidden` in [`registry/moderation.json`](registry/moderation.json), which wins over the card.
 
+### Live tests
+
+A publisher can add `test` to the claim and let us send one message a day to the agent, or set it to `false` to opt out of every test. [`scripts/live-test.mjs`](scripts/live-test.mjs) sends the requests in the [live test workflow](.github/workflows/live-test.yml) and keeps the outcome, never the answer, in [`registry/live-tests/results.json`](registry/live-tests/results.json). The listing JSON has it in `trust.liveTest`.
+
+The read-only check asks an agent for a task that does not exist. It is being tried out on up to 40 reviewed listings (`--pilot`), which writes nothing. Setting `readOnly` to `"all"` in [`registry/live-tests/settings.json`](registry/live-tests/settings.json) runs it once a week for every agent that declares no sign-in and names no price. To stop testing an agent, add its discovery URL to `noTests` in [`registry/moderation.json`](registry/moderation.json). See [what we send and how results are shown](https://a2acards.com/guides/live-tests/).
+
 ### Update an existing listing
 
 For a crawled listing, update the hosted JSON and the next successful crawl can pick it up. To change the category or link, [claim the listing](#claim-a-listing), or edit its existing file under `registry/seeds/` if it has one. For a curated listing, update the existing manifest and keep its `slug` so its detail page, JSON, and badge URLs stay valid. If the discovery URL changes, open an issue linking to the current listing and the new URL.
@@ -74,7 +80,7 @@ Each listing has a detail page at `/cards/<slug>/` and a badge at `/badges/<slug
 [![A2A Cards status](https://a2acards.com/badges/a2acards-registry.svg)](https://a2acards.com/cards/a2acards-registry/)
 ```
 
-For a badge that never changes with the crawl, use `/badge/listed.svg` with the same card page link. Claimed listings also have `/badge/claimed/<slug>.svg`. [The badge page](https://a2acards.com/badge/) fills in the code for your listing.
+For a badge that never changes with the crawl, use `/badge/listed.svg` with the same card page link. Claimed listings also have `/badge/claimed/<slug>.svg`, and `/badge/test/<slug>.svg` while their latest test task completed. [The badge page](https://a2acards.com/badge/) fills in the code for your listing.
 
 ## A2A agent
 

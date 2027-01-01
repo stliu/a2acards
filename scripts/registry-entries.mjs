@@ -25,9 +25,10 @@ function hasSignatures(entry) {
  * Only a card we fetched ourselves can prove a claim. A curated card is text
  * from a pull request, so its claim counts only for this site's own agent.
  */
-function applyClaim({ claimHost: _ignored, ...entry }, { ignoreClaims, hidden }) {
+function applyClaim({ claimHost: _host, claimTest: _test, noTests: _noTests, ...entry }, { ignoreClaims, hidden, noTests }) {
   const location = canonicalCardUrl(entry.cardUrl);
   if (hidden.has(location)) return [];
+  if (noTests.has(location)) entry.noTests = true;
   if ((entry.source !== "crawled" && !isFirstPartyListing(entry)) || ignoreClaims.has(location)) return [entry];
   const claim = readListingClaim(entry.card, entry.cardUrl);
   if (claim.status !== "claimed") return [entry];
@@ -37,17 +38,19 @@ function applyClaim({ claimHost: _ignored, ...entry }, { ignoreClaims, hidden })
     ...(claim.category ? { category: claim.category } : {}),
     ...(claim.repoUrl ? { repoUrl: claim.repoUrl } : {}),
     claimHost: claim.host,
+    ...(claim.test !== undefined ? { claimTest: claim.test } : {}),
   }];
 }
 
 /**
  * @param {{ curated?: object[], crawled?: object[], now?: string,
- *   moderation?: { ignoreClaims?: string[], hidden?: string[] } }} input
+ *   moderation?: { ignoreClaims?: string[], hidden?: string[], noTests?: string[] } }} input
  *   curated: registry/cards entries that already passed validateRegistryEntry.
  *   crawled: the `entries` array that readCrawl gives (crawl-store.mjs).
  *   moderation: discovery URLs from registry/moderation.json. It wins over a publisher's claim.
  * @returns {object[]} entries with source, signed, specVersion, v1Valid, errorCount and warningCount set,
- *   and claimHost on claimed listings. Hidden listings are left out.
+ *   claimHost on claimed listings, claimTest when the claim has a `test`, and noTests on listings
+ *   we never test. Hidden listings are left out.
  */
 export function mergeRegistryEntries({ curated = [], crawled = [], now = new Date().toISOString(), moderation = {} } = {}) {
   const entries = [];
@@ -95,6 +98,7 @@ export function mergeRegistryEntries({ curated = [], crawled = [], now = new Dat
   const rules = {
     ignoreClaims: new Set((moderation.ignoreClaims ?? []).map(canonicalCardUrl)),
     hidden: new Set((moderation.hidden ?? []).map(canonicalCardUrl)),
+    noTests: new Set((moderation.noTests ?? []).map(canonicalCardUrl)),
   };
   return entries.flatMap((entry) => applyClaim(entry, rules));
 }

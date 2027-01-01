@@ -7,6 +7,8 @@ body:
       value: |
         Check the [registry summary](https://a2acards.com/registry/summary.json) and [open issues](https://github.com/stliu/a2acards/issues) for your discovery URL. Use the [Agent Card validator](https://a2acards.com/validator/) to check your card JSON.
 
+        We may send a listed agent one read-only request a week to see if it answers. You can opt in to a daily test task or opt out of every test. See [live tests](https://a2acards.com/guides/live-tests/).
+
         Once your card is listed at `https://a2acards.com/cards/<slug>/`, you can add its listing badge to your README:
         `[![A2A Agent Card](https://a2acards.com/badges/<slug>.svg)](https://a2acards.com/cards/<slug>/)`
   - type: input
