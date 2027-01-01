@@ -146,7 +146,8 @@ test("only errors that A2A defines for an unknown task pass the read-only check"
   assert.equal(judge(rpc, ok(error(-32001), 404)), "pass answered", "the HTTP status does not matter for JSON-RPC");
   assert.equal(judge(rpc, ok(error(-32001, null))), "pass answered");
   assert.equal(judge(rpc, ok(error(-32001, "other"))), "fail not_a2a");
-  assert.equal(judge(rpc, ok(error(-32601))), "fail other_error");
+  assert.equal(judge(rpc, ok(error(-32601))), "inconclusive no_get_task");
+  assert.equal(judge(rpc, ok(error(-32603))), "fail other_error");
   assert.equal(judge(rpc, ok({ jsonrpc: "2.0", id: "1", result: { id: "x" } })), "fail unexpected_result");
   assert.equal(judge(rpc, ok({ hello: "world" })), "fail not_a2a");
   assert.equal(judge(rpc, ok({ error: "no" }, 401)), "inconclusive needs_sign_in");
