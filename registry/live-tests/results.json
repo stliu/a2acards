@@ -1,4 +1,6 @@
 {
   "schemaVersion": 1,
-  "agents": {}
+  "agents": {
+    "a2acards-registry": {"readOnly":{"result":"pass","outcome":"answered","code":-32001,"httpStatus":200,"latencyMs":71,"checkedAt":"2027-01-01T15:30:15.787Z","lastPassAt":"2027-01-01T15:30:15.787Z","failures":0,"lastDay":"2027-01-01","days":".........................................................................................1"},"task":{"result":"pass","outcome":"completed","expected":true,"latencyMs":699,"checkedAt":"2027-01-01T15:30:16.487Z","lastPassAt":"2027-01-01T15:30:16.487Z","failures":0,"lastDay":"2027-01-01","days":".........................................................................................1"}}
+  }
 }
