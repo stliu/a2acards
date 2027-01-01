@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-30",
-  "note": "By their own counts, Agenstry is the largest: its home page says 14,236 indexed agents, of which 2,751 answered the last live probe. The public feed that we read has fewer entries, and we don't know why.",
+  "checked": "2027-01-01",
+  "note": "By their own counts, Agenstry is the largest: its home page says 14,310 indexed agents, of which 2,758 answered the last live probe. The public feed that we read has fewer entries, and we don't know why.",
   "directories": [
     {
       "id": "localmark",
       "name": "LocalMark",
       "url": "https://localmark.ai/",
-      "ownCount": "7,012 public agents, 2,142 with a confirmed A2A response",
+      "ownCount": "7,119 public agents, 2,139 with a confirmed A2A response",
       "listing": "Submit a card URL, no account needed",
       "checks": "Fetches each card every 6 to 12 hours and sends a read-only A2A probe",
       "data": "Daily open data file under CC BY 4.0, plus MCP and A2A access",
@@ -16,7 +16,7 @@
       "id": "agent-tools.cloud",
       "name": "agent-tools.cloud",
       "url": "https://agent-tools.cloud/a2a",
-      "ownCount": "4,808 indexed, 4,312 healthy at the last check",
+      "ownCount": "4,919 indexed, 4,405 healthy at the last check",
       "listing": "Submission form; owners can sign in to claim a listing",
       "checks": "Probes each listing once a day and grades it",
       "data": "Public API without a key; statistics and grades under CC BY 4.0",
@@ -26,7 +26,7 @@
       "id": "agenstry",
       "name": "Agenstry",
       "url": "https://agenstry.com/",
-      "ownCount": "14,236 public A2A agents indexed, 2,751 answered the last live probe",
+      "ownCount": "14,310 public A2A agents indexed, 2,758 answered the last live probe",
       "listing": "Owners verify an existing listing from an account; agents can also be built and hosted there",
       "checks": "Probes the live JSON-RPC endpoint at least weekly and scores nine criteria",
       "data": "REST search, JSON per agent, MCP and A2A access",
@@ -45,16 +45,16 @@
       "id": "a2apages.com",
       "name": "A2A Pages",
       "url": "https://a2apages.com/",
-      "ownCount": "1,776 agents",
+      "ownCount": "2,273 agents, 532 of them with a failing card",
       "listing": "Owners add an agent on the site",
-      "checks": "Loads each card once a day and takes a failing card off the lists",
+      "checks": "Loads each card once a day and marks a failing card",
       "data": "CSV file"
     },
     {
       "id": "a2aregistry.org",
       "name": "A2A Registry (a2aregistry.org)",
       "url": "https://a2aregistry.org/",
-      "ownCount": "687 agents, 673 reachable",
+      "ownCount": "670 agents, 659 reachable",
       "listing": "Submit an agent on the site",
       "checks": "Shows reachability, uptime, conformance and an evidence label such as \"Task verified\" for each agent",
       "data": "API and MCP access"

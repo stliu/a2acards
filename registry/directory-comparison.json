@@ -1,31 +1,31 @@
 {
-  "readAt": "2026-12-30T19:50:19.677Z",
-  "total": 7231,
-  "ownReadable": 7141,
+  "readAt": "2027-01-01T20:30:25.775Z",
+  "total": 7256,
+  "ownReadable": 7088,
   "directories": [
     {
       "name": "localmark",
-      "urls": 6941
+      "urls": 7101
     },
     {
       "name": "agent-tools.cloud",
-      "urls": 4783
+      "urls": 4894
     },
     {
       "name": "agenstry",
-      "urls": 4559
+      "urls": 4565
     },
     {
       "name": "a2a-registry.org",
-      "urls": 2854
+      "urls": 2894
     },
     {
       "name": "a2apages.com",
-      "urls": 1772
+      "urls": 2237
     },
     {
       "name": "a2aregistry.org",
-      "urls": 686
+      "urls": 669
     },
     {
       "name": "emissar.ai",
@@ -39,39 +39,39 @@
   "comparison": [
     {
       "name": "localmark",
-      "lists": 6940,
-      "loads": 6884,
-      "ours": 5428
+      "lists": 7100,
+      "loads": 7053,
+      "ours": 5489
     },
     {
       "name": "agent-tools.cloud",
-      "lists": 4774,
-      "loads": 4327,
-      "ours": 4068
+      "lists": 4885,
+      "loads": 4445,
+      "ours": 4131
     },
     {
       "name": "agenstry",
-      "lists": 4509,
-      "loads": 4303,
-      "ours": 3102
+      "lists": 4515,
+      "loads": 4330,
+      "ours": 3112
     },
     {
       "name": "a2a-registry.org",
-      "lists": 2853,
-      "loads": 2524,
-      "ours": 1429
+      "lists": 2893,
+      "loads": 2567,
+      "ours": 1443
     },
     {
       "name": "a2apages.com",
-      "lists": 1772,
-      "loads": 1754,
-      "ours": 1520
+      "lists": 2237,
+      "loads": 1930,
+      "ours": 1605
     },
     {
       "name": "a2aregistry.org",
-      "lists": 686,
-      "loads": 680,
-      "ours": 623
+      "lists": 669,
+      "loads": 666,
+      "ours": 609
     },
     {
       "name": "emissar.ai",
@@ -87,25 +87,24 @@
     }
   ],
   "overlap": {
-    "cardUrls": 10735,
-    "agents": 7157,
+    "cardUrls": 10937,
+    "agents": 7174,
     "byDirectoryCount": {
-      "1": 2470,
-      "2": 2256,
-      "3": 1201,
-      "4": 556,
-      "5": 476,
-      "6": 197,
+      "1": 2388,
+      "2": 2305,
+      "3": 1211,
+      "4": 581,
+      "5": 493,
+      "6": 195,
       "7": 1
     },
     "onlyIn": {
-      "localmark": 1358,
-      "agent-tools.cloud": 221,
-      "agenstry": 663,
-      "a2a-registry.org": 15,
-      "a2apages.com": 70,
+      "localmark": 1327,
+      "agent-tools.cloud": 216,
+      "agenstry": 652,
+      "a2apages.com": 62,
       "a2aregistry.org": 6,
-      "emissar.ai": 134,
+      "emissar.ai": 122,
       "a2alist.ai": 3
     }
   }
