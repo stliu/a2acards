@@ -40,7 +40,7 @@ export function mergeDirectories(directories) {
  * agents we list keeps dead cards, copies, samples and spam out of the figure. We are not counted
  * as a directory here, because we add what the others list. Shown on /stats/directories/.
  */
-export function summarizeOverlap({ cards: compared, listedKeys }) {
+export function summarizeOverlap({ cards, listedKeys }) {
   const byDirectoryCount = {};
   const onlyIn = {};
   let agents = 0;
@@ -57,7 +57,7 @@ export function summarizeOverlap({ cards: compared, listedKeys }) {
  * How much of each directory we list. `loads` counts cards that could be read: the ones we
  * list, the ones read in this run, and the ones judged in an earlier run.
  */
-export function compareDirectories({ cards: compared, listedKeys, probes, isSkipped }) {
+export function compareDirectories({ cards, listedKeys, probes, isSkipped }) {
   const readable = new Set(probes.filter((probe) => probe.readable).map((probe) => canonicalKey(probe.url)));
   const rows = new Map();
   for (const [key, { url, directories }] of cards) {
